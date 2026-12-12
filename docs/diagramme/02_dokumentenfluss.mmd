@@ -1,0 +1,23 @@
+flowchart TD
+  QUELLE["Quelle: Original unverändert"]
+  HERKUNFT["Hash und Herkunft festhalten"]
+  QUARANTAENE["Quarantäne-Scan: Secrets und sensible Daten prüfen"]
+  BESTANDEN{"Scan bestanden?"}
+  POLICY["Policy-Engine: 5 Regeln, nur Aktionsnamen, kein Inhaltsscan"]
+  ZERLEGEN["Zerlegen: Komponenten und Behauptungen trennen"]
+  TESTS["Tests: Unit-Tests grün"]
+  GEGEN["Gegenprüfung: Primärbeleg und Prüfrollen"]
+  FREIGABE{"Menschliche Freigabe?"}
+  OBERFLAECHE["Erst dann Oberfläche"]
+  ROT["Rot: Ablehnung, nicht veröffentlichen"]
+  QUELLE --> HERKUNFT
+  HERKUNFT --> QUARANTAENE
+  QUARANTAENE --> BESTANDEN
+  BESTANDEN -->|Ja| ZERLEGEN
+  BESTANDEN -->|Nein| ROT
+  ZERLEGEN --> TESTS
+  TESTS --> GEGEN
+  GEGEN --> FREIGABE
+  POLICY -.->|Aktion bewerten| FREIGABE
+  FREIGABE -->|Ja| OBERFLAECHE
+  FREIGABE -->|Nein| ROT

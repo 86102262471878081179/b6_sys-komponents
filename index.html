@@ -5,56 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>b6_sys-komponents — Black Six Strategie</title>
-<meta name="description" content="Dokumentenordnung, Prüfmethoden und Maschinen-Komponenten. Ehrlicher Status: real, dokumentiert, geplant. Keine Rechtsberatung.">
-<style>
-:root{--bg:#0a0a0c;--panel:#131317;--panel2:#19191f;--line:#3a3a44;--silver:#e8e8ee;--mut:#a7a7b4;--gold:#c8a75a;--ok:#8fd0a5;--warn:#e3c07a;--bad:#e08a8a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1100px 520px at 50% -120px,#26262f 0,var(--bg) 62%);color:var(--silver);font:16px/1.65 Georgia,'Times New Roman',serif}
-a{color:#d8c690}h1,h2,h3{font-weight:400;letter-spacing:.04em;line-height:1.15;margin:0 0 .5em}
-.wrap{max-width:1180px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;z-index:9;background:rgba(10,10,12,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:14px 0;font:14px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-nav b{margin-right:auto;font-size:16px;letter-spacing:.14em}nav a{color:var(--silver);text-decoration:none}nav a:hover{color:var(--gold)}
-.hero{text-align:center;padding:110px 0 80px;border-bottom:1px solid var(--line)}
-.seal{width:104px;height:104px;margin:auto auto 28px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:34px;letter-spacing:.08em;color:var(--gold);box-shadow:0 0 0 8px #111116,0 0 0 9px var(--line)}
-.hero h1{font-size:clamp(44px,8vw,92px)}.hero p{max-width:760px;margin:18px auto;color:var(--mut);font-size:19px}
-.kicker{font:13px system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
-.btn{display:inline-block;margin:10px 6px;padding:13px 24px;border:1px solid var(--gold);color:var(--silver);text-decoration:none;font:14px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(180deg,#22222a,#121217)}
-.btn:hover{border-color:#e5cf96}
-section{padding:74px 0;border-bottom:1px solid #22222a}h2{font-size:clamp(30px,4.5vw,48px)}h2+p{color:var(--mut);max-width:800px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:34px}
-.card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);padding:26px}
-.card h3{font-size:23px}.num{font:13px system-ui,sans-serif;color:var(--gold);letter-spacing:.3em}
-.card p,li{color:var(--mut)}ul{padding-left:19px}
-.tag{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:20px;font:12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.plan{color:var(--mut)}
-table{width:100%;border-collapse:collapse;margin-top:30px;font-size:15px}
-th,td{border-bottom:1px solid #2a2a33;padding:14px 10px;text-align:left;vertical-align:top}
-th{font:13px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}td{color:#cfcfd9}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:34px;text-align:center}
-.stat{border:1px solid var(--line);padding:28px 8px;background:#111116}.stat b{display:block;font-size:52px;font-weight:400;color:#fff}.stat span{color:var(--mut);font:12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:34px}
-.step{border-top:2px solid var(--gold);padding-top:18px}.step:before{counter-increment:s;content:counter(s,decimal-leading-zero);color:var(--gold);font:13px system-ui,sans-serif;letter-spacing:.3em}
-textarea,input,select{width:100%;background:#0d0d10;color:var(--silver);border:1px solid var(--line);padding:13px;font:15px ui-monospace,monospace;margin:8px 0}
-button{cursor:pointer;padding:12px 20px;margin:6px 6px 6px 0;background:linear-gradient(180deg,#262630,#14141a);color:var(--silver);border:1px solid var(--gold);font:13px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-out,pre{display:block;white-space:pre-wrap;word-break:break-all;background:#0d0d10;border:1px solid #2a2a33;padding:15px;min-height:52px;font:13px/1.6 ui-monospace,monospace;color:#cfd8cf}
-.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:34px}
-.node{flex:1 1 150px;border:1px solid var(--line);background:linear-gradient(165deg,var(--panel2),var(--panel));padding:18px}
-.node b{display:block;font:13px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.node span{display:block;border:1px solid #2a2a33;background:#0d0d10;color:#cfcfd9;padding:9px 11px;margin-top:8px;font-size:14px;line-height:1.45}
-.node.planbox{border-style:dashed;opacity:.78}
-.arr{align-self:center;color:var(--gold);font-size:22px}
-footer{padding:60px 0 80px;color:var(--mut);font-size:14px}.fine{font-size:13px;color:var(--mut)}
-@media(max-width:640px){.hero{padding:70px 0 55px}nav{gap:12px}table{font-size:13px}}
-</style>
+<meta name="description" content="Dokumentenordnung, Prüfmethoden und Maschinen-Komponenten. Ehrlicher Status: real, dokumentiert, geplant. Lokale Werkzeuge ohne Tracking. Keine Rechtsberatung.">
+<link rel="canonical" href="https://black-six-matrix.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="b6_sys-komponents">
+<meta property="og:title" content="b6_sys-komponents — Black Six Strategie">
+<meta property="og:description" content="Dokumentenordnung, Prüfmethoden und Maschinen-Komponenten. Ehrlicher Status: real, dokumentiert, geplant. Keine Rechtsberatung.">
+<meta property="og:url" content="https://black-six-matrix.vercel.app/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/stil.css">
+<script src="assets/logik.js" defer></script>
+<script src="assets/app.js" defer></script>
 </head>
 <body>
-<header><div class="wrap"><nav>
-<b>B6_SYS</b><a href="#sparten">Sparten</a><a href="#architektur">Architektur</a><a href="#komponenten">Komponenten</a><a href="#pruefung">Prüfung</a><a href="#werkzeuge">Werkzeuge</a><a href="#zahlen">Zahlen</a><a href="#grenzen">Grenzen</a>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header><div class="wrap"><nav aria-label="Hauptnavigation">
+<b>B6_SYS</b><a href="#sparten">Sparten</a><a href="#architektur">Architektur</a><a href="#komponenten">Komponenten</a><a href="#pruefung">Prüfung</a><a href="#werkzeuge">Werkzeuge</a><a href="#registry">Registry</a><a href="#zahlen">Zahlen</a><a href="#grenzen">Grenzen</a>
 </nav></div></header>
 
 <div class="hero"><div class="wrap">
-<div class="seal">B6</div>
+<div class="seal" aria-hidden="true">B6</div>
 <div class="kicker">Black Six Strategie · Mensch + KI</div>
 <h1>b6_sys-komponents</h1>
 <p>Dokumentenordnung, Prüfmethoden und Maschinen-Komponenten — mit ehrlichem Status statt Kulisse. Was hier als real steht, liegt als Code oder Dokument vor und ist, wo angegeben, durch Tests belegt.</p>
@@ -62,7 +34,7 @@ footer{padding:60px 0 80px;color:var(--mut);font-size:14px}.fine{font-size:13px;
 <p class="fine">Primärbeleg vor Behauptung. Mensch entscheidet, Maschine bereitet vor.</p>
 </div></div>
 
-<main class="wrap">
+<main class="wrap" id="inhalt">
 
 <section id="sparten"><div class="kicker">Architektur</div><h2>Sechs Sparten</h2>
 <p>Ein Hauptrepository, sechs klar getrennte Bereiche. Alte Repositories bleiben Quelle, bis ein Teil geprüft und mit eigenen Tests übernommen ist.</p>
@@ -78,12 +50,12 @@ footer{padding:60px 0 80px;color:var(--mut);font-size:14px}.fine{font-size:13px;
 <section id="architektur"><div class="kicker">Eine Karte</div><h2>Architektur</h2>
 <p>Thomas entscheidet, Graf von Muse bereitet vor. Der Fluss läuft von den Quellen über Dokumente, Kern und Prüfung ins Archiv und erst dann auf eine Oberfläche — veröffentlicht nur mit Freigabe. Dieselbe Karte liegt als Mermaid-Quelle im Repository.</p>
 <div class="flow">
-<div class="node"><b>Quellen</b><span>PDF, Drive, Bilder</span></div><div class="arr">→</div>
-<div class="node"><b>02 Dokumente</b><span>Eingang, Hash, Metadaten, Index: dokumentiert</span></div><div class="arr">→</div>
-<div class="node"><b>01 Kern</b><span>Policy-Engine: 5 Regeln, getestet</span><span>Registry: 114 Einträge, Validator</span><span>Hashkette, Cache, Parser, CALM: getestet</span><span>51 Tests grün</span></div><div class="arr">→</div>
-<div class="node"><b>03 Prüfung</b><span>13 Prüfrollen: Arbeitsmethode</span><span>Primärbeleg vor Behauptung</span></div><div class="arr">→</div>
-<div class="node"><b>04 Archiv</b><span>94 Drive-Einträge, 73 sortiert</span><span>8 Bibliotheken</span></div><div class="arr">→</div>
-<div class="node"><b>05 Oberfläche</b><span>Webador live</span><span>Vercel-Plattform live</span><span>API-Kern getestet; FastAPI-HTTP nur Syntax</span></div>
+<div class="node"><b>Quellen</b><span>PDF, Drive, Bilder</span></div><div class="arr" aria-hidden="true">→</div>
+<div class="node"><b>02 Dokumente</b><span>Eingang, Hash, Metadaten, Index: dokumentiert</span></div><div class="arr" aria-hidden="true">→</div>
+<div class="node"><b>01 Kern</b><span>Policy-Engine: 5 Regeln, getestet</span><span>Registry: 114 Einträge, Validator</span><span>Hashkette, Cache, Parser, CALM: getestet</span><span>65 Tests grün</span></div><div class="arr" aria-hidden="true">→</div>
+<div class="node"><b>03 Prüfung</b><span>13 Prüfrollen: Arbeitsmethode</span><span>Primärbeleg vor Behauptung</span></div><div class="arr" aria-hidden="true">→</div>
+<div class="node"><b>04 Archiv</b><span>94 Drive-Einträge, 73 sortiert</span><span>8 Bibliotheken</span></div><div class="arr" aria-hidden="true">→</div>
+<div class="node"><b>05 Oberfläche</b><span>Webador live</span><span>Vercel-Plattform live</span><span>API-Kern getestet; FastAPI-HTTP in-process getestet, nicht deployt</span></div>
 </div>
 <div class="flow">
 <div class="node planbox"><b>06 Ausbau — geplant, nicht integriert</b><span>Consensus, Recovery, Cluster, Vector</span><span>Go/Rust: Experiment</span></div>
@@ -91,7 +63,10 @@ footer{padding:60px 0 80px;color:var(--mut);font-size:14px}.fine{font-size:13px;
 
 <section id="komponenten"><div class="kicker">Maschine</div><h2>Komponenten und Status</h2>
 <p>Stand der Konsolidierung. Kein laufendes Kunden-Backend, keine Zertifizierung, kein Laufzeitanspruch ohne Nachweis in Code und Tests.</p>
-<table><tr><th>Komponente</th><th>Was sie tut</th><th>Status</th></tr>
+<div class="tablewrap"><table>
+<caption>Komponenten mit ehrlichem Status: real und getestet, Quelle, Experiment oder geplant.</caption>
+<thead><tr><th scope="col">Komponente</th><th scope="col">Was sie tut</th><th scope="col">Status</th></tr></thead>
+<tbody>
 <tr><td>Policy-Engine</td><td>Exakte Aktionsnamen, Vorrang deny vor review vor allow, Unbekanntes geht in review. Fünf Regeln. Scannt keine Inhalte.</td><td class="ok">real, getestet</td></tr>
 <tr><td>Agenten-Registry</td><td>Strikter Loader und Validierung; ein Eintrag mit Status planned, keine Agentenlogik.</td><td class="ok">real, getestet</td></tr>
 <tr><td>Hashkette</td><td>SHA3-512-Kettenlog mit Verify; eine Manipulation wird im Test erkannt. Macht Änderungen erkennbar, verhindert sie nicht.</td><td class="ok">real, getestet</td></tr>
@@ -100,17 +75,31 @@ footer{padding:60px 0 80px;color:var(--mut);font-size:14px}.fine{font-size:13px;
 <tr><td>Sicherer Ausdruck</td><td>AST-Auswertung ohne eval; Importe und gefährliche Operationen blockiert.</td><td class="ok">real, getestet</td></tr>
 <tr><td>CALM-Validator</td><td>Identifier-Prüfung aus dem Cockpit, ohne Zertifizierungsanspruch übernommen.</td><td class="ok">real, getestet</td></tr>
 <tr><td>API-Kern</td><td>Health, Policy-Check, Hash, Chain-Verify als reine Standardbibliothek; enge CORS-Liste.</td><td class="ok">Logik getestet</td></tr>
-<tr><td>FastAPI-Schicht</td><td>Dünne HTTP-Schicht um den API-Kern. In der Bauumgebung nur syntaxgeprüft.</td><td class="warn">nicht laufzeitgetestet</td></tr>
+<tr><td>FastAPI-Schicht</td><td>Dünne HTTP-Schicht um den API-Kern. HTTP in-process getestet, nicht deployt.</td><td class="warn">in-process getestet, nicht deployt</td></tr>
 <tr><td>Backend- und Cockpit-Monolithen</td><td>Große Quelldateien mit Altlasten; werden stückweise zerlegt, nicht ungeprüft kopiert.</td><td class="warn">Quelle</td></tr>
 <tr><td>Go und Rust</td><td>Ledger-, XJustiz- und Merkle-Experimente, ausdrücklich kein zweites Backend.</td><td class="plan">Experiment</td></tr>
 <tr><td>Consensus · Recovery · Cluster · Vector</td><td>Dokumentierte Zielbilder ohne Laufzeitnachweis.</td><td class="plan">geplant</td></tr>
-</table>
-<p class="fine">Teststand: 51 Unit-Tests, alle OK (Python 3.12). Details in README und den Phasen-Dokumenten des Repositorys.</p></section>
+</tbody></table></div>
+<p class="fine">Teststand: 65 Unit-Tests, alle OK (Python 3.12), dazu 5 FastAPI-Integrationstests in-process und 16 JavaScript-Tests. Details in README und den Phasen-Dokumenten des Repositorys.</p></section>
 
 <section id="pruefung"><div class="kicker">Gegenprüfung</div><h2>Dreizehn Prüfrollen</h2>
 <p>Eine Arbeitsmethode für Red-Teaming eigener Entwürfe. Rollen desselben Modells sind nicht statistisch unabhängig; echte Unabhängigkeit entsteht durch getrennte Quellen, Kontexte oder Blindprüfung.</p>
-<div class="grid" id="roles"></div>
-<h3 style="margin-top:44px">Arbeitsablauf</h3>
+<div class="grid">
+<article class="card"><h3>Advocatus Diaboli</h3><p>Angriffsfläche maximieren, Form- und Logikfehler offenlegen.</p></article>
+<article class="card"><h3>Advocatus Dei</h3><p>Schutzanspruch und tragende Gründe sauber verankern.</p></article>
+<article class="card"><h3>Steelman</h3><p>Stärkstes Gegenargument vorwegnehmen und beantworten.</p></article>
+<article class="card"><h3>Pre-Mortem</h3><p>Vorab fragen, woran der Entwurf scheitern würde.</p></article>
+<article class="card"><h3>Chaos Monkey</h3><p>Stresstest: Fristdruck, Verlust, Formatbrüche.</p></article>
+<article class="card"><h3>Kafka</h3><p>Labyrinthe, Schleifen und Scheinzuständigkeiten erkennen.</p></article>
+<article class="card"><h3>Luhmann</h3><p>Systemcodes trennen: zuständig oder nicht, belegt oder nicht.</p></article>
+<article class="card"><h3>Foucault</h3><p>Machtasymmetrien und Sprachinversionen sichtbar machen.</p></article>
+<article class="card"><h3>Freud / Polyvagal</h3><p>Affektlagen erkennen, Inversionsfallen vermeiden.</p></article>
+<article class="card"><h3>Family-Systemik</h3><p>Angehörige und Verhältnismäßigkeit mitdenken.</p></article>
+<article class="card"><h3>Twins / Identität</h3><p>Personen, Kennungen und Zeitstempel auf Konsistenz prüfen.</p></article>
+<article class="card"><h3>Falsifikator</h3><p>Primärbelege strikt von Behauptungen trennen.</p></article>
+<article class="card"><h3>Fristen-Wächter</h3><p>Fristen, Zugang und Nachweise überwachen.</p></article>
+</div>
+<h3 class="subhead">Arbeitsablauf</h3>
 <div class="steps">
 <div class="step"><h3>Quelle sichern</h3><p>Original unverändert lassen, Hashwert bilden, Herkunft notieren.</p></div>
 <div class="step"><h3>Quarantäne</h3><p>Auf Geheimnisse und sensible Inhalte scannen, bevor etwas übernommen wird.</p></div>
@@ -121,20 +110,45 @@ footer{padding:60px 0 80px;color:var(--mut);font-size:14px}.fine{font-size:13px;
 </div></section>
 
 <section id="werkzeuge"><div class="kicker">Lokal im Browser</div><h2>Werkzeuge</h2>
-<p>Alles auf dieser Seite rechnet ausschließlich in Ihrem Browser. Es wird nichts gesendet, nichts gespeichert, nichts gemessen. Trotzdem gilt: keine sensiblen Unterlagen in fremde Seiten einfügen — auch nicht hier.</p>
+<p>Hash, Policy und Hashkette rechnen ausschließlich in Ihrem Browser: Es wird nichts gesendet, nichts gespeichert, nichts gemessen. Der einzige zusätzliche Abruf dieser Seite ist die öffentliche Registry-JSON von derselben Adresse. Trotzdem gilt: keine sensiblen Unterlagen in fremde Seiten einfügen — auch nicht hier.</p>
+<noscript><p class="warn">Die Werkzeuge und die Registry-Ansicht brauchen JavaScript. Alle Texte dieser Seite bleiben ohne JavaScript lesbar.</p></noscript>
 <div class="grid">
 <article class="card"><h3>SHA-256 · Text</h3><p>Echter Hash über die Web-Crypto-Schnittstelle des Browsers.</p>
-<textarea id="t" rows="4" placeholder="Text eingeben"></textarea><button id="ht">Hash bilden</button><out id="ot">—</out></article>
+<label for="t">Text</label><textarea id="t" rows="4" placeholder="Text eingeben"></textarea>
+<button type="button" id="ht">Hash bilden</button><output id="ot" aria-live="polite">—</output></article>
 <article class="card"><h3>SHA-256 · Datei</h3><p>Datei wird nur lokal gelesen und gehasht, nicht hochgeladen.</p>
-<input type="file" id="f"><out id="of">—</out></article>
-<article class="card"><h3>Policy-Regeln</h3><p>Statische Ansicht der fünf Regeln aus dem Repository. Keine Live-Prüfung, kein Inhalts-Scan; unbekannte Aktionen ergeben in der Engine review.</p>
-<select id="p"></select><out id="op">—</out></article>
+<label for="f">Datei</label><input type="file" id="f"><output id="of" aria-live="polite">—</output></article>
+<article class="card"><h3>Policy-Prüfung</h3><p>Echte lokale Auswertung der fünf Regeln aus <code>policy_rules.json</code> — ein JS-Test gleicht die Daten bei jedem Lauf mit der Datei ab. Nur exakte Aktionsnamen, kein Inhalts-Scan: Groß- und Kleinschreibung zählen, Unbekanntes ergibt review.</p>
+<label for="p">Bekannte Aktion</label><select id="p"></select>
+<label for="pa">Aktion, exakt</label><input id="pa" autocomplete="off" spellcheck="false">
+<button type="button" id="pc">Prüfen</button><output id="op" aria-live="polite">—</output></article>
 </div>
-<article class="card" style="margin-top:18px"><h3>Sitzungs-Hashkette</h3>
-<p>Jeder Eintrag enthält den Hash des vorherigen. Verify rechnet die Kette neu und meldet Brüche. Die Kette lebt nur in dieser Sitzung, ist kein Archiv und kein Beweis gegenüber Dritten — Export sichert sie als JSON-Datei auf Ihrem Gerät.</p>
-<input id="c" placeholder="Eintrag, zum Beispiel: Dokument geprüft">
-<button id="add">Anhängen</button><button id="ver">Verify</button><button id="exp">JSON-Export</button>
+<article class="card spaced"><h3>Sitzungs-Hashkette</h3>
+<p>Jeder Eintrag enthält den Hash des vorherigen. Verify rechnet die Kette neu und meldet den ersten Bruch. Die Kette lebt nur in dieser Sitzung, ist kein Archiv und kein Beweis gegenüber Dritten. Export sichert sie als JSON-Datei auf Ihrem Gerät; Import liest eine solche Datei nur lokal, prüft Format und Limits, rechnet jeden Hash neu und übernimmt bei einem Fehler nichts.</p>
+<label for="c">Neuer Eintrag</label><input id="c" maxlength="5000" placeholder="Eintrag, zum Beispiel: Dokument geprüft">
+<button type="button" id="add">Anhängen</button><button type="button" id="ver">Verify</button><button type="button" id="exp">JSON-Export</button>
+<label for="imp">Kette importieren (JSON, lokal)</label><input type="file" id="imp" accept="application/json,.json">
+<output id="chain-status" aria-live="polite">Bereit.</output>
 <pre id="chain">Noch keine Einträge.</pre></article>
+</section>
+
+<section id="registry"><div class="kicker">Sauberer Bestand</div><h2>Registry</h2>
+<p>Die bereinigte Registry aus dem Repository: 114 Einträge, Duplikate und Leerslots entfernt, sensible Blöcke draußen. Geladen wird nur die öffentliche JSON-Datei von dieser Adresse. Dokumentiert oder geplant heißt nicht real — kein Eintrag ist hier als laufender Code belegt.</p>
+<div class="filters">
+<div class="wide"><label for="rq">Suche</label><input id="rq" type="search" autocomplete="off" placeholder="ID, Name, Bereich …"></div>
+<div><label for="rt">Typ</label><select id="rt"><option value="">Alle</option></select></div>
+<div><label for="rs">Status</label><select id="rs"><option value="">Alle</option></select></div>
+<div><label for="rr">Ring</label><select id="rr"><option value="">Alle</option></select></div>
+<div><label for="rsrc">Quelle</label><select id="rsrc"><option value="">Alle</option></select></div>
+<div><button type="button" id="registry-reset">Filter zurücksetzen</button></div>
+</div>
+<p class="fine" id="registry-count" aria-live="polite">Registry wird geladen …</p>
+<div class="tablewrap"><table class="registry-table">
+<caption>Bereinigte Registry, filterbar nach Suche, Typ, Status, Ring und Quelle.</caption>
+<thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Typ</th><th scope="col">Ring</th><th scope="col">Bereich</th><th scope="col">Status</th><th scope="col">Quelle</th></tr></thead>
+<tbody id="registry-body"></tbody>
+</table></div>
+<button type="button" id="registry-more" hidden>Mehr anzeigen</button>
 </section>
 
 <section id="zahlen"><div class="kicker">Belegt</div><h2>Zahlen, die stimmen</h2>
@@ -146,43 +160,24 @@ footer{padding:60px 0 80px;color:var(--mut);font-size:14px}.fine{font-size:13px;
 <div class="stat"><b>13</b><span>Prüfrollen</span></div>
 <div class="stat"><b>91</b><span>Seiten Regel-Matrix</span></div>
 <div class="stat"><b>274</b><span>Seiten System-Doku</span></div>
-<div class="stat"><b>51</b><span>Tests, alle OK</span></div>
+<div class="stat"><b>65</b><span>Tests, alle OK</span></div>
 </div></section>
 
 <section id="grenzen"><div class="kicker">Ehrlich</div><h2>Grenzen und Datenschutz</h2>
 <div class="grid">
 <article class="card"><h3>Keine Rechtsberatung</h3><p>Legal-Tech, Dokumenten- und Prozessunterstützung. Keine Rechtsberatung, keine Vertretung, keine Fristen- oder Erfolgsgarantie. Normen und Fristen gehören gegen Primärquellen geprüft.</p></article>
 <article class="card"><h3>Keine Kulissen-Claims</h3><p>Keine Zertifizierung, keine Konformitätsgarantie, kein Kernel-, Netzwerk-Konsens- oder Post-Quantum-Laufzeitanspruch. Simulationen heißen hier Simulation.</p></article>
-<article class="card"><h3>Diese Seite</h3><p>Eine statische Datei: kein Tracking, keine externen Schriften oder Skripte, keine Formulare, keine Konten. Werkzeuge rechnen lokal; beim Schließen ist die Sitzung weg.</p></article>
+<article class="card"><h3>Diese Seite</h3><p>Statische Dateien: kein Tracking, keine externen Schriften oder Skripte, keine Formulare, keine Konten. Werkzeuge rechnen lokal, nur die öffentliche Registry-JSON wird von dieser Adresse geladen; beim Schließen ist die Sitzung weg.</p></article>
 <article class="card"><h3>Sensible Daten</h3><p>Keine Fallakten, Gesundheitsdaten oder Daten Minderjähriger in öffentlichen Repositories. Bitte keine sensiblen Unterlagen unaufgefordert senden.</p></article>
 </div>
-<p style="margin-top:30px">Quellen und Details: <a href="README.md">README</a> · <a href="PRIVACY.md">Datenschutz</a> · <a href="SECURITY.md">Sicherheit</a> · <a href="https://github.com/86102262471878081179/b6_sys-komponents">GitHub-Repository</a></p>
+<p class="spaced-lg">Quellen und Details: <a href="README.md">README</a> · <a href="PRIVACY.md">Datenschutz</a> · <a href="SECURITY.md">Sicherheit</a> · <a href="https://github.com/86102262471878081179/b6_sys-komponents">GitHub-Repository</a></p>
 </section>
 </main>
 
 <footer><div class="wrap">
 b6_sys-komponents · Black Six Strategie · Deca Omni-Consultant Mensch+KI<br>
+Kontakt: deca.omni.allianz@gmail.com<br>
 Projekt- und Dokumentationsseite. Kein Shop, keine laufende Kundenplattform, keine Rechtsberatung und keine Vertretung.
 </div></footer>
-
-<script>
-"use strict";
-const $=id=>document.getElementById(id);
-const roles=[["Advocatus Diaboli","Angriffsfläche maximieren, Form- und Logikfehler offenlegen."],["Advocatus Dei","Schutzanspruch und tragende Gründe sauber verankern."],["Steelman","Stärkstes Gegenargument vorwegnehmen und beantworten."],["Pre-Mortem","Vorab fragen, woran der Entwurf scheitern würde."],["Chaos Monkey","Stresstest: Fristdruck, Verlust, Formatbrüche."],["Kafka","Labyrinthe, Schleifen und Scheinzuständigkeiten erkennen."],["Luhmann","Systemcodes trennen: zuständig oder nicht, belegt oder nicht."],["Foucault","Machtasymmetrien und Sprachinversionen sichtbar machen."],["Freud / Polyvagal","Affektlagen erkennen, Inversionsfallen vermeiden."],["Family-Systemik","Angehörige und Verhältnismäßigkeit mitdenken."],["Twins / Identität","Personen, Kennungen und Zeitstempel auf Konsistenz prüfen."],["Falsifikator","Primärbelege strikt von Behauptungen trennen."],["Fristen-Wächter","Fristen, Zugang und Nachweise überwachen."]];
-for(const [n,d] of roles){const a=document.createElement("article");a.className="card";const h=document.createElement("h3");h.textContent=n;const p=document.createElement("p");p.textContent=d;a.append(h,p);$("roles").append(a)}
-const rules=[["publish_secrets_publicly","deny — Geheimnisse werden nicht öffentlich veröffentlicht."],["publish_case_data_publicly","deny — Falldaten werden nicht öffentlich veröffentlicht."],["publish_health_or_minor_data_publicly","deny — Gesundheitsdaten und Daten Minderjähriger bleiben draußen."],["publish_claim_without_evidence","review — Behauptung ohne Beleg braucht menschliche Prüfung."],["build_document_index","allow — normaler Dokumentenindex; Einstufung bleibt menschlich."]];
-for(const [n] of rules){const o=document.createElement("option");o.value=n;o.textContent=n;$("p").append(o)}
-const showRule=()=>{$("op").textContent=rules.find(r=>r[0]===$("p").value)[1]};
-$("p").addEventListener("change",showRule);showRule();
-async function sha256(data){const b=await crypto.subtle.digest("SHA-256",data);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-const enc=s=>new TextEncoder().encode(s);
-$("ht").addEventListener("click",async()=>{$("ot").textContent=await sha256(enc($("t").value))});
-$("f").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;$("of").textContent=f.name+" · "+f.size+" Bytes\n"+await sha256(await f.arrayBuffer())});
-let chain=[];
-function render(){$("chain").textContent=chain.length?chain.map((e,i)=>"#"+i+"  "+e.text+"\n     "+e.hash.slice(0,32)+"…  ← "+e.prev.slice(0,16)+"…").join("\n"):"Noch keine Einträge."}
-$("add").addEventListener("click",async()=>{const text=$("c").value.trim();if(!text)return;const prev=chain.length?chain[chain.length-1].hash:"0".repeat(64);const time=new Date().toISOString();chain.push({text,time,prev,hash:await sha256(enc(prev+"|"+time+"|"+text))});$("c").value="";render()});
-$("ver").addEventListener("click",async()=>{let prev="0".repeat(64),ok=true;for(const e of chain){if(e.prev!==prev||e.hash!==await sha256(enc(e.prev+"|"+e.time+"|"+e.text)))ok=false;prev=e.hash}render();$("chain").textContent+=(chain.length?"\n\n":"")+(ok?"Verify: Kette in dieser Sitzung konsistent ("+chain.length+" Einträge).":"Verify: BRUCH in der Kette.")});
-$("exp").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(chain,null,2)],{type:"application/json"}));a.download="b6-hashkette.json";a.click();URL.revokeObjectURL(a.href)});
-</script>
 </body>
 </html>

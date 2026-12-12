@@ -1,0 +1,185 @@
+"use strict";
+// node --test tests/js/logik.test.js   (keine Dependencies, nur Node-Standardbibliothek)
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const L = require("../../assets/logik.js");
+const root = path.join(__dirname, "..", "..");
+const readJson = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
+const sha256 = async (text) => crypto.createHash("sha256").update(text, "utf8").digest("hex");
+
+test("SHA-256: bekannter NIST-Testvektor fuer 'abc' (kein Geheimnis)", async () => {
+  assert.equal(
+    await sha256("abc"),
+    "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+  );
+});
+
+// ---- Policy ---------------------------------------------------------------
+test("Policy-Daten sind exakt synchron mit policy_rules.json", () => {
+  const file = readJson("core/runtime-governance/policy_rules.json");
+  assert.equal(L.POLICY_VERSION, file.policy_version);
+  assert.deepEqual(L.POLICY_RULES.map((r) => ({ ...r })), file.rules);
+});
+
+test("Policy: alle fuenf Regeln", () => {
+  const expected = {
+    publish_secrets_publicly: ["deny", "deny-public-secrets"],
+    publish_case_data_publicly: ["deny", "deny-public-case-data"],
+    publish_health_or_minor_data_publicly: ["deny", "deny-public-health-or-minor-data"],
+    publish_claim_without_evidence: ["review", "review-claim-without-evidence"],
+    build_document_index: ["allow", "allow-document-index"],
+  };
+  for (const [action, [effect, id]] of Object.entries(expected)) {
+    const d = L.evaluatePolicy(action);
+    assert.equal(d.effect, effect, action);
+    assert.deepEqual(d.ruleIds, [id], action);
+    assert.equal(d.reason, effect + "_rule_matched", action);
+  }
+});
+
+test("Policy: unbekannt, falsche Schreibweise und Leerzeichen ergeben review", () => {
+  for (const a of ["irgendwas_neues", "Build_Document_Index", " build_document_index", "build_document_index "]) {
+    const d = L.evaluatePolicy(a);
+    assert.equal(d.effect, "review", JSON.stringify(a));
+    assert.equal(d.reason, "no_matching_rule");
+    assert.deepEqual(d.ruleIds, []);
+  }
+});
+
+test("Policy: Praezedenz deny > review > allow bei Konflikt", () => {
+  const rule = (effect) => ({ action: "x", description: effect, effect, id: "r-" + effect });
+  assert.equal(L.evaluatePolicy("x", [rule("allow"), rule("review"), rule("deny")]).effect, "deny");
+  assert.equal(L.evaluatePolicy("x", [rule("allow"), rule("review")]).effect, "review");
+  assert.equal(L.evaluatePolicy("x", [rule("allow")]).effect, "allow");
+  assert.deepEqual(
+    L.evaluatePolicy("x", [rule("allow"), rule("deny")]).ruleIds, ["r-allow", "r-deny"]);
+});
+
+test("Policy: leere Aktion ist ein Fehler, kein stilles allow", () => {
+  assert.throws(() => L.evaluatePolicy(""), /nicht leere/);
+  assert.throws(() => L.evaluatePolicy("   "), /nicht leere/);
+  assert.throws(() => L.evaluatePolicy(42), /nicht leere/);
+});
+
+// ---- Hashkette --------------------------------------------------------------
+async function sampleChain() {
+  const chain = [];
+  chain.push(await L.createEntry(chain, "Dokument geprüft", "2026-12-12T10:00:00.000Z", sha256));
+  chain.push(await L.createEntry(chain, "Gegenprüfung offen", "2026-12-12T10:05:00.000Z", sha256));
+  chain.push(await L.createEntry(chain, "Mensch entscheidet", "2026-12-12T10:10:00.000Z", sha256));
+  return chain;
+}
+
+test("Kette: bauen, Genesis, Verkettung und Verify", async () => {
+  const chain = await sampleChain();
+  assert.equal(chain[0].prev, "0".repeat(64));
+  assert.equal(chain[1].prev, chain[0].hash);
+  assert.equal(chain[2].prev, chain[1].hash);
+  assert.deepEqual(await L.verifyChain(chain, sha256),
+    { ok: true, count: 3, brokenAt: null, reason: "" });
+  assert.equal((await L.verifyChain([], sha256)).ok, true);
+});
+
+test("Kette: Manipulation an Text, Hash und prev wird mit Index gemeldet", async () => {
+  const a = await sampleChain(); a[1] = { ...a[1], text: "heimlich geändert" };
+  let r = await L.verifyChain(a, sha256);
+  assert.equal(r.ok, false); assert.equal(r.brokenAt, 1);
+
+  const b = await sampleChain(); b[2] = { ...b[2], prev: "0".repeat(64) };
+  r = await L.verifyChain(b, sha256);
+  assert.equal(r.ok, false); assert.equal(r.brokenAt, 2); assert.match(r.reason, /prev/);
+
+  const c = await sampleChain(); c.splice(1, 1); // Eintrag entfernt
+  r = await L.verifyChain(c, sha256);
+  assert.equal(r.ok, false); assert.equal(r.brokenAt, 1);
+});
+
+test("Kette: Export/Import-Rundlauf und altes Listenformat", async () => {
+  const chain = await sampleChain();
+  const exported = L.exportChain(chain);
+  assert.equal(JSON.parse(exported).format, "b6_sys-sitzungs-hashkette");
+  assert.deepEqual(await L.importChain(exported, sha256), chain);
+  assert.deepEqual(await L.importChain(JSON.stringify(chain), sha256), chain);
+  assert.deepEqual(await L.importChain(L.exportChain([]), sha256), []);
+});
+
+test("Kette: Import-Fehler werfen und liefern nie eine Teilkette", async () => {
+  const chain = await sampleChain();
+  const cases = [
+    "kein json {",
+    JSON.stringify({ format: "fremd", version: 1, entries: chain }),
+    JSON.stringify({ format: L.CHAIN_FORMAT, version: 99, entries: chain }),
+    JSON.stringify({ format: L.CHAIN_FORMAT, version: 1, entries: chain, extra: 1 }),
+    JSON.stringify([{ ...chain[0], heimlich: "x" }]),
+    JSON.stringify([{ ...chain[0], time: "12.12.2026" }]),
+    JSON.stringify([{ ...chain[0], hash: chain[0].hash.toUpperCase() }]),
+    JSON.stringify([{ ...chain[0], text: "x".repeat(L.MAX_ENTRY_TEXT + 1) }]),
+    JSON.stringify([{ ...chain[0], text: "manipuliert" }]), // Hash passt nicht
+    JSON.stringify("nur ein string"),
+    " ".repeat(L.MAX_IMPORT_BYTES + 1),
+  ];
+  for (const input of cases) {
+    await assert.rejects(() => L.importChain(input, sha256), Error, input.slice(0, 60));
+  }
+  const broken = JSON.parse(L.exportChain(chain));
+  broken.entries[2].text = "später geändert";
+  await assert.rejects(() => L.importChain(JSON.stringify(broken), sha256),
+    /gebrochen bei Eintrag 2.*Nichts übernommen/);
+});
+
+test("Kette: Limits fuer Eintrag und Anzahl", async () => {
+  await assert.rejects(() => L.createEntry([], "  ", "2026-12-12T10:00:00.000Z", sha256), /leer/);
+  await assert.rejects(
+    () => L.createEntry([], "x".repeat(L.MAX_ENTRY_TEXT + 1), "2026-12-12T10:00:00.000Z", sha256),
+    /5000/);
+  const many = Array.from({ length: L.MAX_CHAIN_ENTRIES + 1 }, () => ({}));
+  await assert.rejects(() => L.verifyChain(many, sha256), /1000/);
+});
+
+// ---- Registry -----------------------------------------------------------------
+const sample = () => L.parseRegistry({ entries: [
+  { id: "ENT-1", name: "Prüfung Kern", type: "entity", ring: "10", domain: "Governance", status: "dokumentiert", source: "csv_201", evidence: "wird nicht angezeigt", possible_match: "NB-1" },
+  { id: "ENT-2", name: "Archiv", type: "entity", ring: "2", domain: "Chronologie", status: "geplant", source: "csv_201" },
+  { id: "NB-1", name: "Notizen Prüfung", type: "notebook", ring: "2", domain: "Arbeitsmethode", status: "dokumentiert", source: "json_86" },
+]});
+
+test("Registry: nur sieben oeffentliche Felder, Rest wird verworfen", () => {
+  assert.deepEqual(Object.keys(sample()[0]).sort(),
+    ["domain", "id", "name", "ring", "source", "status", "type"]);
+});
+
+test("Registry: Suche ohne Akzente/Grossschreibung und kombinierte Filter", () => {
+  const e = sample();
+  assert.deepEqual(L.filterRegistry(e, { query: "PRUFUNG" }).map((x) => x.id), ["ENT-1", "NB-1"]);
+  assert.deepEqual(L.filterRegistry(e, { query: "ent-2" }).map((x) => x.id), ["ENT-2"]);
+  assert.deepEqual(L.filterRegistry(e, { type: "entity", ring: "2" }).map((x) => x.id), ["ENT-2"]);
+  assert.deepEqual(L.filterRegistry(e, { status: "dokumentiert", source: "json_86" }).map((x) => x.id), ["NB-1"]);
+  assert.equal(L.filterRegistry(e, {}).length, 3);
+  assert.equal(L.filterRegistry(e, { query: "gibt-es-nicht" }).length, 0);
+});
+
+test("Registry: Filterwerte numerisch sortiert", () => {
+  assert.deepEqual(L.registryValues(sample(), "ring"), ["2", "10"]);
+  assert.deepEqual(L.registryValues(sample(), "type"), ["entity", "notebook"]);
+});
+
+test("Registry: kaputte Daten sind Fehler", () => {
+  assert.throws(() => L.parseRegistry({}), /entries/);
+  assert.throws(() => L.parseRegistry({ entries: [{ id: "X" }] }), /fehlt/);
+  const dup = { id: "X", name: "a", type: "entity", ring: "0", domain: "d", status: "geplant", source: "s" };
+  assert.throws(() => L.parseRegistry({ entries: [dup, dup] }), /doppelte ID/);
+});
+
+test("Registry: echte clean_registry.json hat 114 saubere Eintraege", () => {
+  const e = L.parseRegistry(readJson("registry/clean_registry.json"));
+  assert.equal(e.length, 114);
+  assert.equal(L.filterRegistry(e, { type: "entity" }).length, 91);
+  assert.equal(L.filterRegistry(e, { type: "notebook" }).length, 23);
+  assert.equal(L.filterRegistry(e, { status: "dokumentiert" }).length, 98);
+  assert.equal(L.filterRegistry(e, { status: "geplant" }).length, 16);
+  assert.equal(L.filterRegistry(e, { status: "real" }).length, 0);
+});

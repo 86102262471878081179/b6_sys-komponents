@@ -1,0 +1,12 @@
+# Nur fuer tests/integration (FastAPI TestClient, in-process).
+# Nicht fuer den Betrieb: httpx ist reine Testabhaengigkeit, uvicorn
+# wird fuer den TestClient nicht gebraucht (Betrieb: api/requirements.txt).
+# Die Unit-Tests in tests/unit brauchen nichts hiervon.
+#
+# Getestet 2026-12-12: Python 3.12.3, FastAPI 0.168.0, Pydantic 2.14.4,
+# Starlette 1.10.0, httpx 0.29.0. Warnung dieses Laufs: Starlette meldet
+# httpx mit starlette.testclient als deprecated und empfiehlt httpx2.
+# httpx2 ist hier noch nicht getestet und steht deshalb nicht in dieser
+# Datei; Wechsel erst nach eigenem gruenen Lauf.
+fastapi>=0.110
+httpx>=0.27

@@ -27,7 +27,7 @@ flowchart LR
   subgraph S5["05 Oberfläche"]
     W["Webador live"]
     V["Vercel-Plattform live"]
-    API["API-Kern getestet; FastAPI-HTTP nur Syntax"]
+    API["API-Kern getestet; FastAPI-HTTP in-process getestet, nicht deployt"]
   end
   subgraph S6["06 Ausbau - geplant"]
     P["Consensus, Recovery, Cluster, Vector"]
@@ -36,7 +36,7 @@ flowchart LR
   S2 --> S1 --> S3 --> S4 --> S5
   G --> S3
   T -. Freigabe .-> S5
-  TESTS["51 Tests grün"] --> S1
+  TESTS["65 Tests grün"] --> S1
   S1 -. nicht integriert .-> S6
 ```
 
@@ -45,8 +45,9 @@ flowchart LR
 - Der Fluss läuft von den Quellen über Dokumente, Kern und Prüfung ins Archiv
   und erst dann auf eine Oberfläche. Veröffentlicht wird nur mit Freigabe.
 - „Getestet" heißt: Code im Repository plus grüne Unit-Tests (Stand
-  2026-12-12: 51 Tests). Die FastAPI-HTTP-Schicht ist ausdrücklich nur
-  syntaxgeprüft, nicht laufzeitgetestet.
+  2026-12-12: 65 Tests). Die FastAPI-HTTP-Schicht ist lokal in-process
+  getestet (5 Integrationstests), nicht deployt; kein Netzwerk- oder Lasttest.
+  Vier kleine Karten stehen in `DIAGRAMME.md`, Zahlen in `../status.json`.
 - Sparte 06 ist geplant beziehungsweise Experiment und nicht in den Kern
   integriert.
 - Registry-Stand: 114 Einträge, 98 dokumentiert, 16 geplant, 0 als „real"

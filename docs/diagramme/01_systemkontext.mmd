@@ -1,0 +1,39 @@
+flowchart LR
+  MENSCH["Mensch entscheidet"]
+  QUELLEN["Quellen: PDF, Drive, Bilder"]
+  TESTS["Unit-Tests grün"]
+  subgraph S1["01 Kern"]
+    POLICY["Policy-Engine: 5 Regeln, nur Aktionsnamen"]
+    REGISTRY["Registry: 114 Einträge, 98 dokumentiert, 16 geplant, 0 real ohne Code-Beleg"]
+    KERN["Hashkette, Cache, Parser, CALM"]
+  end
+  subgraph S2["02 Dokumente"]
+    DOK["Eingang, Hash, Metadaten, Index: dokumentiert"]
+  end
+  subgraph S3["03 Prüfung"]
+    ROLLEN["13 Prüfrollen: Arbeitsmethode"]
+    BELEG["Primärbeleg vor Behauptung"]
+  end
+  subgraph S4["04 Archiv"]
+    ARCHIV["94 Drive-Einträge, 73 sortiert"]
+    BIB["8 Bibliotheken"]
+  end
+  subgraph S5["05 Oberfläche"]
+    WEBADOR["Webador: live"]
+    VERCEL["Vercel-Demo: live"]
+    STREAMLIT["Streamlit-App: gebaut, nicht deployt"]
+    FASTAPI["FastAPI HTTP: in-process getestet, nicht deployt"]
+  end
+  subgraph S6["06 Ausbau - geplant"]
+    GEPLANT["Consensus, Recovery, Cluster, Vector"]
+    EXPERIMENT["Go/Rust: Experiment"]
+  end
+  QUELLEN --> S2
+  S2 --> S1
+  S1 --> S3
+  S3 --> S4
+  S4 --> S5
+  TESTS --> S1
+  MENSCH --> S3
+  MENSCH -.->|Freigabe| S5
+  S1 -.->|nicht integriert| S6

@@ -16,7 +16,7 @@
 ## Melden
 
 Sicherheitsprobleme bitte nicht als öffentliches Issue mit Details, sondern per E-Mail:
-info@koenigkoeniglegaltechnologieblacksixstrategiedecaomni-co.com
+deca.omni.allianz@gmail.com
 
 Bitte keine echten Schlüssel oder sensiblen Unterlagen mitsenden — Pfad und Beschreibung genügen.
 

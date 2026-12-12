@@ -9,7 +9,7 @@ Dieses Repository ist ein öffentliches Projekt- und Dokumentations-Repository. 
 Thomas König
 b6_sys-komponents
 49477 Ibbenbüren
-E-Mail: info@koenigkoeniglegaltechnologieblacksixstrategiedecaomni-co.com
+E-Mail: deca.omni.allianz@gmail.com
 
 ## GitHub
 

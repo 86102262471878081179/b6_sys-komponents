@@ -1,0 +1,20 @@
+flowchart LR
+  MENSCH["Mensch entscheidet"]
+  LOKAL["Lokales Paket: nicht gepusht"]
+  GITHUB["GitHub: Codequelle"]
+  VERCEL["Vercel-Demo: live"]
+  WEBADOR["Webador: live, manuell gepflegt"]
+  STREAMLIT["Streamlit-App: gebaut, nicht deployt"]
+  FASTAPI["FastAPI HTTP: in-process getestet, nicht deployt"]
+  COREEXP["Core-Experiment: lokal repariert, nicht gepusht"]
+  subgraph RENDER["Render: Ist-Zustand"]
+    ALT["alter Backend-Service (live, Quelle)"]
+    EXP["6 Experiment-Services: 4 Free fehlgeschlagen, 2 suspendiert"]
+  end
+  LOKAL -.->|erst nach Freigabe| GITHUB
+  GITHUB --> VERCEL
+  MENSCH -->|manuell| WEBADOR
+  MENSCH -.->|Freigabe| LOKAL
+  GITHUB -.->|kein Deploy| STREAMLIT
+  LOKAL --> FASTAPI
+  COREEXP -.->|nicht gepusht| RENDER

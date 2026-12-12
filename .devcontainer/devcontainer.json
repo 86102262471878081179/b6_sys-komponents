@@ -1,0 +1,15 @@
+{
+  "forwardPorts": [
+    8501
+  ],
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "name": "b6_sys-komponents",
+  "portsAttributes": {
+    "8501": {
+      "label": "Streamlit (lokal)",
+      "onAutoForward": "ignore"
+    }
+  },
+  "postCreateCommand": "python -m pip install --no-cache-dir -r requirements.txt -r api/requirements-test.txt",
+  "remoteUser": "vscode"
+}

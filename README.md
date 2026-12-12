@@ -21,7 +21,7 @@ Keine Zertifizierung, keine ISO- oder EU-AI-Act-Konformitätsgarantie, kein WORM
 
 Die Policy-Engine unter `core/runtime-governance/` ist ein kleiner Python-Kern ohne Abhängigkeiten: strikter JSON-Loader, exakte Aktionsnamen, Vorrang deny vor review vor allow, unbekannte Aktionen gehen in review. Sie enthält 5 Regeln: Secrets, Falldaten sowie Gesundheits- und Minderjährigendaten öffentlich deny, Behauptungen ohne Beleg review, normaler Dokumentenindex allow.
 
-Grenze: Die Engine bewertet nur Aktionsnamen. Sie scannt keine Inhalte, erkennt keine Secrets selbst und haengt nur an einem kleinen lokalen FastAPI-Geruests (PHASE4_API.md, HTTP-Schicht nicht laufzeitgetestet). Die Einstufung bleibt Sache des Aufrufers und des Menschen.
+Grenze: Die Engine bewertet nur Aktionsnamen. Sie scannt keine Inhalte, erkennt keine Secrets selbst und haengt nur an einem kleinen lokalen FastAPI-Geruests (PHASE4_API.md, HTTP-Schicht lokal in-process getestet, nicht deployt). Die Einstufung bleibt Sache des Aufrufers und des Menschen.
 
 Tests lokal, Python 3.12:
 
@@ -29,7 +29,7 @@ Tests lokal, Python 3.12:
 python -B -m unittest discover -s tests/unit -v
 ```
 
-Stand 2026-12-12: 51 Tests, alle OK (inklusive CALM, Backend-Kern Phase 3, API-Logik Phase 4 und sauberer Registry Architektur-Seite und Streamlit-App-Logik).
+Stand 2026-12-12: 65 Tests, alle OK. Dazu 5 FastAPI-HTTP-Integrationstests in-process (`tests/integration/`, Testabhängigkeiten getrennt) und 16 JavaScript-Tests (`tests/js/`). Eine Statusquelle für Zahlen, Komponenten, Links und Kontakt ist `status.json`; Sync-Tests prüfen README, Plattform, Architektur und vorbereitete Texte dagegen. Vier Diagramme: `docs/DIAGRAMME.md`.
 
 Die bereinigte Registry liegt unter `registry/` (114 Einträge: 91 Entitäten, 23 Notebook-Einträge; 98 dokumentiert, 16 geplant, 0 real ohne Code-Beleg). Audit und Zählung: `registry/REGISTRY_AUDIT.md`.
 
@@ -71,7 +71,7 @@ flowchart LR
   subgraph S5["05 Oberfläche"]
     W["Webador live"]
     V["Vercel-Plattform live"]
-    API["API-Kern getestet; FastAPI-HTTP nur Syntax"]
+    API["API-Kern getestet; FastAPI-HTTP in-process getestet, nicht deployt"]
   end
   subgraph S6["06 Ausbau - geplant"]
     P["Consensus, Recovery, Cluster, Vector"]
@@ -80,7 +80,7 @@ flowchart LR
   S2 --> S1 --> S3 --> S4 --> S5
   G --> S3
   T -. Freigabe .-> S5
-  TESTS["51 Tests grün"] --> S1
+  TESTS["65 Tests grün"] --> S1
   S1 -. nicht integriert .-> S6
 ```
 
@@ -104,7 +104,7 @@ Siehe [PRIVACY.md](./PRIVACY.md).
 ## Kontakt
 
 Thomas König · 49477 Ibbenbüren
-info@koenigkoeniglegaltechnologieblacksixstrategiedecaomni-co.com
+deca.omni.allianz@gmail.com
 
 Bitte keine sensiblen Unterlagen unaufgefordert senden.
 

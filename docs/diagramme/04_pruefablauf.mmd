@@ -1,0 +1,22 @@
+flowchart TD
+  FRAGE["Fragestellung und Quelle"]
+  BELEG{"Primärbeleg vorhanden?"}
+  subgraph STANDARD["Standardrollen"]
+    STEELMAN["Steelman: stärkstes Gegenargument"]
+    PREMORTEM["Pre-Mortem: Verwerfungsgründe vorab"]
+    FALSIFIKATOR["Falsifikator: Beleg von Behauptung trennen"]
+    FRISTEN["Fristen-Wächter: Fristen und Zustellung prüfen"]
+  end
+  UEBRIGE["Übrige der 13 Prüfrollen: nach Bedarf"]
+  ENTSCHEIDUNG["Menschliche Entscheidung"]
+  ERGEBNIS["Ergebnis: belegt, dokumentiert oder geplant"]
+  ROT["Rot: keine Behauptung ohne Primärbeleg"]
+  FRAGE --> BELEG
+  BELEG -->|Ja| STEELMAN
+  BELEG -->|Nein| ROT
+  STEELMAN --> PREMORTEM
+  PREMORTEM --> FALSIFIKATOR
+  FALSIFIKATOR --> FRISTEN
+  FRISTEN --> ENTSCHEIDUNG
+  UEBRIGE -.->|nach Bedarf| STANDARD
+  ENTSCHEIDUNG --> ERGEBNIS

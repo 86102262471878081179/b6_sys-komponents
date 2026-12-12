@@ -21,8 +21,8 @@ class ArchitekturTests(unittest.TestCase):
     def test_status_stays_honest(self):
         src = mod.mermaid_source()
         self.assertIn("geplant", src)
-        self.assertIn("FastAPI-HTTP nur Syntax", src)
-        self.assertIn("51 Tests grün", src)
+        self.assertIn("FastAPI-HTTP in-process getestet, nicht deployt", src)
+        self.assertIn("65 Tests grün", src)
         self.assertNotIn("Aragon", src)
 
     def test_sparten_structure(self):
