@@ -29,7 +29,7 @@ Tests lokal, Python 3.12:
 python -B -m unittest discover -s tests/unit -v
 ```
 
-Stand 2026-12-12: 65 Tests, alle OK. Dazu 5 FastAPI-HTTP-Integrationstests in-process (`tests/integration/`, Testabhängigkeiten getrennt) und 16 JavaScript-Tests (`tests/js/`). Eine Statusquelle für Zahlen, Komponenten, Links und Kontakt ist `status.json`; Sync-Tests prüfen README, Plattform, Architektur und vorbereitete Texte dagegen. Vier Diagramme: `docs/DIAGRAMME.md`.
+Stand 2026-12-12: 65 Tests, alle OK. Dazu 5 FastAPI-HTTP-Integrationstests in-process (`tests/integration/`, Testabhängigkeiten getrennt) und 21 JavaScript-Tests (`tests/js/`). Eine Statusquelle für Zahlen, Komponenten, Links und Kontakt ist `status.json`; Sync-Tests prüfen README, Plattform, Architektur und vorbereitete Texte dagegen. Vier Diagramme: `docs/DIAGRAMME.md`.
 
 Die bereinigte Registry liegt unter `registry/` (114 Einträge: 91 Entitäten, 23 Notebook-Einträge; 98 dokumentiert, 16 geplant, 0 real ohne Code-Beleg). Audit und Zählung: `registry/REGISTRY_AUDIT.md`.
 

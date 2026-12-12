@@ -81,3 +81,21 @@ footer{padding:60px 0 80px;color:var(--mut);font-size:14px}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+.dashboard{padding-top:54px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:30px 0}
+.chartgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px}
+.chart{min-height:300px}.barrow{display:grid;grid-template-columns:105px 1fr 48px;gap:10px;align-items:center;margin:11px 0;font:13px system-ui,sans-serif}
+.barlabel{color:var(--mut);overflow-wrap:anywhere}.bartrack{height:18px;background:#0d0d10;border:1px solid #33333e}
+.barfill{height:100%;background:linear-gradient(90deg,#6f5a2d,var(--gold));min-width:2px}.barvalue{text-align:right}
+.donut{display:block;width:190px;max-width:100%;margin:auto}.donutnum{fill:#fff;font:34px Georgia,serif}
+.legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font:13px system-ui,sans-serif}
+.legend span{border-left:12px solid;padding-left:7px}
+.archsvg{width:100%;height:auto}.archsvg rect{fill:#101015;stroke:#555564}.archsvg .svghot{stroke:#d9bc7a;stroke-width:2}
+.archsvg text{text-anchor:middle}.archsvg .svgsub{fill:#c2c2cf;font-size:13px}
+.toolnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.toolnav a{border:1px solid var(--gold);padding:11px 15px;text-decoration:none;background:#15151b;font:13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.07em}
+.toolnav a[hidden]{display:none}.graph{overflow-x:auto;padding:16px 0}
+.graphrow,.chainrow{display:flex;gap:10px;align-items:center;justify-content:center;min-width:max-content;margin:14px 0}
+.graphlabel{font:12px system-ui,sans-serif;color:var(--gold);min-width:65px}
+.hashnode{border:1px solid var(--gold);background:#0d0d10;padding:10px 12px;font:12px ui-monospace,monospace;white-space:nowrap}
+.chainarrow{color:var(--gold);font-size:20px}
+@media(max-width:640px){.barrow{grid-template-columns:82px 1fr 38px}.chart{min-height:0}.archsvg{min-width:620px}article:has(.archsvg){overflow-x:auto}}

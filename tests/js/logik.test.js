@@ -183,3 +183,38 @@ test("Registry: echte clean_registry.json hat 114 saubere Eintraege", () => {
   assert.equal(L.filterRegistry(e, { status: "geplant" }).length, 16);
   assert.equal(L.filterRegistry(e, { status: "real" }).length, 0);
 });
+
+// ---- Dashboard, neutrale Werkzeuge -----------------------------------------
+test("Aggregation: echte Registry- und Ringzahlen", () => {
+  const a=L.aggregateRegistry(L.parseRegistry(readJson("registry/clean_registry.json")));
+  assert.equal(a.total,114);
+  assert.deepEqual(a.status,[{label:"dokumentiert",value:98},{label:"geplant",value:16}]);
+  assert.equal(a.ring.reduce((n,r)=>n+r.value,0),114);
+  assert.deepEqual(L.countBy(sample(),"ring"),[{label:"2",value:2},{label:"10",value:1}]);
+});
+test("Zins: Actual/365, Datum und Fehler", () => {
+  const r=L.calculateInterest(1000,5,365); assert.equal(r.interest,50); assert.equal(r.sum,1050);
+  assert.equal(L.daysBetween("2024-02-28","2024-03-01"),2);
+  assert.throws(()=>L.daysBetween("2025-02-30","2025-03-01"),/Kalender/);
+  assert.throws(()=>L.calculateInterest(1000,5,1.5),/ganze Tage/);
+});
+test("Textscan: nur Zaehungen, neutrale Platzhalter, kein Treffertext", () => {
+  const r=L.scanTextForm("Beispiel A\nAZ-0000\n01.01.2025\nSeite 1\nSeite 2 von 2");
+  assert.equal(r.pageIncomplete,1); assert.equal(r.pageComplete,1); assert.equal(r.dates,1);
+  assert.equal(r.referencePatterns,1); assert.ok(r.entropy>0);
+  assert.equal(JSON.stringify(r).includes("AZ-0000"),false);
+});
+test("XML: gueltig, Attribute, Fehler und kein Schema-Claim", () => {
+  assert.deepEqual(L.checkXml('<?xml version="1.0"?><beispiel><eintrag id="A"/><text>ok</text></beispiel>'),
+    {ok:true,error:"",elements:3,root:"beispiel"});
+  assert.equal(L.checkXml("<a><b></a>").ok,false);
+  assert.equal(L.checkXml("<a/><b/>").ok,false);
+  assert.equal(L.checkXml("<a x=ohneQuotes/>").ok,false);
+});
+test("Merkle: echte Hashes, Verify und Manipulation", async () => {
+  const texts=["Beispiel A","Beispiel B","Beispiel C"];
+  const m=await L.buildMerkle(texts,sha256);
+  assert.equal(m.levels[0][0],await sha256("Beispiel A"));
+  assert.equal(await L.verifyMerkle(texts,m.root,sha256),true);
+  assert.equal(await L.verifyMerkle(["Beispiel A geaendert",...texts.slice(1)],m.root,sha256),false);
+});

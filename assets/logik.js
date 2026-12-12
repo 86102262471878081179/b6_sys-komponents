@@ -268,6 +268,114 @@
     });
   }
 
+  // ---- Dashboard: echte Aggregation --------------------------------------
+  function countBy(entries, field) {
+    var counts = Object.create(null);
+    entries.forEach(function (e) { counts[e[field]] = (counts[e[field]] || 0) + 1; });
+    return Object.keys(counts).sort(function (a,b){return a.localeCompare(b,"de",{numeric:true});})
+      .map(function (k) { return { label:k, value:counts[k] }; });
+  }
+  function aggregateRegistry(entries) {
+    return { total:entries.length, status:countBy(entries,"status"), type:countBy(entries,"type"),
+      ring:countBy(entries,"ring"), source:countBy(entries,"source") };
+  }
+
+  // ---- Neutraler Zinsrechner (einfache Zinsen, Actual/365) ---------------
+  function daysBetween(start, end) {
+    var a=Date.parse(start+"T00:00:00Z"), b=Date.parse(end+"T00:00:00Z");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start)||!/^\d{4}-\d{2}-\d{2}$/.test(end)||isNaN(a)||isNaN(b))
+      throw new Error("Datum muss JJJJ-MM-TT sein.");
+    if (new Date(a).toISOString().slice(0,10)!==start||new Date(b).toISOString().slice(0,10)!==end)
+      throw new Error("Ungültiges Kalenderdatum.");
+    var d=Math.round((b-a)/86400000);
+    if (d<0) throw new Error("Ende darf nicht vor dem Start liegen.");
+    return d;
+  }
+  function calculateInterest(amount, ratePercent, days) {
+    [amount,ratePercent,days].forEach(function(v){ if(typeof v!=="number"||!isFinite(v)) throw new Error("Bitte gültige Zahlen eingeben."); });
+    if (amount<0||ratePercent<0||days<0||!Number.isInteger(days)) throw new Error("Betrag, Satz und ganze Tage dürfen nicht negativ sein.");
+    var daily=amount*ratePercent/100/365, total=daily*days;
+    return {amount:amount,ratePercent:ratePercent,days:days,daily:daily,interest:total,sum:amount+total,
+      formula:"Betrag × Satz/100 × Tage/365 (einfache Zinsen, Actual/365)"};
+  }
+
+  // ---- Text-Formscan: nur Zählungen und Hinweise, keine Treffertexte ------
+  function shannonEntropy(text) {
+    if (!text) return 0;
+    var c=Object.create(null); for (var i=0;i<text.length;i++) c[text[i]]=(c[text[i]]||0)+1;
+    return Object.keys(c).reduce(function(h,k){var p=c[k]/text.length;return h-p*Math.log2(p);},0);
+  }
+  function scanTextForm(text) {
+    if (typeof text!=="string"||!text.trim()) throw new Error("Bitte Text eingeben.");
+    if (text.length>200000) throw new Error("Text ist länger als 200000 Zeichen.");
+    var count=function(re){var m=text.match(re);return m?m.length:0;};
+    var pageComplete=count(/\bSeite\s+\d+\s+von\s+\d+\b/gi);
+    var pageAll=count(/\bSeite\s+\d+\b/gi);
+    var r={characters:text.length,words:(text.trim().match(/\S+/g)||[]).length,
+      lines:text.split(/\r\n|\r|\n/).length,entropy:shannonEntropy(text),
+      dates:count(/\b\d{1,2}\.\d{1,2}\.\d{4}\b|\b\d{4}-\d{2}-\d{2}\b/g),
+      referencePatterns:count(/\b(?:AZ|Aktenzeichen|Zeichen|Ref\.?)\s*[:.-]?\s*[A-Z0-9][A-Z0-9\/-]{2,}\b/gi),
+      pageComplete:pageComplete,pageIncomplete:Math.max(0,pageAll-pageComplete),
+      signatureWords:count(/\b(?:Unterschrift|signiert|Signatur)\b/gi),
+      headings:count(/^\s*(?:#{1,6}\s+|[A-ZÄÖÜ][A-ZÄÖÜ0-9 ,:;\/-]{5,}$)/gm),hints:[]};
+    if(r.pageIncomplete) r.hints.push("Seitenangabe ohne Gesamtzahl gefunden – am Original prüfen.");
+    if(!r.dates) r.hints.push("Kein Datumsmuster gefunden.");
+    if(!r.referencePatterns) r.hints.push("Kein generisches Zeichen-/Referenzmuster gefunden.");
+    if(!r.signatureWords) r.hints.push("Kein Unterschrift-/Signaturwort im Text; das sagt nichts über ein Bild oder eine echte Signatur.");
+    if(r.entropy<3.5) r.hints.push("Niedrige Zeichen-Entropie kann auf Wiederholung oder Schablone deuten, beweist aber nichts.");
+    if(!r.hints.length) r.hints.push("Keine der einfachen Formauffälligkeiten gefunden.");
+    return r;
+  }
+
+  // ---- XML-Syntax (kleiner Stack-Parser, kein Schema) ---------------------
+  function checkXml(text) {
+    if(typeof text!=="string"||!text.trim()) return {ok:false,error:"Bitte XML eingeben.",elements:0,root:""};
+    if(text.length>200000) return {ok:false,error:"XML ist länger als 200000 Zeichen.",elements:0,root:""};
+    var s=text.replace(/^\uFEFF/,""), stack=[], elements=0, root="", roots=0, i=0;
+    function fail(m){return {ok:false,error:m,elements:elements,root:root};}
+    while(i<s.length){
+      var lt=s.indexOf("<",i);
+      if(lt<0){ if(s.slice(i).trim()&&!stack.length) return fail("Text außerhalb des Wurzelelements."); break; }
+      if(s.slice(i,lt).trim()&&!stack.length) return fail("Text außerhalb des Wurzelelements.");
+      if(s.startsWith("<!--",lt)){var e=s.indexOf("-->",lt+4); if(e<0)return fail("Kommentar nicht geschlossen."); i=e+3; continue;}
+      if(s.startsWith("<![CDATA[",lt)){if(!stack.length)return fail("CDATA außerhalb der Wurzel."); var ce=s.indexOf("]]>",lt+9); if(ce<0)return fail("CDATA nicht geschlossen."); i=ce+3; continue;}
+      if(s.startsWith("<?",lt)){var pe=s.indexOf("?>",lt+2); if(pe<0)return fail("Verarbeitungsanweisung nicht geschlossen."); i=pe+2; continue;}
+      if(s.startsWith("<!",lt)) return fail("DOCTYPE/Deklarationen werden hier nicht geprüft.");
+      var gt=-1,q=""; for(var j=lt+1;j<s.length;j++){var ch=s[j]; if(q){if(ch===q)q="";}else if(ch==='"'||ch==="'")q=ch;else if(ch===">"){gt=j;break;}}
+      if(gt<0) return fail("Tag nicht geschlossen oder Anführungszeichen offen.");
+      var inside=s.slice(lt+1,gt).trim();
+      if(inside.startsWith("/")){
+        var close=inside.slice(1).trim();
+        if(!/^[A-Za-z_][\w:.-]*$/.test(close)) return fail("Ungültiges Schließtag.");
+        if(stack.pop()!==close) return fail("Schließtag passt nicht zum geöffneten Element.");
+      } else {
+        var self=/\/$/.test(inside); if(self) inside=inside.slice(0,-1).trim();
+        var m=inside.match(/^([A-Za-z_][\w:.-]*)((?:\s+[A-Za-z_][\w:.-]*\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*$/);
+        if(!m) return fail("Ungültiges Element oder Attribut.");
+        elements++; if(!stack.length){roots++;root=m[1]; if(roots>1)return fail("Mehr als ein Wurzelelement.");}
+        if(!self) stack.push(m[1]);
+      }
+      i=gt+1;
+    }
+    if(stack.length) return fail("Nicht geschlossene Elemente: "+stack.join(", "));
+    if(!roots) return fail("Kein Wurzelelement.");
+    return {ok:true,error:"",elements:elements,root:root};
+  }
+
+  // ---- Merkle-Baum ---------------------------------------------------------
+  async function buildMerkle(texts, hashText) {
+    if(!Array.isArray(texts)||!texts.length||texts.length>256) throw new Error("1 bis 256 Einträge nötig.");
+    texts.forEach(function(t){if(typeof t!=="string"||!t||t.length>5000)throw new Error("Ungültiger Merkle-Eintrag.");});
+    var level=[]; for(var i=0;i<texts.length;i++) level.push(await hashText(texts[i]));
+    var levels=[level];
+    while(level.length>1){var next=[]; for(var j=0;j<level.length;j+=2) next.push(await hashText(level[j]+(level[j+1]||level[j]))); levels.push(next); level=next;}
+    return {levels:levels,root:level[0],count:texts.length};
+  }
+  async function verifyMerkle(texts, root, hashText) {
+    return (await buildMerkle(texts,hashText)).root===root;
+  }
+
+
   return {
     POLICY_VERSION: POLICY_VERSION,
     POLICY_RULES: POLICY_RULES,
@@ -285,6 +393,10 @@
     REGISTRY_FIELDS: REGISTRY_FIELDS,
     parseRegistry: parseRegistry,
     filterRegistry: filterRegistry,
-    registryValues: registryValues
+    registryValues: registryValues,
+    countBy: countBy, aggregateRegistry: aggregateRegistry,
+    daysBetween: daysBetween, calculateInterest: calculateInterest,
+    shannonEntropy: shannonEntropy, scanTextForm: scanTextForm,
+    checkXml: checkXml, buildMerkle: buildMerkle, verifyMerkle: verifyMerkle
   };
 });

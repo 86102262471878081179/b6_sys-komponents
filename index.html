@@ -22,7 +22,7 @@
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header><div class="wrap"><nav aria-label="Hauptnavigation">
-<b>B6_SYS</b><a href="#sparten">Sparten</a><a href="#architektur">Architektur</a><a href="#komponenten">Komponenten</a><a href="#pruefung">Prüfung</a><a href="#werkzeuge">Werkzeuge</a><a href="#registry">Registry</a><a href="#zahlen">Zahlen</a><a href="#grenzen">Grenzen</a>
+<b>B6_SYS</b><a href="#leitstand">Leitstand</a><a href="#sparten">Sparten</a><a href="#architektur">Architektur</a><a href="#komponenten">Komponenten</a><a href="#pruefung">Prüfung</a><a href="#werkzeuge">Werkzeuge</a><a href="#registry">Registry</a><a href="#zahlen">Zahlen</a><a href="#grenzen">Grenzen</a>
 </nav></div></header>
 
 <div class="hero"><div class="wrap">
@@ -35,6 +35,63 @@
 </div></div>
 
 <main class="wrap" id="inhalt">
+<section id="leitstand" class="dashboard"><div class="kicker">Leitstand · echte lokale Daten</div><h2>Maschine auf einen Blick</h2>
+<p>Grafiken werden beim Laden direkt aus <code>registry/clean_registry.json</code> und <code>status.json</code> berechnet. Keine Zufallswerte, kein Live-Theater. Eingaben bleiben in dieser Sitzung und werden nicht gespeichert.</p>
+<div class="kpis" id="kpis" aria-live="polite"><div class="stat"><b>…</b><span>Daten laden</span></div></div>
+<div class="chartgrid">
+<article class="card chart"><h3>Registry-Status</h3><div id="chart-status"></div><p class="fine">Dokumentiert oder geplant heißt nicht laufender Code.</p></article>
+<article class="card chart"><h3>Typen</h3><div id="chart-type"></div></article>
+<article class="card chart"><h3>Ringe</h3><div id="chart-ring"></div></article>
+<article class="card chart"><h3>Tests laut Statusquelle</h3><div id="chart-tests"></div><div id="component-status"></div></article>
+</div>
+<article class="card spaced"><h3>Architektur-Fluss</h3>
+<svg class="archsvg" viewBox="0 0 1000 220" role="img" aria-label="Quellen zu Dokumente, Kern, Prüfung, Archiv und Oberfläche. Streamlit live, FastAPI lokal nicht deployt.">
+<defs><marker id="pfeil" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d9bc7a"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#f0f0f5">
+<g><rect x="10" y="55" width="145" height="90" rx="10"/><text x="82" y="94">Quellen</text><text x="82" y="120" class="svgsub">Dateien · Index</text></g>
+<g><rect x="185" y="55" width="145" height="90" rx="10"/><text x="257" y="94">Dokumente</text><text x="257" y="120" class="svgsub">Hash · Metadaten</text></g>
+<g><rect x="360" y="35" width="160" height="130" rx="10" class="svghot"/><text x="440" y="82">Kern</text><text x="440" y="108" class="svgsub">Policy · Registry</text><text x="440" y="132" class="svgsub">Hashkette · CALM</text></g>
+<g><rect x="550" y="55" width="145" height="90" rx="10"/><text x="622" y="94">Prüfung</text><text x="622" y="120" class="svgsub">13 Rollen</text></g>
+<g><rect x="725" y="15" width="255" height="82" rx="10"/><text x="852" y="50">Archiv · Bibliotheken</text><text x="852" y="76" class="svgsub">Chronologie · Duplikate</text></g>
+<g><rect x="725" y="120" width="255" height="88" rx="10"/><text x="852" y="152">Oberfläche</text><text x="852" y="178" class="svgsub">Streamlit live · FastAPI lokal</text></g>
+</g><g stroke="#d9bc7a" stroke-width="2" marker-end="url(#pfeil)"><line x1="155" y1="100" x2="180" y2="100"/><line x1="330" y1="100" x2="355" y2="100"/><line x1="520" y1="100" x2="545" y2="100"/><path d="M695 85 L720 58" fill="none"/><path d="M695 115 L720 160" fill="none"/></g></svg></article>
+
+<h3 class="subhead">Werkzeug finden</h3>
+<label for="tool-search">Suche</label><input id="tool-search" type="search" placeholder="z. B. Zins, XML, Hash, Registry">
+<div class="toolnav" id="toolnav">
+<a data-tool="zins rechner betrag" href="#zinsrechner">Zinsrechner</a><a data-tool="text form scan dokument" href="#textscan">Text-Formscan</a><a data-tool="xml syntax" href="#xmlcheck">XML-Syntax</a><a data-tool="merkle baum hash" href="#merkle">Merkle-Baum</a><a data-tool="sha hash datei policy kette" href="#werkzeuge">Hash · Policy · Kette</a><a data-tool="registry suche filter" href="#registry">Registry</a><a data-tool="export dossier sitzung" href="#export">Sitzungs-Export</a><a data-tool="streamlit app live" href="https://xrsql5e6gy8yu8yappfgymc.streamlit.app/">Streamlit live</a>
+</div><p class="fine" id="tool-count"></p>
+
+<div class="grid">
+<article class="card" id="zinsrechner"><h3>Zinsrechner</h3><p>Neutraler Rechner. Satz und Daten geben Sie selbst ein; kein automatischer Basiszinssatz, keine Rechtsberatung.</p>
+<label for="z-betrag">Betrag in Euro</label><input id="z-betrag" type="number" min="0" step="0.01" value="1000">
+<label for="z-satz">Satz in % pro Jahr</label><input id="z-satz" type="number" min="0" step="0.01" value="5">
+<label for="z-start">Start (optional)</label><input id="z-start" type="date">
+<label for="z-ende">Ende (optional)</label><input id="z-ende" type="date">
+<label for="z-tage">Oder Tage</label><input id="z-tage" type="number" min="0" step="1" value="365">
+<button type="button" id="z-go">Zinsen berechnen</button><output id="z-out">Bereit.</output><div id="z-chart"></div></article>
+
+<article class="card" id="textscan"><h3>Text-Formscan</h3><p>Nur Hinweise und Zählungen, kein Beweis und keine Rechtsfolge. Treffertexte werden nicht angezeigt oder gespeichert.</p>
+<label for="scan-text">Text</label><textarea id="scan-text" rows="8" placeholder="Beispiel A&#10;AZ-0000&#10;Seite 1"></textarea>
+<button type="button" id="scan-go">Form Hinweise prüfen</button><output id="scan-out">Bereit.</output></article>
+
+<article class="card" id="xmlcheck"><h3>XML-Syntaxprüfung</h3><p>Prüft nur wohlgeformte Grundsyntax. Kein Schema-, XJustiz- oder Signaturzertifikat.</p>
+<label for="xml-text">XML</label><textarea id="xml-text" rows="8" spellcheck="false" placeholder="&lt;beispiel&gt;&lt;eintrag id=&quot;A&quot;/&gt;&lt;/beispiel&gt;"></textarea>
+<button type="button" id="xml-go">XML prüfen</button><output id="xml-out">Bereit.</output></article>
+</div>
+
+<article class="card spaced" id="merkle"><h3>Merkle-Baum</h3><p>Ein Eintrag pro Zeile. Echte SHA-256-Hashes; bei ungerader Zahl wird der letzte Hash für das Paar wiederholt. Die Manipulationssicht ändert nur eine Kopie.</p>
+<label for="merkle-text">Einträge</label><textarea id="merkle-text" rows="5">Beispiel A
+Beispiel B
+Beispiel C
+Beispiel D</textarea>
+<button type="button" id="merkle-go">Baum bauen</button><button type="button" id="merkle-verify">Verify</button><button type="button" id="merkle-tamper">Manipulation in Kopie zeigen</button>
+<output id="merkle-out">Bereit.</output><div id="merkle-graph" class="graph"></div></article>
+
+<article class="card spaced" id="export"><h3>Sitzungs-Dossier</h3><p>Exportiert nur den aktuellen Sitzungsstand: Datenaggregate, letzte Werkzeugergebnisse, Hashkette und Merkle-Wurzel. Vor dem Teilen selbst prüfen.</p>
+<button type="button" id="dossier-txt">Dossier .txt</button><button type="button" id="dossier-json">Dossier .json</button><output id="export-out">Noch kein Export.</output></article>
+</section>
+
 
 <section id="sparten"><div class="kicker">Architektur</div><h2>Sechs Sparten</h2>
 <p>Ein Hauptrepository, sechs klar getrennte Bereiche. Alte Repositories bleiben Quelle, bis ein Teil geprüft und mit eigenen Tests übernommen ist.</p>
@@ -81,7 +138,7 @@
 <tr><td>Go und Rust</td><td>Ledger-, XJustiz- und Merkle-Experimente, ausdrücklich kein zweites Backend.</td><td class="plan">Experiment</td></tr>
 <tr><td>Consensus · Recovery · Cluster · Vector</td><td>Dokumentierte Zielbilder ohne Laufzeitnachweis.</td><td class="plan">geplant</td></tr>
 </tbody></table></div>
-<p class="fine">Teststand: 65 Unit-Tests, alle OK (Python 3.12), dazu 5 FastAPI-Integrationstests in-process und 16 JavaScript-Tests. Details in README und den Phasen-Dokumenten des Repositorys.</p></section>
+<p class="fine">Teststand: 65 Unit-Tests, alle OK (Python 3.12), dazu 5 FastAPI-Integrationstests in-process und 21 JavaScript-Tests. Details in README und den Phasen-Dokumenten des Repositorys.</p></section>
 
 <section id="pruefung"><div class="kicker">Gegenprüfung</div><h2>Dreizehn Prüfrollen</h2>
 <p>Eine Arbeitsmethode für Red-Teaming eigener Entwürfe. Rollen desselben Modells sind nicht statistisch unabhängig; echte Unabhängigkeit entsteht durch getrennte Quellen, Kontexte oder Blindprüfung.</p>
@@ -111,7 +168,7 @@
 </div></section>
 
 <section id="werkzeuge"><div class="kicker">Lokal im Browser</div><h2>Werkzeuge</h2>
-<p>Hash, Policy und Hashkette rechnen ausschließlich in Ihrem Browser: Es wird nichts gesendet, nichts gespeichert, nichts gemessen. Der einzige zusätzliche Abruf dieser Seite ist die öffentliche Registry-JSON von derselben Adresse. Trotzdem gilt: keine sensiblen Unterlagen in fremde Seiten einfügen — auch nicht hier.</p>
+<p>Hash, Policy und Hashkette rechnen ausschließlich in Ihrem Browser: Es wird nichts gesendet, nichts gespeichert, nichts gemessen. Die zusätzlichen Abrufe dieser Seite sind öffentliche Registry- und Status-JSON von derselben Adresse. Trotzdem gilt: keine sensiblen Unterlagen in fremde Seiten einfügen — auch nicht hier.</p>
 <noscript><p class="warn">Die Werkzeuge und die Registry-Ansicht brauchen JavaScript. Alle Texte dieser Seite bleiben ohne JavaScript lesbar.</p></noscript>
 <div class="grid">
 <article class="card"><h3>SHA-256 · Text</h3><p>Echter Hash über die Web-Crypto-Schnittstelle des Browsers.</p>
@@ -130,7 +187,7 @@
 <button type="button" id="add">Anhängen</button><button type="button" id="ver">Verify</button><button type="button" id="exp">JSON-Export</button>
 <label for="imp">Kette importieren (JSON, lokal)</label><input type="file" id="imp" accept="application/json,.json">
 <output id="chain-status" aria-live="polite">Bereit.</output>
-<pre id="chain">Noch keine Einträge.</pre></article>
+<div id="chain-graph" class="graph"></div><pre id="chain">Noch keine Einträge.</pre></article>
 </section>
 
 <section id="registry"><div class="kicker">Sauberer Bestand</div><h2>Registry</h2>
@@ -168,7 +225,7 @@
 <div class="grid">
 <article class="card"><h3>Keine Rechtsberatung</h3><p>Legal-Tech, Dokumenten- und Prozessunterstützung. Keine Rechtsberatung, keine Vertretung, keine Fristen- oder Erfolgsgarantie. Normen und Fristen gehören gegen Primärquellen geprüft.</p></article>
 <article class="card"><h3>Keine Kulissen-Claims</h3><p>Keine Zertifizierung, keine Konformitätsgarantie, kein Kernel-, Netzwerk-Konsens- oder Post-Quantum-Laufzeitanspruch. Simulationen heißen hier Simulation.</p></article>
-<article class="card"><h3>Diese Seite</h3><p>Statische Dateien: kein Tracking, keine externen Schriften oder Skripte, keine Formulare, keine Konten. Werkzeuge rechnen lokal, nur die öffentliche Registry-JSON wird von dieser Adresse geladen; beim Schließen ist die Sitzung weg.</p></article>
+<article class="card"><h3>Diese Seite</h3><p>Statische Dateien: kein Tracking, keine externen Schriften oder Skripte, keine Formulare, keine Konten. Werkzeuge rechnen lokal, nur öffentliche Registry- und Status-JSON werden von dieser Adresse geladen; beim Schließen ist die Sitzung weg.</p></article>
 <article class="card"><h3>Sensible Daten</h3><p>Keine Fallakten, Gesundheitsdaten oder Daten Minderjähriger in öffentlichen Repositories. Bitte keine sensiblen Unterlagen unaufgefordert senden.</p></article>
 </div>
 <p class="spaced-lg">Quellen und Details: <a href="README.md">README</a> · <a href="PRIVACY.md">Datenschutz</a> · <a href="SECURITY.md">Sicherheit</a> · <a href="https://github.com/86102262471878081179/b6_sys-komponents">GitHub-Repository</a> · <a href="https://xrsql5e6gy8yu8yappfgymc.streamlit.app/">Streamlit-App (live)</a></p>
