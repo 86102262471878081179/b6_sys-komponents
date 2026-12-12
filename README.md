@@ -42,7 +42,7 @@ pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-Die Logik liegt testbar ohne Streamlit in `sparten/05_oberflaeche/app_logik.py`. Nicht deployt: Für Streamlit Cloud müssen Repository, Branch und Startdatei `streamlit_app.py` erst in den App-Einstellungen gebunden werden.
+Die Logik liegt testbar ohne Streamlit in `sparten/05_oberflaeche/app_logik.py`. Streamlit live: Die App ist in Streamlit Community Cloud deployt (Repository, Branch `main`, Startdatei `streamlit_app.py`) und live geprüft: https://xrsql5e6gy8yu8yappfgymc.streamlit.app/
 
 ## Architektur
 
@@ -71,6 +71,7 @@ flowchart LR
   subgraph S5["05 Oberfläche"]
     W["Webador live"]
     V["Vercel-Plattform live"]
+    ST["Streamlit live"]
     API["API-Kern getestet; FastAPI-HTTP in-process getestet, nicht deployt"]
   end
   subgraph S6["06 Ausbau - geplant"]

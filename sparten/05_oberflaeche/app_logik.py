@@ -36,6 +36,7 @@ STATUS = (
     ("Registry, Hashkette, Cache, Parser, CALM", "real, getestet"),
     ("Policy-Engine, 5 Regeln", "real, getestet"),
     ("API-Kern", "real, getestet; FastAPI-HTTP in-process getestet, nicht deployt"),
+    ("Streamlit-App", "live in Streamlit Community Cloud, live geprüft"),
     ("Archiv, Index, 8 Bibliotheken", "real"),
     ("CLI", "real mit Teilen als Stub"),
     ("Core, Ingest, Rules, Transport, Deploy", "dokumentiert"),

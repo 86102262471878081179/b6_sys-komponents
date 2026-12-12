@@ -43,7 +43,7 @@
 <article class="card"><div class="num">02</div><h3>Dokumente</h3><p>Eingang, Formate, Hashwerte, Metadaten und Index. Der Registry-Parser ist als reine Funktion übernommen: Text hinein, Liste heraus, keine eingebetteten Daten.</p><span class="tag ok">Teile real</span></article>
 <article class="card"><div class="num">03</div><h3>Prüfung</h3><p>Dreizehn Prüfrollen, vier Vorzeichenzyklen, Prüfgates und ein CALM-Identifier-Validator. Gegenprüfung als Arbeitsmethode, nicht als Rechtsautomatik.</p><span class="tag ok">Methode real</span></article>
 <article class="card"><div class="num">04</div><h3>Archiv</h3><p>Chronologie, Bibliotheken und Duplikatprüfung. 94 klassifizierte Einträge, davon 73 ungeteilte Dateien in Monatsordner sortiert und verifiziert.</p><span class="tag ok">real</span></article>
-<article class="card"><div class="num">05</div><h3>Oberfläche</h3><p>Diese Seite, die Webador-Präsenz und lokale Audit-Werkzeuge. Ältere Oberflächen bleiben Quelle, bis sie gereinigt und geprüft sind.</p><span class="tag ok">real</span></article>
+<article class="card"><div class="num">05</div><h3>Oberfläche</h3><p>Diese Seite, die Webador-Präsenz, die <a href="https://xrsql5e6gy8yu8yappfgymc.streamlit.app/">Streamlit-App (live)</a> und lokale Audit-Werkzeuge. Ältere Oberflächen bleiben Quelle, bis sie gereinigt und geprüft sind.</p><span class="tag ok">real</span></article>
 <article class="card"><div class="num">06</div><h3>Ausbau</h3><p>Transport, API und Deploy sind dokumentiert. Consensus, Recovery, Cluster und Vector sind geplant — und stehen hier auch nur als geplant.</p><span class="tag plan">geplant</span></article>
 </div></section>
 
@@ -55,7 +55,7 @@
 <div class="node"><b>01 Kern</b><span>Policy-Engine: 5 Regeln, getestet</span><span>Registry: 114 Einträge, Validator</span><span>Hashkette, Cache, Parser, CALM: getestet</span><span>65 Tests grün</span></div><div class="arr" aria-hidden="true">→</div>
 <div class="node"><b>03 Prüfung</b><span>13 Prüfrollen: Arbeitsmethode</span><span>Primärbeleg vor Behauptung</span></div><div class="arr" aria-hidden="true">→</div>
 <div class="node"><b>04 Archiv</b><span>94 Drive-Einträge, 73 sortiert</span><span>8 Bibliotheken</span></div><div class="arr" aria-hidden="true">→</div>
-<div class="node"><b>05 Oberfläche</b><span>Webador live</span><span>Vercel-Plattform live</span><span>API-Kern getestet; FastAPI-HTTP in-process getestet, nicht deployt</span></div>
+<div class="node"><b>05 Oberfläche</b><span>Webador live</span><span>Vercel-Plattform live</span><span><a href="https://xrsql5e6gy8yu8yappfgymc.streamlit.app/">Streamlit live</a></span><span>API-Kern getestet; FastAPI-HTTP in-process getestet, nicht deployt</span></div>
 </div>
 <div class="flow">
 <div class="node planbox"><b>06 Ausbau — geplant, nicht integriert</b><span>Consensus, Recovery, Cluster, Vector</span><span>Go/Rust: Experiment</span></div>
@@ -76,6 +76,7 @@
 <tr><td>CALM-Validator</td><td>Identifier-Prüfung aus dem Cockpit, ohne Zertifizierungsanspruch übernommen.</td><td class="ok">real, getestet</td></tr>
 <tr><td>API-Kern</td><td>Health, Policy-Check, Hash, Chain-Verify als reine Standardbibliothek; enge CORS-Liste.</td><td class="ok">Logik getestet</td></tr>
 <tr><td>FastAPI-Schicht</td><td>Dünne HTTP-Schicht um den API-Kern. HTTP in-process getestet, nicht deployt.</td><td class="warn">in-process getestet, nicht deployt</td></tr>
+<tr><td>Streamlit-App</td><td>Registry-Suche und -Filter (114 Einträge, 98 dokumentiert, 16 geplant), Architektur, Policy-Check, Hash-Werkzeuge und CALM-Prüfung. <a href="https://xrsql5e6gy8yu8yappfgymc.streamlit.app/">App öffnen</a></td><td class="ok">Streamlit live</td></tr>
 <tr><td>Backend- und Cockpit-Monolithen</td><td>Große Quelldateien mit Altlasten; werden stückweise zerlegt, nicht ungeprüft kopiert.</td><td class="warn">Quelle</td></tr>
 <tr><td>Go und Rust</td><td>Ledger-, XJustiz- und Merkle-Experimente, ausdrücklich kein zweites Backend.</td><td class="plan">Experiment</td></tr>
 <tr><td>Consensus · Recovery · Cluster · Vector</td><td>Dokumentierte Zielbilder ohne Laufzeitnachweis.</td><td class="plan">geplant</td></tr>
@@ -170,7 +171,7 @@
 <article class="card"><h3>Diese Seite</h3><p>Statische Dateien: kein Tracking, keine externen Schriften oder Skripte, keine Formulare, keine Konten. Werkzeuge rechnen lokal, nur die öffentliche Registry-JSON wird von dieser Adresse geladen; beim Schließen ist die Sitzung weg.</p></article>
 <article class="card"><h3>Sensible Daten</h3><p>Keine Fallakten, Gesundheitsdaten oder Daten Minderjähriger in öffentlichen Repositories. Bitte keine sensiblen Unterlagen unaufgefordert senden.</p></article>
 </div>
-<p class="spaced-lg">Quellen und Details: <a href="README.md">README</a> · <a href="PRIVACY.md">Datenschutz</a> · <a href="SECURITY.md">Sicherheit</a> · <a href="https://github.com/86102262471878081179/b6_sys-komponents">GitHub-Repository</a></p>
+<p class="spaced-lg">Quellen und Details: <a href="README.md">README</a> · <a href="PRIVACY.md">Datenschutz</a> · <a href="SECURITY.md">Sicherheit</a> · <a href="https://github.com/86102262471878081179/b6_sys-komponents">GitHub-Repository</a> · <a href="https://xrsql5e6gy8yu8yappfgymc.streamlit.app/">Streamlit-App (live)</a></p>
 </section>
 </main>
 

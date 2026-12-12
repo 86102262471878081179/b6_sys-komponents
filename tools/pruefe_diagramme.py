@@ -24,7 +24,7 @@ PFLICHT = {
         "0 real ohne Code-Beleg",
         "13 Prüfrollen", "94 Drive-Einträge, 73 sortiert",
         "8 Bibliotheken", "Webador: live", "Vercel-Demo: live",
-        "Streamlit-App: gebaut, nicht deployt",
+        "Streamlit-App: live",
         "FastAPI HTTP: in-process getestet, nicht deployt",
         "Consensus, Recovery, Cluster, Vector", "Go/Rust: Experiment",
         "Unit-Tests grün",
@@ -39,7 +39,7 @@ PFLICHT = {
     "03_deploy.mmd": (
         "GitHub: Codequelle", "Vercel-Demo: live",
         "Webador: live, manuell gepflegt",
-        "Streamlit-App: gebaut, nicht deployt",
+        "Streamlit-App: live",
         "FastAPI HTTP: in-process getestet, nicht deployt",
         "alter Backend-Service (live, Quelle)",
         "6 Experiment-Services: 4 Free fehlgeschlagen, 2 suspendiert",

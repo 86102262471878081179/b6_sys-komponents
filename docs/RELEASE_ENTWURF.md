@@ -36,8 +36,9 @@ die unten genannten Integrationstests):
   Authentifizierung — nur lokal binden.
 - Saubere Streamlit-App (`streamlit_app.py`): Daten nur aus diesem
   Repository, Funktionen lokal in der Sitzung, einzige externe
-  Abhängigkeit Streamlit. Nicht als öffentlicher Dienst deployt;
-  Start lokal mit `streamlit run streamlit_app.py`.
+  Abhängigkeit Streamlit. Live in Streamlit Community Cloud und live
+  geprüft: https://xrsql5e6gy8yu8yappfgymc.streamlit.app/ Start lokal auch mit
+  `streamlit run streamlit_app.py`.
 - Statische Vercel-Demo ohne Tracking: Plattform-Seite mit lokalen
   Browser-Werkzeugen und Architekturkarte mit ehrlichem Status. Demo und
   Darstellung, kein Backend und kein Kundenportal.
@@ -67,7 +68,6 @@ anderes ausweisen.
 - [ ] Alten Draft erst nach Freigabe löschen oder ersetzen — nicht still,
       nicht in diesem Schritt.
 - [ ] Tag `v0.1.0` nur auf den verifizierten Commit; keine Hand-Assets.
-- [ ] Links nur auf existierende Ziele (Repo, Vercel-Demo) und einmal
-      lesen; Streamlit nicht als deployt darstellen, solange sie es
-      nicht ist.
+- [ ] Links nur auf existierende Ziele (Repo, Vercel-Demo, Streamlit-App)
+      und einmal lesen; Streamlit-Live-Status vor dem Tag erneut prüfen.
 - [ ] Keine Test-Lizenz, keine Preise, keine unbelegten Claims.

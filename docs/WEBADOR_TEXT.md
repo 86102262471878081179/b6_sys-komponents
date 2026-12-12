@@ -33,7 +33,7 @@ Behauptung. Der Mensch entscheidet.
 | Prüfmethodik | 13 Prüfrollen als Arbeitsmethode |
 | Unit-Tests | 65 Tests für den geprüften Kern |
 | FastAPI | HTTP-Schicht lokal in-process getestet. Nicht deployt, kein öffentlicher Dienst |
-| Streamlit-App | Neu gebaut und lokal geprüft. Nicht deployt |
+| Streamlit-App | Live in Streamlit Community Cloud und live geprüft: https://xrsql5e6gy8yu8yappfgymc.streamlit.app/ |
 
 ### Dokumentiert oder geplant
 
@@ -43,7 +43,6 @@ Behauptung. Der Mensch entscheidet.
 | Sparte 06 — Ausbau | Geplant beziehungsweise Experiment, nicht in den Kern integriert |
 | Consensus, Recovery, Cluster und Vector | Geplant |
 | Öffentlicher API-Dienst | Nicht vorhanden |
-| Öffentliche Streamlit-App | Erst nach einem Deploy |
 
 Dokumentiert heißt nicht laufend. Geplant heißt nicht vorhanden. Als real
 gilt nur, was im Code liegt und durch Tests oder einen anderen Primärbeleg
@@ -115,10 +114,12 @@ https://black-six-matrix.vercel.app/
 
 Die Demo ist kein Kundenportal und kein öffentlicher API-Dienst.
 
-**Streamlit — noch kein Link**
+**Streamlit — live**
 
-Die neue Streamlit-App ist gebaut und lokal geprüft, aber nicht deployt.
-Ein Link wird erst nach einem tatsächlichen Deploy ergänzt.
+https://xrsql5e6gy8yu8yappfgymc.streamlit.app/
+
+Die Streamlit-App ist in Streamlit Community Cloud deployt und live geprüft
+(114 Einträge, 98 dokumentiert, 16 geplant).
 
 ---
 
@@ -144,10 +145,10 @@ Unit-Tests für den geprüften Kern.
 
 ### Was läuft live?
 
-Diese Website und die Vercel-Demo sind erreichbar. Der Quellcode liegt auf
-GitHub. Die FastAPI-HTTP-Schicht wurde nur lokal in-process getestet und
-ist kein öffentlicher Dienst. Die neue Streamlit-App ist lokal geprüft,
-aber nicht deployt.
+Diese Website, die Vercel-Demo und die Streamlit-App (https://xrsql5e6gy8yu8yappfgymc.streamlit.app/)
+sind erreichbar. Der Quellcode liegt auf GitHub. Die
+FastAPI-HTTP-Schicht wurde nur lokal in-process getestet und ist kein
+öffentlicher Dienst.
 
 ### Kann ich sensible Unterlagen senden?
 
@@ -251,8 +252,8 @@ Oberfläche: Website, Demo und lokale Apps | b6_sys-komponents
 
 **Meta-Beschreibung**
 
-Website und Vercel-Demo sind erreichbar; FastAPI und die neue
-Streamlit-App sind lokal geprüft und nicht als öffentliche Dienste deployt.
+Website, Vercel-Demo und Streamlit-App sind erreichbar; FastAPI ist nur
+lokal in-process getestet und kein öffentlicher Dienst.
 
 ### Sparte 06 — Ausbau
 
@@ -293,8 +294,8 @@ Prüfung, Archiv, Oberfläche und geplantem Ausbau
 - **Testzahl-Platzhalter:** Der Platzhalter für die Unit-Testzahl muss vom
   Koordinator nach dem finalen Testlauf an allen Stellen durch die geprüfte
   Zahl ersetzt werden.
-- **Streamlit:** Keinen Link und keinen Button setzen, solange die neue App
-  nicht tatsächlich deployt und live geprüft ist.
+- **Streamlit:** Live in Streamlit Community Cloud und live geprüft;
+  Link https://xrsql5e6gy8yu8yappfgymc.streamlit.app/ darf gesetzt werden.
 - **Vercel:** Ausschließlich als nichtkommerzielle Demo beschriften, nicht
   als Kundenplattform oder öffentlichen Dienst.
 - **FastAPI:** Nur als lokal in-process getestet beschreiben; kein

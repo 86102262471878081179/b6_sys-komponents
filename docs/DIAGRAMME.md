@@ -43,7 +43,7 @@ flowchart LR
   subgraph S5["05 Oberfläche"]
     WEBADOR["Webador: live"]
     VERCEL["Vercel-Demo: live"]
-    STREAMLIT["Streamlit-App: gebaut, nicht deployt"]
+    STREAMLIT["Streamlit-App: live"]
     FASTAPI["FastAPI HTTP: in-process getestet, nicht deployt"]
   end
   subgraph S6["06 Ausbau - geplant"]
@@ -112,7 +112,7 @@ flowchart LR
   GITHUB["GitHub: Codequelle"]
   VERCEL["Vercel-Demo: live"]
   WEBADOR["Webador: live, manuell gepflegt"]
-  STREAMLIT["Streamlit-App: gebaut, nicht deployt"]
+  STREAMLIT["Streamlit-App: live"]
   FASTAPI["FastAPI HTTP: in-process getestet, nicht deployt"]
   COREEXP["Core-Experiment: lokal repariert, nicht gepusht"]
   subgraph RENDER["Render: Ist-Zustand"]
@@ -123,15 +123,16 @@ flowchart LR
   GITHUB --> VERCEL
   MENSCH -->|manuell| WEBADOR
   MENSCH -.->|Freigabe| LOKAL
-  GITHUB -.->|kein Deploy| STREAMLIT
+  GITHUB --> STREAMLIT
   LOKAL --> FASTAPI
   COREEXP -.->|nicht gepusht| RENDER
 ```
 
 Lesart: GitHub ist die Codequelle, die Vercel-Demo ist live, Webador
 ist live und wird manuell gepflegt, also nicht automatisch aus dem
-Repository gespeist. Streamlit-App und FastAPI HTTP sind gebaut
-beziehungsweise in-process getestet, aber nicht deployt. Render ist
+Repository gespeist. Die Streamlit-App ist live in Streamlit
+Community Cloud (https://xrsql5e6gy8yu8yappfgymc.streamlit.app/); FastAPI HTTP ist nur
+in-process getestet und nicht deployt. Render ist
 der Ist-Zustand, kein Zielbild: ein alter Backend-Service läuft, von
 den Experiment-Services sind vier Free-Deploys fehlgeschlagen und zwei
 suspendiert. Core-Experiment und lokales Paket sind nicht gepusht;

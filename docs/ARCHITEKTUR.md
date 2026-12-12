@@ -27,6 +27,7 @@ flowchart LR
   subgraph S5["05 Oberfläche"]
     W["Webador live"]
     V["Vercel-Plattform live"]
+    ST["Streamlit live"]
     API["API-Kern getestet; FastAPI-HTTP in-process getestet, nicht deployt"]
   end
   subgraph S6["06 Ausbau - geplant"]
@@ -48,6 +49,8 @@ flowchart LR
   2026-12-12: 65 Tests). Die FastAPI-HTTP-Schicht ist lokal in-process
   getestet (5 Integrationstests), nicht deployt; kein Netzwerk- oder Lasttest.
   Vier kleine Karten stehen in `DIAGRAMME.md`, Zahlen in `../status.json`.
+- Die Streamlit-App ist live in Streamlit Community Cloud und live
+  geprüft: https://xrsql5e6gy8yu8yappfgymc.streamlit.app/
 - Sparte 06 ist geplant beziehungsweise Experiment und nicht in den Kern
   integriert.
 - Registry-Stand: 114 Einträge, 98 dokumentiert, 16 geplant, 0 als „real"

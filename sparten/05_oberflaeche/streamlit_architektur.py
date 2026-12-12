@@ -1,4 +1,4 @@
-"""Architektur-Seite fuer die spaetere saubere Streamlit-App.
+"""Architektur-Seite fuer die saubere Streamlit-App (live).
 
 Einzige Fremdabhaengigkeit ist Streamlit, und die wird erst in render()
 importiert. So bleiben Quelle und Struktur ohne installiertes Streamlit
@@ -21,7 +21,7 @@ SPARTEN = (
     ("03 Prüfung", ("13 Prüfrollen: Arbeitsmethode",
                     "Primärbeleg vor Behauptung")),
     ("04 Archiv", ("94 Drive-Einträge, 73 sortiert", "8 Bibliotheken")),
-    ("05 Oberfläche", ("Webador live", "Vercel-Plattform live",
+    ("05 Oberfläche", ("Webador live", "Vercel-Plattform live", "Streamlit live",
                        "API-Kern getestet; FastAPI-HTTP in-process getestet, nicht deployt")),
     ("06 Ausbau - geplant, nicht integriert",
      ("Consensus, Recovery, Cluster, Vector", "Go/Rust: Experiment")),

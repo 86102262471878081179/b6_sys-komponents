@@ -63,7 +63,12 @@ class StatusSyncTests(unittest.TestCase):
             self.assertNotIn("nur Syntax", t, name)
             self.assertNotIn("nicht laufzeitgetestet", t, name)
         self.assertIn("in-process", STATUS["komponenten"]["fastapi_http"])
-        self.assertIn("nicht deployt", STATUS["komponenten"]["streamlit_app"])
+        self.assertIn("live", STATUS["komponenten"]["streamlit_app"])
+        self.assertNotIn("nicht deployt", STATUS["komponenten"]["streamlit_app"])
+        self.assertIn("nicht deployt", STATUS["komponenten"]["fastapi_http"])
+        self.assertEqual(STATUS["links"]["streamlit"], "https://xrsql5e6gy8yu8yappfgymc.streamlit.app/")
+        self.assertIn("Streamlit live", text("index.html"))
+        self.assertIn(STATUS["links"]["streamlit"], text("index.html"))
         for url in STATUS["links"].values():
             self.assertTrue(url.startswith("https://"))
 
