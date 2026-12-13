@@ -27,7 +27,7 @@
     "-s",
     "tests/unit",
     "-t",
-    "tests/unit"
+    "."
   ],
   "python.analysis.typeCheckingMode": "basic",
   "[python]": {
