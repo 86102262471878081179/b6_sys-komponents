@@ -1,10 +1,16 @@
+# b6_sys-komponents — Streamlit-Theme, elitaeres Black Metallic.
+# Lokale Vorlage des Elite-Designpakets (2026-12-13).
+# Zielpfad bei spaeterer, getrennt gepruefter Anwendung:
+#   .streamlit/config.toml im Root von b6_sys-komponents (Branch main)
+# Keine neue Abhaengigkeit, keine externen Fonts, kein Tracking.
+
 [theme]
 base = "dark"
-primaryColor = "#c8ccd6"
-backgroundColor = "#0a0b0d"
-secondaryBackgroundColor = "#16181d"
+primaryColor = "#f4f5f7"
+backgroundColor = "#050506"
+secondaryBackgroundColor = "#14161a"
 textColor = "#f4f5f7"
-font = "serif"
+font = "sans serif"
 
 [server]
 headless = true
