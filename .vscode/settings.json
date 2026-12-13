@@ -1,0 +1,48 @@
+{
+  "workbench.colorTheme": "Default Dark Modern",
+  "workbench.colorCustomizations": {
+    "editor.background": "#0B0B0D",
+    "editor.foreground": "#E8E8EC",
+    "sideBar.background": "#121216",
+    "activityBar.background": "#09090B",
+    "statusBar.background": "#17171C",
+    "titleBar.activeBackground": "#121216",
+    "terminal.background": "#0B0B0D",
+    "editorCursor.foreground": "#C9A86A",
+    "editorLineNumber.activeForeground": "#C9A86A"
+  },
+  "editor.fontSize": 14,
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {},
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.eol": "\n",
+  "python.testing.pytestEnabled": false,
+  "python.testing.unittestEnabled": true,
+  "python.testing.unittestArgs": [
+    "-v",
+    "-s",
+    "tests/unit"
+  ],
+  "python.analysis.typeCheckingMode": "basic",
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.tabSize": 2
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.tabSize": 2
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on"
+  },
+  "ruff.lint.enable": true,
+  "git.openRepositoryInParentFolders": "never",
+  "security.workspace.trust.enabled": true
+}

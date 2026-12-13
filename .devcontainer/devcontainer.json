@@ -1,15 +1,88 @@
 {
-  "forwardPorts": [
-    8501
-  ],
-  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "name": "b6_sys-komponents",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [
+    8501,
+    8000
+  ],
   "portsAttributes": {
     "8501": {
-      "label": "Streamlit (lokal)",
-      "onAutoForward": "ignore"
+      "label": "Streamlit (privat)",
+      "onAutoForward": "ignore",
+      "visibility": "private"
+    },
+    "8000": {
+      "label": "FastAPI (privat, lokal)",
+      "onAutoForward": "ignore",
+      "visibility": "private"
     }
   },
-  "postCreateCommand": "python -m pip install --no-cache-dir -r requirements.txt -r api/requirements-test.txt",
-  "remoteUser": "vscode"
+  "postCreateCommand": "python -m pip install --no-cache-dir -r requirements.txt -r api/requirements.txt -r api/requirements-test.txt",
+  "remoteUser": "vscode",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    },
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "bierner.markdown-mermaid",
+        "EditorConfig.EditorConfig",
+        "GitHub.vscode-pull-request-github",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "workbench.colorTheme": "Default Dark Modern",
+        "workbench.colorCustomizations": {
+          "editor.background": "#0B0B0D",
+          "editor.foreground": "#E8E8EC",
+          "sideBar.background": "#121216",
+          "activityBar.background": "#09090B",
+          "statusBar.background": "#17171C",
+          "titleBar.activeBackground": "#121216",
+          "terminal.background": "#0B0B0D",
+          "editorCursor.foreground": "#C9A86A",
+          "editorLineNumber.activeForeground": "#C9A86A"
+        },
+        "editor.fontSize": 14,
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.detectIndentation": false,
+        "editor.formatOnSave": false,
+        "editor.codeActionsOnSave": {},
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true,
+        "files.eol": "\n",
+        "python.testing.pytestEnabled": false,
+        "python.testing.unittestEnabled": true,
+        "python.testing.unittestArgs": [
+          "-v",
+          "-s",
+          "tests/unit"
+        ],
+        "python.analysis.typeCheckingMode": "basic",
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        },
+        "[json]": {
+          "editor.defaultFormatter": "vscode.json-language-features",
+          "editor.tabSize": 2
+        },
+        "[jsonc]": {
+          "editor.defaultFormatter": "vscode.json-language-features",
+          "editor.tabSize": 2
+        },
+        "[markdown]": {
+          "editor.wordWrap": "on"
+        },
+        "ruff.lint.enable": true,
+        "git.openRepositoryInParentFolders": "never",
+        "security.workspace.trust.enabled": true
+      }
+    }
+  }
 }
