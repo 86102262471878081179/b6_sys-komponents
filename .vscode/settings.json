@@ -1,5 +1,5 @@
 {
-  "workbench.colorTheme": "Default Dark Modern",
+  "workbench.colorTheme": "Dark Modern",
   "workbench.colorCustomizations": {
     "editor.background": "#0B0B0D",
     "editor.foreground": "#E8E8EC",
@@ -25,6 +25,8 @@
   "python.testing.unittestArgs": [
     "-v",
     "-s",
+    "tests/unit",
+    "-t",
     "tests/unit"
   ],
   "python.analysis.typeCheckingMode": "basic",
