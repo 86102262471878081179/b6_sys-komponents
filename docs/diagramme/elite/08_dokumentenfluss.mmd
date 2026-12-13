@@ -1,0 +1,32 @@
+flowchart TD
+  classDef mensch fill:#17130a,stroke:#d4af37,stroke-width:2.5px,color:#f5e9c9
+  classDef live fill:#0d1f15,stroke:#2ea043,stroke-width:2px,color:#e6edf3
+  classDef getestet fill:#101a26,stroke:#58a6ff,stroke-width:2px,color:#e6edf3
+  classDef methode fill:#1a1426,stroke:#bc8cff,stroke-width:1.5px,color:#e6edf3
+  classDef dokumentiert fill:#161b22,stroke:#c0c6d0,stroke-width:1.5px,stroke-dasharray:5 3,color:#e6edf3
+  classDef geplant fill:#21262d,stroke:#8b949e,stroke-dasharray:3 3,color:#c9d1d9
+  classDef blockiert fill:#2a1215,stroke:#f85149,stroke-width:2px,color:#ffdcd7
+  classDef ungeprueft fill:#241a08,stroke:#d29922,stroke-dasharray:5 3,color:#f0e0b6
+  classDef quelle fill:#14171c,stroke:#e6edf3,stroke-width:1.5px,color:#e6edf3
+  QUELLE["Quelle<br/>Original unverändert"]:::quelle
+  HERKUNFT["Hash und Herkunft<br/>festhalten"]:::methode
+  SCAN["Quarantäne-Scan<br/>sensible Inhalte prüfen"]:::methode
+  BESTANDEN{"Scan<br/>bestanden?"}:::methode
+  ZERLEGEN["Zerlegen<br/>Komponenten und Behauptungen trennen"]:::methode
+  TESTS["Unit-Tests grün"]:::getestet
+  GEGEN["Gegenprüfung<br/>Primärbeleg und Prüfrollen"]:::methode
+  POLICY["Policy-Engine · 5 Regeln<br/>nur Aktionsnamen, kein Inhalts-Scan"]:::getestet
+  FREIGABE{"Menschliche<br/>Freigabe?"}:::mensch
+  OBERFLAECHE["Erst dann<br/>Oberfläche"]:::live
+  ROT["Rot · Ablehnung<br/>nicht veröffentlichen"]:::blockiert
+  QUELLE --> HERKUNFT
+  HERKUNFT --> SCAN
+  SCAN --> BESTANDEN
+  BESTANDEN -->|Ja| ZERLEGEN
+  BESTANDEN -->|Nein| ROT
+  ZERLEGEN --> TESTS
+  TESTS --> GEGEN
+  GEGEN --> FREIGABE
+  POLICY -.->|Aktion bewerten| FREIGABE
+  FREIGABE -->|Ja| OBERFLAECHE
+  FREIGABE -->|Nein| ROT

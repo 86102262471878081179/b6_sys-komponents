@@ -1,0 +1,40 @@
+flowchart TD
+  classDef mensch fill:#17130a,stroke:#d4af37,stroke-width:2.5px,color:#f5e9c9
+  classDef live fill:#0d1f15,stroke:#2ea043,stroke-width:2px,color:#e6edf3
+  classDef getestet fill:#101a26,stroke:#58a6ff,stroke-width:2px,color:#e6edf3
+  classDef methode fill:#1a1426,stroke:#bc8cff,stroke-width:1.5px,color:#e6edf3
+  classDef dokumentiert fill:#161b22,stroke:#c0c6d0,stroke-width:1.5px,stroke-dasharray:5 3,color:#e6edf3
+  classDef geplant fill:#21262d,stroke:#8b949e,stroke-dasharray:3 3,color:#c9d1d9
+  classDef blockiert fill:#2a1215,stroke:#f85149,stroke-width:2px,color:#ffdcd7
+  classDef ungeprueft fill:#241a08,stroke:#d29922,stroke-dasharray:5 3,color:#f0e0b6
+  classDef quelle fill:#14171c,stroke:#e6edf3,stroke-width:1.5px,color:#e6edf3
+  ZIEL["Ein Gegenstand<br/>13 Prüfperspektiven"]:::quelle
+  subgraph A["ANGRIFF UND SCHUTZ"]
+    R01["01 Advocatus Diaboli<br/>Angriffsfläche offenlegen"]:::methode
+    R02["02 Advocatus Dei<br/>Schutzanspruch verankern"]:::methode
+    R03["03 Steelman<br/>stärkstes Gegenargument"]:::methode
+    R04["04 Pre-Mortem<br/>Verwerfungsgründe vorab"]:::methode
+    R05["05 Chaos Monkey<br/>Stresstest der Abläufe"]:::methode
+  end
+  subgraph B["SYSTEM UND MACHT"]
+    R06["06 Franz Kafka<br/>Labyrinthe und Schleifen"]:::methode
+    R07["07 Niklas Luhmann<br/>Systemcodes trennen"]:::methode
+    R08["08 Michel Foucault<br/>Machtasymmetrien"]:::methode
+    R09["09 Sigmund Freud / Polyvagal<br/>Affektlagen"]:::methode
+    R10["10 Family-Systemik<br/>Verhältnismäßigkeit"]:::methode
+  end
+  subgraph C["IDENTITÄT, BELEG, FRIST"]
+    R11["11 Twins / Identität<br/>Namen, Zeichen, Zeitstempel"]:::methode
+    R12["12 Karl Popper<br/>Falsifikator"]:::methode
+    R13["13 Fristen-Wächter<br/>Fristen und Zustellung"]:::methode
+  end
+  MENSCH["Mensch entscheidet<br/>Methode ersetzt kein Urteil"]:::mensch
+  ZIEL --> A
+  ZIEL --> B
+  ZIEL --> C
+  A --> MENSCH
+  B --> MENSCH
+  C --> MENSCH
+  style A fill:transparent,stroke:#8b949e,stroke-width:1.5px
+  style B fill:transparent,stroke:#8b949e,stroke-width:1.5px
+  style C fill:transparent,stroke:#8b949e,stroke-width:1.5px

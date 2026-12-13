@@ -1,0 +1,24 @@
+flowchart LR
+  classDef mensch fill:#17130a,stroke:#d4af37,stroke-width:2.5px,color:#f5e9c9
+  classDef live fill:#0d1f15,stroke:#2ea043,stroke-width:2px,color:#e6edf3
+  classDef getestet fill:#101a26,stroke:#58a6ff,stroke-width:2px,color:#e6edf3
+  classDef methode fill:#1a1426,stroke:#bc8cff,stroke-width:1.5px,color:#e6edf3
+  classDef dokumentiert fill:#161b22,stroke:#c0c6d0,stroke-width:1.5px,stroke-dasharray:5 3,color:#e6edf3
+  classDef geplant fill:#21262d,stroke:#8b949e,stroke-dasharray:3 3,color:#c9d1d9
+  classDef blockiert fill:#2a1215,stroke:#f85149,stroke-width:2px,color:#ffdcd7
+  classDef ungeprueft fill:#241a08,stroke:#d29922,stroke-dasharray:5 3,color:#f0e0b6
+  classDef quelle fill:#14171c,stroke:#e6edf3,stroke-width:1.5px,color:#e6edf3
+  QUELLE["QUELLE<br/>Original, Eingang, Gegenstand"]:::quelle
+  MENSCH["MENSCH<br/>entscheidet und gibt frei"]:::mensch
+  LIVE["LIVE<br/>öffentlich erreichbar, geprüft"]:::live
+  GETESTET["GETESTET / LOKAL<br/>Code plus Tests, nicht deployt"]:::getestet
+  METHODE["METHODE<br/>Arbeitsweise, keine Automatik"]:::methode
+  DOK["DOKUMENTIERT<br/>beschrieben, kein Laufzeitanspruch"]:::dokumentiert
+  GEPLANT["GEPLANT / EXPERIMENT<br/>nicht integriert"]:::geplant
+  BLOCKIERT["BLOCKIERT / ROT<br/>Stopp ist ein echtes Ergebnis"]:::blockiert
+  UNGEPRUEFT["UNGEPRÜFT<br/>offen benannt, nicht geraten"]:::ungeprueft
+  QUELLE --> MENSCH
+  MENSCH --> LIVE
+  GETESTET --> METHODE
+  DOK -.-> GEPLANT
+  BLOCKIERT -.-> UNGEPRUEFT

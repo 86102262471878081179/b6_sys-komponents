@@ -1,0 +1,30 @@
+flowchart LR
+  classDef mensch fill:#17130a,stroke:#d4af37,stroke-width:2.5px,color:#f5e9c9
+  classDef live fill:#0d1f15,stroke:#2ea043,stroke-width:2px,color:#e6edf3
+  classDef getestet fill:#101a26,stroke:#58a6ff,stroke-width:2px,color:#e6edf3
+  classDef methode fill:#1a1426,stroke:#bc8cff,stroke-width:1.5px,color:#e6edf3
+  classDef dokumentiert fill:#161b22,stroke:#c0c6d0,stroke-width:1.5px,stroke-dasharray:5 3,color:#e6edf3
+  classDef geplant fill:#21262d,stroke:#8b949e,stroke-dasharray:3 3,color:#c9d1d9
+  classDef blockiert fill:#2a1215,stroke:#f85149,stroke-width:2px,color:#ffdcd7
+  classDef ungeprueft fill:#241a08,stroke:#d29922,stroke-dasharray:5 3,color:#f0e0b6
+  classDef quelle fill:#14171c,stroke:#e6edf3,stroke-width:1.5px,color:#e6edf3
+  EINGANG["Geprüfter Eingang<br/>erst nach Prüfung"]:::methode
+  subgraph BESTAND["BESTAND · STAND SIEHE STATUS-TABELLE"]
+    DRIVE["94 Drive-Einträge<br/>klassifiziert"]:::dokumentiert
+    SORTIERT["73 Dateien<br/>sortiert"]:::dokumentiert
+    BIB["8 Bibliotheken"]:::dokumentiert
+    INDEX["74 Einträge<br/>im Modul-Index"]:::dokumentiert
+  end
+  REGISTRY["Registry · getestet<br/>114 Einträge"]:::getestet
+  AUDIT["Registry-Audit<br/>98 dokumentiert · 16 geplant"]:::getestet
+  NULL["0 als real<br/>ohne Code-Beleg"]:::blockiert
+  AUSGABE["Nur Freigegebenes<br/>auf Oberflächen"]:::mensch
+  EINGANG --> DRIVE
+  DRIVE --> SORTIERT
+  SORTIERT --> BIB
+  BIB --> INDEX
+  INDEX --> REGISTRY
+  REGISTRY --> AUDIT
+  AUDIT -.-> NULL
+  REGISTRY -.->|Freigabe| AUSGABE
+  style BESTAND fill:transparent,stroke:#8b949e,stroke-width:1.5px

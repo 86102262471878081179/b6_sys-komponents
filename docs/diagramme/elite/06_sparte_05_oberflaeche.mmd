@@ -1,0 +1,31 @@
+flowchart LR
+  classDef mensch fill:#17130a,stroke:#d4af37,stroke-width:2.5px,color:#f5e9c9
+  classDef live fill:#0d1f15,stroke:#2ea043,stroke-width:2px,color:#e6edf3
+  classDef getestet fill:#101a26,stroke:#58a6ff,stroke-width:2px,color:#e6edf3
+  classDef methode fill:#1a1426,stroke:#bc8cff,stroke-width:1.5px,color:#e6edf3
+  classDef dokumentiert fill:#161b22,stroke:#c0c6d0,stroke-width:1.5px,stroke-dasharray:5 3,color:#e6edf3
+  classDef geplant fill:#21262d,stroke:#8b949e,stroke-dasharray:3 3,color:#c9d1d9
+  classDef blockiert fill:#2a1215,stroke:#f85149,stroke-width:2px,color:#ffdcd7
+  classDef ungeprueft fill:#241a08,stroke:#d29922,stroke-dasharray:5 3,color:#f0e0b6
+  classDef quelle fill:#14171c,stroke:#e6edf3,stroke-width:1.5px,color:#e6edf3
+  GITHUB["GitHub<br/>Codequelle, Branch main"]:::live
+  subgraph LIVE["LIVE"]
+    WEBADOR["Webador · live<br/>manuell gepflegt"]:::live
+    VERCEL["Vercel-Plattform · live<br/>aus dem Hauptrepo"]:::live
+    STREAMLIT["Streamlit-App · live<br/>main · streamlit_app.py"]:::live
+  end
+  subgraph LOKAL["LOKAL / NICHT DEPLOYT"]
+    FASTAPI["FastAPI HTTP<br/>in-process getestet"]:::getestet
+    APIKERN["API-Kern<br/>getestet"]:::getestet
+  end
+  DOKU["README und Kartenfamilie<br/>Tabelle vor Bild"]:::dokumentiert
+  MENSCH["Mensch<br/>pflegt und gibt frei"]:::mensch
+  GITHUB --> VERCEL
+  GITHUB --> STREAMLIT
+  GITHUB --> DOKU
+  MENSCH -->|manuell| WEBADOR
+  MENSCH -.->|Freigabe| GITHUB
+  APIKERN --> FASTAPI
+  FASTAPI -.->|nicht deployt| LIVE
+  style LIVE fill:transparent,stroke:#8b949e,stroke-width:1.5px
+  style LOKAL fill:transparent,stroke:#8b949e,stroke-width:1.5px

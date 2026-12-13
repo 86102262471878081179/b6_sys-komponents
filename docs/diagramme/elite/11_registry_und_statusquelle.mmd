@@ -1,0 +1,32 @@
+flowchart TD
+  classDef mensch fill:#17130a,stroke:#d4af37,stroke-width:2.5px,color:#f5e9c9
+  classDef live fill:#0d1f15,stroke:#2ea043,stroke-width:2px,color:#e6edf3
+  classDef getestet fill:#101a26,stroke:#58a6ff,stroke-width:2px,color:#e6edf3
+  classDef methode fill:#1a1426,stroke:#bc8cff,stroke-width:1.5px,color:#e6edf3
+  classDef dokumentiert fill:#161b22,stroke:#c0c6d0,stroke-width:1.5px,stroke-dasharray:5 3,color:#e6edf3
+  classDef geplant fill:#21262d,stroke:#8b949e,stroke-dasharray:3 3,color:#c9d1d9
+  classDef blockiert fill:#2a1215,stroke:#f85149,stroke-width:2px,color:#ffdcd7
+  classDef ungeprueft fill:#241a08,stroke:#d29922,stroke-dasharray:5 3,color:#f0e0b6
+  classDef quelle fill:#14171c,stroke:#e6edf3,stroke-width:1.5px,color:#e6edf3
+  REGISTRY["Registry<br/>114 Einträge"]:::getestet
+  subgraph AUFTEILUNG["AUFTEILUNG"]
+    ENT["91 Entitäten"]:::dokumentiert
+    NB["23 Notebook-Einträge"]:::dokumentiert
+    DOK["98 dokumentiert"]:::dokumentiert
+    GEPLANT["16 geplant"]:::geplant
+  end
+  NULL["0 als real<br/>ohne Code-Beleg"]:::blockiert
+  VALIDATOR["Validator<br/>und Audit"]:::getestet
+  STATUS["status.json<br/>Zahlen · Komponenten · Links"]:::getestet
+  SYNC["Sync-Tests<br/>Texte gegen Statusquelle"]:::getestet
+  FLAECHEN["README · Architektur<br/>Plattform · Karten"]:::live
+  REGISTRY --> ENT
+  REGISTRY --> NB
+  REGISTRY --> DOK
+  REGISTRY --> GEPLANT
+  REGISTRY --> VALIDATOR
+  VALIDATOR -.-> NULL
+  VALIDATOR --> STATUS
+  STATUS --> SYNC
+  SYNC --> FLAECHEN
+  style AUFTEILUNG fill:transparent,stroke:#8b949e,stroke-width:1.5px

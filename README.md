@@ -46,43 +46,80 @@ Die Logik liegt testbar ohne Streamlit in `sparten/05_oberflaeche/app_logik.py`.
 
 ## Architektur
 
-Sechs Sparten, ehrlicher Status, Geplantes sichtbar getrennt. Ausführlich: [docs/ARCHITEKTUR.md](./docs/ARCHITEKTUR.md).
+Sechs Sparten, ehrlicher Status, Geplantes sichtbar getrennt. Status
+steht in jeder Karte auch im Knotentext, nicht nur in der Farbe: Gold
+entscheidet, Grün ist live, Blau ist getestet oder lokal, Violett ist
+Methode, Silber gestrichelt ist dokumentiert, Grau gestrichelt ist
+geplant, Rot ist Stopp oder blockiert.
+
+| Stand | Wert | Quelle |
+|---|---|---|
+| 2026-12-12 | 65 Python-Unit-Tests OK, 5 FastAPI-Tests nur in-process | `status.json` |
+| 2026-12-12 | Registry 114 Einträge, 98 dokumentiert, 16 geplant, 0 real ohne Code-Beleg | `status.json` |
+| 2026-12-12 | Webador, Vercel und Streamlit live; FastAPI HTTP nicht deployt | `status.json` |
+| 2026-12-12 | GitHub-Actions-Workflow blockiert, kein Lauf behauptet | Projektprüfung |
+
+Dreizehn Karten mit Legende, je einer Karte pro Sparte, Dokumentenfluss,
+den 13 Prüfrollen, Deploy-Grenzen, Registry und Rückfall:
+[docs/KARTENFAMILIE.md](./docs/KARTENFAMILIE.md). Die älteren vier Karten
+bleiben in [docs/DIAGRAMME.md](./docs/DIAGRAMME.md), ausführliche
+Architektur in [docs/ARCHITEKTUR.md](./docs/ARCHITEKTUR.md).
 
 ```mermaid
 flowchart LR
-  T["Thomas entscheidet"] --> G["Graf von Muse"]
-  Q["Quellen: PDF, Drive, Bilder"] --> S2
-  subgraph S1["01 Kern"]
-    PE["Policy-Engine: 5 Regeln, getestet"]
-    REG["Registry: 114 Einträge, Validator"]
-    CH["Hashkette, Cache, Parser, CALM: getestet"]
+  classDef mensch fill:#17130a,stroke:#d4af37,stroke-width:2.5px,color:#f5e9c9
+  classDef live fill:#0d1f15,stroke:#2ea043,stroke-width:2px,color:#e6edf3
+  classDef getestet fill:#101a26,stroke:#58a6ff,stroke-width:2px,color:#e6edf3
+  classDef methode fill:#1a1426,stroke:#bc8cff,stroke-width:1.5px,color:#e6edf3
+  classDef dokumentiert fill:#161b22,stroke:#c0c6d0,stroke-width:1.5px,stroke-dasharray:5 3,color:#e6edf3
+  classDef geplant fill:#21262d,stroke:#8b949e,stroke-dasharray:3 3,color:#c9d1d9
+  classDef blockiert fill:#2a1215,stroke:#f85149,stroke-width:2px,color:#ffdcd7
+  classDef ungeprueft fill:#241a08,stroke:#d29922,stroke-dasharray:5 3,color:#f0e0b6
+  classDef quelle fill:#14171c,stroke:#e6edf3,stroke-width:1.5px,color:#e6edf3
+  MENSCH["Thomas entscheidet<br/>Mensch gibt frei"]:::mensch
+  QUELLEN["Quellen<br/>PDF · Drive · Bilder"]:::quelle
+  TESTS["Unit-Tests grün<br/>Stand siehe Status-Tabelle"]:::getestet
+  subgraph S1["01 · KERN"]
+    POLICY["Policy-Engine · getestet<br/>5 Regeln, nur Aktionsnamen"]:::getestet
+    REGISTRY["Registry · getestet<br/>114 Einträge, Validator"]:::getestet
+    KERN["Hashkette · Cache · Parser · CALM<br/>getestet"]:::getestet
   end
-  subgraph S2["02 Dokumente"]
-    IN["Eingang, Hash, Metadaten, Index: dokumentiert"]
+  subgraph S2["02 · DOKUMENTE"]
+    DOK["Eingang · Hash · Metadaten · Index<br/>dokumentiert"]:::dokumentiert
   end
-  subgraph S3["03 Prüfung"]
-    RV["13 Prüfrollen: Arbeitsmethode"]
-    EV["Primärbeleg vor Behauptung"]
+  subgraph S3["03 · PRÜFUNG"]
+    ROLLEN["13 Prüfrollen<br/>Arbeitsmethode"]:::methode
+    BELEG["Primärbeleg<br/>vor Behauptung"]:::methode
   end
-  subgraph S4["04 Archiv"]
-    AR["94 Drive-Einträge, 73 sortiert"]
-    LB["8 Bibliotheken"]
+  subgraph S4["04 · ARCHIV"]
+    ARCHIV["94 Drive-Einträge<br/>73 sortiert"]:::dokumentiert
+    BIB["8 Bibliotheken<br/>74 im Modul-Index"]:::dokumentiert
   end
-  subgraph S5["05 Oberfläche"]
-    W["Webador live"]
-    V["Vercel-Plattform live"]
-    ST["Streamlit live"]
-    API["API-Kern getestet; FastAPI-HTTP in-process getestet, nicht deployt"]
+  subgraph S5["05 · OBERFLÄCHE"]
+    WEBADOR["Webador · live<br/>manuell gepflegt"]:::live
+    VERCEL["Vercel-Plattform · live"]:::live
+    STREAMLIT["Streamlit-App · live"]:::live
+    FASTAPI["FastAPI HTTP · lokal<br/>in-process getestet, nicht deployt"]:::getestet
   end
-  subgraph S6["06 Ausbau - geplant"]
-    P["Consensus, Recovery, Cluster, Vector"]
-    X["Go/Rust: Experiment"]
+  subgraph S6["06 · AUSBAU"]
+    GEPLANT["Consensus · Recovery<br/>Cluster · Vector · geplant"]:::geplant
+    EXPERIMENT["Go / Rust<br/>Experiment, nicht integriert"]:::geplant
   end
-  S2 --> S1 --> S3 --> S4 --> S5
-  G --> S3
-  T -. Freigabe .-> S5
-  TESTS["65 Tests grün"] --> S1
-  S1 -. nicht integriert .-> S6
+  QUELLEN --> S2
+  S2 --> S1
+  S1 --> S3
+  S3 --> S4
+  S4 --> S5
+  TESTS --> S1
+  MENSCH --> S3
+  MENSCH -.->|Freigabe| S5
+  S1 -.->|nicht integriert| S6
+  style S1 fill:transparent,stroke:#8b949e,stroke-width:1.5px
+  style S2 fill:transparent,stroke:#8b949e,stroke-width:1.5px
+  style S3 fill:transparent,stroke:#8b949e,stroke-width:1.5px
+  style S4 fill:transparent,stroke:#8b949e,stroke-width:1.5px
+  style S5 fill:transparent,stroke:#8b949e,stroke-width:1.5px
+  style S6 fill:transparent,stroke:#8b949e,stroke-width:1.5px
 ```
 
 ## Regeln

@@ -1,0 +1,32 @@
+flowchart TD
+  classDef mensch fill:#17130a,stroke:#d4af37,stroke-width:2.5px,color:#f5e9c9
+  classDef live fill:#0d1f15,stroke:#2ea043,stroke-width:2px,color:#e6edf3
+  classDef getestet fill:#101a26,stroke:#58a6ff,stroke-width:2px,color:#e6edf3
+  classDef methode fill:#1a1426,stroke:#bc8cff,stroke-width:1.5px,color:#e6edf3
+  classDef dokumentiert fill:#161b22,stroke:#c0c6d0,stroke-width:1.5px,stroke-dasharray:5 3,color:#e6edf3
+  classDef geplant fill:#21262d,stroke:#8b949e,stroke-dasharray:3 3,color:#c9d1d9
+  classDef blockiert fill:#2a1215,stroke:#f85149,stroke-width:2px,color:#ffdcd7
+  classDef ungeprueft fill:#241a08,stroke:#d29922,stroke-dasharray:5 3,color:#f0e0b6
+  classDef quelle fill:#14171c,stroke:#e6edf3,stroke-width:1.5px,color:#e6edf3
+  QUELLE["Quelle<br/>PDF · Drive · Bilder"]:::quelle
+  ORIGINAL["Original<br/>unverändert lassen"]:::methode
+  HERKUNFT["Hash und Herkunft<br/>festhalten"]:::methode
+  subgraph DOKU["DOKUMENTIERT, NICHT ALS LAUFZEIT BEHAUPTET"]
+    EINGANG["Eingang / Ingest"]:::dokumentiert
+    META["Metadaten"]:::dokumentiert
+    INDEX["Index"]:::dokumentiert
+    TRANSPORT["Rules · Transport · API · Deploy<br/>dokumentiert"]:::dokumentiert
+  end
+  UMFANG["Dokumentation<br/>91 und 274 Seiten"]:::dokumentiert
+  SCAN["Quarantäne-Scan<br/>sensible Inhalte prüfen"]:::methode
+  ROT["Rot<br/>nicht veröffentlichen"]:::blockiert
+  QUELLE --> ORIGINAL
+  ORIGINAL --> HERKUNFT
+  HERKUNFT --> SCAN
+  SCAN --> EINGANG
+  EINGANG --> META
+  META --> INDEX
+  UMFANG -.-> DOKU
+  SCAN -.->|Treffer| ROT
+  INDEX -.-> TRANSPORT
+  style DOKU fill:transparent,stroke:#8b949e,stroke-width:1.5px
