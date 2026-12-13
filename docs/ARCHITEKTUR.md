@@ -37,7 +37,7 @@ flowchart LR
   S2 --> S1 --> S3 --> S4 --> S5
   G --> S3
   T -. Freigabe .-> S5
-  TESTS["65 Tests grün"] --> S1
+  TESTS["79 Tests grün"] --> S1
   S1 -. nicht integriert .-> S6
 ```
 
@@ -46,7 +46,7 @@ flowchart LR
 - Der Fluss läuft von den Quellen über Dokumente, Kern und Prüfung ins Archiv
   und erst dann auf eine Oberfläche. Veröffentlicht wird nur mit Freigabe.
 - „Getestet" heißt: Code im Repository plus grüne Unit-Tests (Stand
-  2026-12-12: 65 Tests). Die FastAPI-HTTP-Schicht ist lokal in-process
+  2026-12-12: 79 Tests). Die FastAPI-HTTP-Schicht ist lokal in-process
   getestet (5 Integrationstests), nicht deployt; kein Netzwerk- oder Lasttest.
   Vier kleine Karten stehen in `DIAGRAMME.md`, Zahlen in `../status.json`.
 - Die Streamlit-App ist live in Streamlit Community Cloud und live

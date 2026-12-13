@@ -376,7 +376,17 @@
   }
 
 
+  function parseExpandedStatus(data) {
+    if (!isPlainObject(data) || data.schema !== "b6.status_erweitert.v1" ||
+        !isPlainObject(data.registry) || !isPlainObject(data.erweiterung) ||
+        !Array.isArray(data.erweiterung.komponenten)) throw new Error("Generierte Statusquelle ungültig.");
+    if (data.erweiterung.belegte_komponenten !== data.erweiterung.komponenten.filter(function(c){return c.status==="real";}).length)
+      throw new Error("Komponentenzahl passt nicht zur Evidenz.");
+    return data;
+  }
+
   return {
+    parseExpandedStatus: parseExpandedStatus,
     POLICY_VERSION: POLICY_VERSION,
     POLICY_RULES: POLICY_RULES,
     evaluatePolicy: evaluatePolicy,

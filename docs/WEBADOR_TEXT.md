@@ -31,7 +31,7 @@ Behauptung. Der Mensch entscheidet.
 | Cache, Parser und CALM | Getestet |
 | Registry | 114 Einträge mit Validator: 91 Entitäten und 23 Notebook-Einträge |
 | Prüfmethodik | 13 Prüfrollen als Arbeitsmethode |
-| Unit-Tests | 65 Tests für den geprüften Kern |
+| Unit-Tests | 79 Tests für den geprüften Kern |
 | FastAPI | HTTP-Schicht lokal in-process getestet. Nicht deployt, kein öffentlicher Dienst |
 | Streamlit-App | Live in Streamlit Community Cloud und live geprüft: https://xrsql5e6gy8yu8yappfgymc.streamlit.app/ |
 
@@ -59,7 +59,7 @@ gestützt ist.
 - **74** Einträge im Modul-Index
 - **13** Prüfrollen
 - **5** Regeln in der Policy-Engine
-- **65** Unit-Tests
+- **79** Unit-Tests
 - **91** und **274** Seiten Dokumentation
 
 Die Zahlen beschreiben den geprüften Bestand. Sie sind keine Leistungs-,
@@ -140,7 +140,7 @@ zuständigen Menschen vorbehalten.
 ### Ist b6_sys zertifiziert?
 
 Nein. Es gibt keine Zertifizierung und keine Konformitätsgarantie. Belegt
-sind der veröffentlichte Code, die Dokumentation und 65
+sind der veröffentlichte Code, die Dokumentation und 79
 Unit-Tests für den geprüften Kern.
 
 ### Was läuft live?

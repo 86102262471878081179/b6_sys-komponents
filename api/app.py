@@ -9,6 +9,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from api import service
+from api.kern import B6Kern, KernFehler
+
+kern = B6Kern()
 
 app = FastAPI(title="b6_sys-komponents", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=service.cors_origins(),
@@ -47,3 +50,24 @@ def hash_text(body: HashIn):
 @app.get("/chain/verify")
 def chain_verify():
     return service.chain_verify()
+
+
+# Lesende Erweiterung; Adapter auf api.kern, nicht deployt.
+@app.get("/status")
+def status(): return kern.status()
+
+@app.get("/registry/search")
+def registry_search(query: str = "", ring: str | None = None, status: str | None = None, type: str | None = None, limit: int = 20):
+    try: return kern.search(query, ring, status, type, limit)
+    except KernFehler as exc: raise HTTPException(422, str(exc)) from exc
+
+@app.get("/registry/{entry_id}")
+def registry_entry(entry_id: str):
+    try: return kern.entry(entry_id)
+    except KernFehler as exc: raise HTTPException(404, str(exc)) from exc
+
+@app.get("/rings")
+def rings(): return kern.rings()
+
+@app.get("/components")
+def components(): return kern.components()

@@ -1,4 +1,4 @@
-import importlib.util
+import importlib.util, json
 from pathlib import Path
 import unittest
 
@@ -22,7 +22,8 @@ class ArchitekturTests(unittest.TestCase):
         src = mod.mermaid_source()
         self.assertIn("geplant", src)
         self.assertIn("FastAPI-HTTP in-process getestet, nicht deployt", src)
-        self.assertIn("65 Tests grün", src)
+        n=json.loads((ROOT/"status_erweitert.json").read_text())["tests"]["python_unit"]
+        self.assertIn(f"{n} Tests grün", src)
         self.assertNotIn("Aragon", src)
 
     def test_sparten_structure(self):

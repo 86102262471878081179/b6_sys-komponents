@@ -14,7 +14,7 @@ steht, steht auch in keiner Karte.
 
 | Größe | Wert | Quelle | Datum |
 |---|---|---|---|
-| Python-Unit-Tests | 65, alle OK | `status.json`, README | 2026-12-12 |
+| Python-Unit-Tests | 79, alle OK | `status.json`, README | 2026-12-12 |
 | FastAPI-HTTP-Tests | 5, nur in-process, nicht deployt | `status.json` | 2026-12-12 |
 | Registry | 114 Einträge (91 Entitäten, 23 Notebook-Einträge; 98 dokumentiert, 16 geplant, 0 real ohne Code-Beleg) | `status.json`, `registry/REGISTRY_AUDIT.md` | 2026-12-12 |
 | Policy-Engine | 5 Regeln, nur Aktionsnamen, kein Inhalts-Scan | `status.json`, README | 2026-12-12 |

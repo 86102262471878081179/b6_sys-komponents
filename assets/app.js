@@ -228,9 +228,9 @@
   }
   Promise.all([
     fetch("registry/clean_registry.json").then(function(r){if(!r.ok)throw new Error("Registry HTTP "+r.status);return r.json();}),
-    fetch("status.json").then(function(r){if(!r.ok)throw new Error("Status HTTP "+r.status);return r.json();})
+    fetch("status_erweitert.json").then(function(r){if(!r.ok)throw new Error("Status HTTP "+r.status);return r.json();})
   ]).then(function(all){
-    var reg=L.parseRegistry(all[0]), st=all[1], agg=L.aggregateRegistry(reg);
+    var reg=L.parseRegistry(all[0]), st=L.parseExpandedStatus(all[1]), agg=L.aggregateRegistry(reg);
     session.aggregates=agg; session.status=st;
     var k=$("kpis"); k.replaceChildren();
     [[agg.total,"Registry-Einträge"],[st.registry.dokumentiert,"dokumentiert"],[st.registry.geplant,"geplant"],
@@ -241,7 +241,7 @@
     bars("chart-ring",agg.ring);
     bars("chart-tests",[{label:"Python Unit",value:st.tests.python_unit},{label:"JavaScript",value:st.tests.javascript},{label:"FastAPI in-process",value:st.tests.fastapi_http_in_process}]);
     var cs=$("component-status");
-    [["Streamlit",st.komponenten.streamlit_app],["FastAPI",st.komponenten.fastapi_http],["Policy",st.komponenten.policy_engine]]
+    [["Streamlit",st.komponenten.streamlit_app],["FastAPI",st.komponenten.fastapi_http],["Policy",st.komponenten.policy_engine],["Belegte Komponenten",st.erweiterung.belegte_komponenten+" · Registry-Codebindungen: "+st.registry.codebindungen+" · Dienst nicht deployt, Endpunkte null"]]
     .forEach(function(x){cs.append(el("p","fine",x[0]+": "+x[1]));});
   }).catch(function(e){$("kpis").textContent="Dashboard-Daten konnten nicht geladen werden: "+e.message;});
 

@@ -218,3 +218,11 @@ test("Merkle: echte Hashes, Verify und Manipulation", async () => {
   assert.equal(await L.verifyMerkle(texts,m.root,sha256),true);
   assert.equal(await L.verifyMerkle(["Beispiel A geaendert",...texts.slice(1)],m.root,sha256),false);
 });
+
+test("Generierte Statusquelle: Evidenz, null Endpunkte, Registry-Zahlen", () => {
+  const st = L.parseExpandedStatus(readJson("status_erweitert.json"));
+  assert.equal(st.registry.eintraege, readJson("registry/clean_registry.json").entries.length);
+  assert.equal(st.registry.codebindungen, 0);
+  assert.deepEqual(st.erweiterung.deploy_endpoints, {mcp_http:null, rest:null});
+  assert.throws(() => L.parseExpandedStatus({schema:"x"}), /ungültig/);
+});

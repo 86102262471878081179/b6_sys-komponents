@@ -16,7 +16,7 @@ Basis: der vor dem Tag verifizierte Commit auf `main` (hier bewusst nicht
 eingetragen; lokale Pakete und parallele Arbeit können den Stand noch
 ändern).
 
-Was real und getestet ist (65 Unit-Tests, Python 3.12, plus
+Was real und getestet ist (79 Unit-Tests, Python 3.12, plus
 die unten genannten Integrationstests):
 
 - Policy-Engine: exakte Aktionsnamen, 5 Regeln, deny vor review vor allow,

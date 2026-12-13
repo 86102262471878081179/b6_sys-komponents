@@ -19,6 +19,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "registry" / "clean_registry.json"
+STATUS_ERWEITERT = ROOT / "status_erweitert.json"
 MAX_TEXT = 100_000
 GENESIS = "GENESIS"
 
@@ -162,3 +163,11 @@ def chain_verify(records: list[dict[str, Any]]) -> bool:
 
 def calm_check(identifier: str) -> dict[str, Any]:
     return _calm.B6CALMValidator().validate_identifier(identifier.strip())
+
+
+def load_status_erweitert(path: Path = STATUS_ERWEITERT) -> dict[str, Any]:
+    """Dieselbe generierte Quelle wie das Dashboard."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if data.get("schema") != "b6.status_erweitert.v1":
+        raise ValueError("Unbekanntes Status-Schema")
+    return data

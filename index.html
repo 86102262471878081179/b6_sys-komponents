@@ -36,7 +36,7 @@
 
 <main class="wrap" id="inhalt">
 <section id="leitstand" class="dashboard"><div class="kicker">Leitstand · echte lokale Daten</div><h2>Maschine auf einen Blick</h2>
-<p>Grafiken werden beim Laden direkt aus <code>registry/clean_registry.json</code> und <code>status.json</code> berechnet. Keine Zufallswerte, kein Live-Theater. Eingaben bleiben in dieser Sitzung und werden nicht gespeichert.</p>
+<p>Grafiken werden beim Laden direkt aus <code>registry/clean_registry.json</code> und <code>status_erweitert.json</code> berechnet. Keine Zufallswerte, kein Live-Theater. Eingaben bleiben in dieser Sitzung und werden nicht gespeichert.</p>
 <div class="kpis" id="kpis" aria-live="polite"><div class="stat"><b>…</b><span>Daten laden</span></div></div>
 <div class="chartgrid">
 <article class="card chart"><h3>Registry-Status</h3><div id="chart-status"></div><p class="fine">Dokumentiert oder geplant heißt nicht laufender Code.</p></article>
@@ -109,7 +109,7 @@ Beispiel D</textarea>
 <div class="flow">
 <div class="node"><b>Quellen</b><span>PDF, Drive, Bilder</span></div><div class="arr" aria-hidden="true">→</div>
 <div class="node"><b>02 Dokumente</b><span>Eingang, Hash, Metadaten, Index: dokumentiert</span></div><div class="arr" aria-hidden="true">→</div>
-<div class="node"><b>01 Kern</b><span>Policy-Engine: 5 Regeln, getestet</span><span>Registry: 114 Einträge, Validator</span><span>Hashkette, Cache, Parser, CALM: getestet</span><span>65 Tests grün</span></div><div class="arr" aria-hidden="true">→</div>
+<div class="node"><b>01 Kern</b><span>Policy-Engine: 5 Regeln, getestet</span><span>Registry: 114 Einträge, Validator</span><span>Hashkette, Cache, Parser, CALM: getestet</span><span>79 Tests grün</span></div><div class="arr" aria-hidden="true">→</div>
 <div class="node"><b>03 Prüfung</b><span>13 Prüfrollen: Arbeitsmethode</span><span>Primärbeleg vor Behauptung</span></div><div class="arr" aria-hidden="true">→</div>
 <div class="node"><b>04 Archiv</b><span>94 Drive-Einträge, 73 sortiert</span><span>8 Bibliotheken</span></div><div class="arr" aria-hidden="true">→</div>
 <div class="node"><b>05 Oberfläche</b><span>Webador live</span><span>Vercel-Plattform live</span><span><a href="https://xrsql5e6gy8yu8yappfgymc.streamlit.app/">Streamlit live</a></span><span>API-Kern getestet; FastAPI-HTTP in-process getestet, nicht deployt</span></div>
@@ -138,7 +138,7 @@ Beispiel D</textarea>
 <tr><td>Go und Rust</td><td>Ledger-, XJustiz- und Merkle-Experimente, ausdrücklich kein zweites Backend.</td><td class="plan">Experiment</td></tr>
 <tr><td>Consensus · Recovery · Cluster · Vector</td><td>Dokumentierte Zielbilder ohne Laufzeitnachweis.</td><td class="plan">geplant</td></tr>
 </tbody></table></div>
-<p class="fine">Teststand: 65 Unit-Tests, alle OK (Python 3.12), dazu 5 FastAPI-Integrationstests in-process und 21 JavaScript-Tests. Details in README und den Phasen-Dokumenten des Repositorys.</p></section>
+<p class="fine">Teststand: 79 Unit-Tests, alle OK (Python 3.12), dazu 5 FastAPI-Integrationstests in-process und 22 JavaScript-Tests. Details in README und den Phasen-Dokumenten des Repositorys.</p></section>
 
 <section id="pruefung"><div class="kicker">Gegenprüfung</div><h2>Dreizehn Prüfrollen</h2>
 <p>Eine Arbeitsmethode für Red-Teaming eigener Entwürfe. Rollen desselben Modells sind nicht statistisch unabhängig; echte Unabhängigkeit entsteht durch getrennte Quellen, Kontexte oder Blindprüfung.</p>
@@ -218,7 +218,7 @@ Beispiel D</textarea>
 <div class="stat"><b>13</b><span>Prüfrollen</span></div>
 <div class="stat"><b>91</b><span>Seiten Regel-Matrix</span></div>
 <div class="stat"><b>274</b><span>Seiten System-Doku</span></div>
-<div class="stat"><b>65</b><span>Tests, alle OK</span></div>
+<div class="stat"><b>79</b><span>Tests, alle OK</span></div>
 </div></section>
 
 <section id="grenzen"><div class="kicker">Ehrlich</div><h2>Grenzen und Datenschutz</h2>
