@@ -306,3 +306,47 @@ test('Forensik-Befunde haben Warum-wichtig und naechsten Schritt', () => {
   assert.equal(leer[0].code, 'NULL_BEFUND');
   assert.match(leer[0].warumWichtig, /kein Echtheitsbeweis/);
 });
+
+test('Kurzerklaerungen 152, 339 und 172', () => {
+  assert.match(L.normErklaerung('§ 152 Abs. 2 StPO'), /Legalitätsprinzip/);
+  assert.match(L.normErklaerung('§ 152 Abs. 2 StPO'), /Anfangsverdacht/);
+  assert.match(L.normErklaerung('§ 339 StGB'), /Rechtsbeugung/);
+  assert.match(L.normErklaerung('§ 172 Abs. 1 StPO'), /Beschwerde gegen den Einstellungsbescheid/);
+  assert.match(L.normErklaerung('§ 172 Abs. 1 StPO'), /zwei Wochen/);
+});
+
+test('Normen ohne Gesetzesname werden aus dem Kontext zugeordnet', () => {
+  const r = L.pruefeDokument('Nach der Strafprozessordnung sind § 152 Abs. 2 und § 172 Abs. 1 zu prüfen.');
+  assert.ok(r.normen.includes('§ 152 Abs. 2 StPO'), r.normen.join(', '));
+  assert.ok(r.normen.includes('§ 172 Abs. 1 StPO'), r.normen.join(', '));
+  const erklaerungen = r.normenErklaerungen.map((x) => x.erklaerung).join(' ');
+  assert.match(erklaerungen, /Legalitätsprinzip/);
+  assert.match(erklaerungen, /zwei Wochen/);
+});
+
+test('Dubletten 339 und 339 StGB werden zusammengefuehrt', () => {
+  const r = L.pruefeDokument('Im Strafgesetzbuch steht § 339. Außerdem § 339 StGB und erneut § 339.');
+  const treffer = r.normen.filter((n) => n.startsWith('§ 339'));
+  assert.deepEqual(treffer, ['§ 339 StGB']);
+  assert.match(r.normenErklaerungen.map((x) => x.erklaerung).join(' '), /Rechtsbeugung/);
+  const ohneKontext = L.pruefeDokument('§ 339 wird erwähnt.');
+  assert.ok(ohneKontext.normen.includes('§ 339'), ohneKontext.normen.join(', '));
+});
+
+test('Forensik laeuft automatisch und steht direkt unter der Ampel', () => {
+  const app = fs.readFileSync(path.join(root, 'assets', 'app.js'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const ampel = app.indexOf('zeilen.push("Ampel: "');
+  const forensik = app.indexOf('Forensische Tiefenprüfung (automatisch');
+  const ausgabe = app.indexOf('out.textContent = zeilen.join');
+  assert.ok(ampel >= 0 && forensik > ampel && ausgabe > forensik);
+  assert.match(app, /b\.stufe/); assert.match(app, /b\.code/);
+  assert.match(app, /Warum wichtig: /); assert.match(app, /Nächster Prüfschritt: /);
+  assert.ok(!app.includes('dok-forensik') && !html.includes('dok-forensik'));
+  assert.ok(!html.includes('noch keine Prüfung ausgeführt'));
+  const r = L.pruefeDokument('Ein neutraler Text.');
+  assert.ok(Array.isArray(r.forensik) && r.forensik.length >= 1);
+  for (const b of r.forensik) {
+    assert.ok(b.stufe && b.code && b.warumWichtig && b.naechsterPruefschritt, b.code);
+  }
+});

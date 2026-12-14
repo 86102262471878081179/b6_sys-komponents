@@ -331,13 +331,21 @@
   });
 // ---- Dokumenten-Pruefung: komplett lokal, kein Netzwerk, kein Tracking ----
 if ($("dok-pruefen")) $("dok-pruefen").addEventListener("click", function () {
-  var out = $("dok-out"); var forensikOut = $("dok-forensik");
+  var out = $("dok-out");
   var text = $("dok-text").value;
-  if (!text.trim()) { out.textContent = "Bitte zuerst einen Dokumententext einfügen."; if (forensikOut) forensikOut.textContent = "Forensische Tiefenprüfung: noch keine Prüfung ausgeführt."; return; }
+  if (!text.trim()) { out.textContent = "Bitte zuerst einen Dokumententext einfügen."; return; }
   var r = L.pruefeDokument(text);
   var zeilen = [];
     var ampel = r.forensikKritisch > 0 ? "ROT" : (r.vollstaendigkeit.gefunden < r.vollstaendigkeit.gesamt ? "GELB" : "GRÜN");
     zeilen.push("Ampel: " + ampel + " · Formale Basis " + r.vollstaendigkeit.gefunden + "/" + r.vollstaendigkeit.gesamt + " · Forensik-Treffer (CRITICAL): " + r.forensikKritisch);
+        zeilen.push("");
+        zeilen.push("Forensische Tiefenprüfung (automatisch mit der Dokumentenprüfung, alles lokal im Browser):");
+        if (!r.forensik.length) zeilen.push("- Keine forensischen Auffälligkeiten in den generischen Formmerkmalen gefunden.");
+        r.forensik.forEach(function (b) {
+          zeilen.push("- [" + b.stufe + "] " + b.code + " - " + b.meldung);
+          if (b.warumWichtig) zeilen.push("  Warum wichtig: " + b.warumWichtig);
+          if (b.naechsterPruefschritt) zeilen.push("  Nächster Prüfschritt: " + b.naechsterPruefschritt);
+        });
     zeilen.push("");
   zeilen.push("Vollständigkeit: " + r.vollstaendigkeit.gefunden + "/" + r.vollstaendigkeit.gesamt + " (" + r.vollstaendigkeit.prozent + " %)");
   r.vollstaendigkeit.punkte.forEach(function (x) {
@@ -367,11 +375,6 @@ if (x.offenerPruefschritt) zeilen.push("  Offener Prüfschritt: " + x.offenerPru
   zeilen.push("");
   zeilen.push("Hinweis: Heuristik, keine Rechtsberatung. Prüfung komplett lokal im Browser – kein Netzwerk, kein Tracking.");
   out.textContent = zeilen.join("\n");
-r.forensik.forEach(function (b) {
-fz.push("[" + b.stufe + "] " + b.code + " - " + b.meldung);
-if (b.warumWichtig) fz.push("  Warum wichtig: " + b.warumWichtig);
-if (b.naechsterPruefschritt) fz.push("  Nächster Prüfschritt: " + b.naechsterPruefschritt);
-});
 });
 
 })();

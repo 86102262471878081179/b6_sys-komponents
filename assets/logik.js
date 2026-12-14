@@ -423,8 +423,10 @@ var NORM_ERKLAERUNGEN = {
   'StPO:137': 'Recht des Beschuldigten, sich in jeder Lage des Verfahrens eines Verteidigers zu bedienen.',
   'StPO:140': 'Notwendige Verteidigung: Fälle, in denen ein Verteidiger mitwirken muss.',
   'StPO:147': 'Akteneinsicht des Verteidigers in die Ermittlungsakten.',
+  'StPO:152:2': 'Legalitätsprinzip: Die Staatsanwaltschaft muss bei zureichenden tatsächlichen Anhaltspunkten (Anfangsverdacht) wegen verfolgbarer Straftaten einschreiten und ermitteln; ohne Anfangsverdacht besteht keine Ermittlungspflicht.',
   'StPO:160': 'Die Staatsanwaltschaft erforscht den Sachverhalt und ermittelt belastende wie entlastende Umstände.',
   'StPO:170': 'Entscheidung der Staatsanwaltschaft über Anklageerhebung oder Einstellung des Verfahrens.',
+  'StPO:172:1': 'Beschwerde gegen den Einstellungsbescheid: Der Antragsteller kann binnen zwei Wochen nach Bekanntmachung des Bescheids Beschwerde bei der Staatsanwaltschaft einlegen.',
   'StPO:203': 'Eröffnung des Hauptverfahrens nur bei hinreichendem Tatverdacht.',
   'StPO:261': 'Freie Beweiswürdigung: Das Gericht entscheidet nach seiner freien, aus der Verhandlung geschöpften Überzeugung.',
   'StPO:267': 'Urteilsgründe: Das schriftliche Urteil muss die tragenden Tatsachen und die Beweiswürdigung darlegen.',
@@ -436,6 +438,7 @@ var NORM_ERKLAERUNGEN = {
   'ZPO:419': 'Bei Mängeln einer öffentlichen Urkunde entscheidet das Gericht frei, ob und inwieweit sie Beweiskraft behält.',
   'StGB:267': 'Urkundenfälschung: eine unechte Urkunde herstellen, eine echte verfälschen oder eine unechte oder verfälschte gebrauchen, zur Täuschung im Rechtsverkehr.',
   'StGB:271': 'Mittelbare Falschbeurkundung: bewirken, dass in einer öffentlichen Urkunde eine unwahre Tatsache als bezeugt aufgenommen wird.',
+  'StGB:339': 'Rechtsbeugung: Ein Amtsträger, der bei der Leitung oder Entscheidung einer Rechtssache das Recht bewusst zum Vorteil oder Nachteil einer Partei beugt, macht sich strafbar; ein bloßer Fehler genügt nicht.',
   'StGB:348': 'Falschbeurkundung im Amt: Ein Amtsträger beurkundet wissentlich eine rechtlich erhebliche Tatsache falsch.',
   'GG:1': 'Die Würde des Menschen ist unantastbar; alle staatliche Gewalt muss sie achten und schützen.',
   'GG:2': 'Freie Entfaltung der Persönlichkeit sowie Recht auf Leben und körperliche Unversehrtheit.',
@@ -630,6 +633,51 @@ function forensikPruefung(text) {
       var sauber = n.replace(/\s+/g, ' ').trim();
       if (normen.indexOf(sauber) === -1) normen.push(sauber);
     });
+        var normGesetzRe = /\s+(GG|BGB|ZPO|StPO|StGB|VwGO|VwVfG|HGB|AO|OWiG|BVerfGG|EMRK|AEUV|EUV|ArbGG|FamFG|SGG|InsO|SGB(?:\s*[IVX]+)?)$/;
+    function normHinzu(liste, sauber) {
+      var treffer = sauber.match(normGesetzRe);
+      var basis = treffer ? sauber.slice(0, treffer.index).trim() : sauber;
+      var gesetz = treffer ? treffer[1] : "";
+      for (var i = 0; i < liste.length; i++) {
+        var altTreffer = liste[i].match(normGesetzRe);
+        var altBasis = altTreffer ? liste[i].slice(0, altTreffer.index).trim() : liste[i];
+        var altGesetz = altTreffer ? altTreffer[1] : "";
+        if (altBasis !== basis) continue;
+        if (!gesetz) return;
+        if (!altGesetz) { liste[i] = sauber; return; }
+        if (altGesetz === gesetz) return;
+      }
+      liste.push(sauber);
+    }
+    function gesetzAusKontext(index, laenge) {
+      var start = Math.max(0, index - 160);
+      var fenster = tFlach.slice(start, Math.min(tFlach.length, index + laenge + 160));
+      var re = /Strafprozessordnung|Strafgesetzbuch|\bStPO\b|\bStGB\b/g;
+      var treffer, best = null, bestAbstand = Infinity;
+      while ((treffer = re.exec(fenster)) !== null) {
+        var pos = start + treffer.index;
+        var abstand = pos < index ? index - (pos + treffer[0].length) : pos - (index + laenge);
+        if (abstand < bestAbstand) {
+          bestAbstand = abstand;
+          best = /Strafprozessordnung|StPO/.test(treffer[0]) ? "StPO" : "StGB";
+        }
+      }
+      return best;
+    }
+    var normenZusammengefuehrt = [];
+    normen.forEach(function (n) {
+      var sauber = n;
+      if (!normGesetzRe.test(sauber)) {
+        var muster = sauber.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+        var posTreffer = new RegExp(muster).exec(tFlach);
+        if (posTreffer) {
+          var kontextGesetz = gesetzAusKontext(posTreffer.index, posTreffer[0].length);
+          if (kontextGesetz) sauber += " " + kontextGesetz;
+        }
+      }
+      normHinzu(normenZusammengefuehrt, sauber);
+    });
+    normen = normenZusammengefuehrt;
     var urkundenrecht = [
       { norm: '§§ 415-419 ZPO', beschreibung: 'Beweiskraft öffentlicher und privater Urkunden', erwaehnt: /§§?\s*41[5-9]\b[^\n]{0,30}ZPO/.test(tFlach) || /§§\s*415\s*[-–]\s*419/.test(tFlach) },
       { norm: '§ 371a ZPO', beschreibung: 'Beweiskraft elektronischer Dokumente', erwaehnt: /§\s*371a\b/.test(tFlach) },

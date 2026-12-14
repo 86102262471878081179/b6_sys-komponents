@@ -156,7 +156,7 @@
  "stand": "2026-12-12",
  "tests": {
   "fastapi_http_in_process": 5,
-  "javascript": 29,
+  "javascript": 33,
   "python_unit": 79
  }
 }
