@@ -32,7 +32,7 @@ test("Lexikon: generische Suche ueber lokale JSON-Eintraege", () => {
   assert.deepEqual(W.lexikonSuche(eintraege, "gibtesnicht"), []);
 });
 
-test("Logik-Scanner: sortieren, Abstaende, 14-Tage-Fristen", () => {
+test("Daten- und Fristenprüfung: sortieren, Abstaende, 14-Tage-Fristen", () => {
   const r = W.logikScan("Anhörung am 16.01.2026. Bescheid vom 02.01.2026.", "2026-12-14");
   assert.deepEqual(r.sortiert.map((d) => d.datum), ["02.01.2026", "16.01.2026"]);
   assert.deepEqual(r.abstaende, [{ von: "02.01.2026", bis: "16.01.2026", tage: 14 }]);
@@ -40,7 +40,7 @@ test("Logik-Scanner: sortieren, Abstaende, 14-Tage-Fristen", () => {
   assert.ok(r.widersprueche.some((w) => w.art === "reihenfolge"));
 });
 
-test("Logik-Scanner: Zukunft, gleiches Ereignis, ungueltiges Datum", () => {
+test("Daten- und Fristenprüfung: Zukunft, gleiches Ereignis, ungueltiges Datum", () => {
   const text = "Bescheid am 10.01.2026. Bescheid am 12.01.2026. Termin am 01.01.2099. Fehler am 31.02.2026.";
   const r = W.logikScan(text, "2026-12-14");
   const arten = r.widersprueche.map((w) => w.art);
@@ -58,7 +58,7 @@ test("Karten: Gesetzesbuecher, DIN, Muster, Justiz nur als Links", () => {
   for (const slug of ["gg","bgb","stgb","stpo","zpo","vwgo","vwvfg","gvg","bverfgg","sgb_5","sgb_8","sgb_9","bdsg_2018"]) {
     assert.ok(html.includes("https://www.gesetze-im-internet.de/" + slug + "/"), slug);
   }
-  assert.ok(html.includes("eur-lex.europa.eu"));
+  assert.ok(html.includes("eur-lex.europa.eu")); for (const titel of ["<strong>GG</strong> – Grundgesetz für die Bundesrepublik Deutschland","<strong>BGB</strong> – Bürgerliches Gesetzbuch","<strong>StGB</strong> – Strafgesetzbuch","<strong>StPO</strong> – Strafprozessordnung","<strong>ZPO</strong> – Zivilprozessordnung","<strong>VwGO</strong> – Verwaltungsgerichtsordnung","<strong>VwVfG</strong> – Verwaltungsverfahrensgesetz","<strong>GVG</strong> – Gerichtsverfassungsgesetz","<strong>BVerfGG</strong> – Bundesverfassungsgerichtsgesetz","<strong>SGB V</strong> – Sozialgesetzbuch Fünftes Buch","<strong>SGB VIII</strong> – Sozialgesetzbuch Achtes Buch","<strong>SGB IX</strong> – Sozialgesetzbuch Neuntes Buch","<strong>BDSG</strong> – Bundesdatenschutzgesetz","<strong>DSGVO</strong> – Datenschutz-Grundverordnung"]) assert.ok(html.includes(titel), titel);
   for (const din of ["DIN 5005","DIN 5008","DIN 676","DIN A4","din.de/de/suche"]) assert.ok(html.includes(din), din);
   assert.match(html, /DIN-Texte sind urheberrechtlich geschützt/);
   for (const m of ["muster-beschwerde","muster-fristwahrung","muster-akteneinsicht","muster-widerspruch","muster-herausgabe"]) {
@@ -71,19 +71,19 @@ test("Karten: Gesetzesbuecher, DIN, Muster, Justiz nur als Links", () => {
   assert.match(html, /Zugang\/Abo nötig/);
 });
 
-test("Karten: 18 DNA-Tools Register ohne Latenzwerte", () => {
+test("Karten: 18 Komponenten Register ohne Messwerte", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  assert.equal((html.match(/data-dna-tool/g) || []).length, 18);
+  assert.equal((html.match(/data-komponente/g) || []).length, 18);
   for (const ebene of ["REAL_PROD","FICTION_SYS","THEATER_ALPHA"]) assert.ok(html.includes(ebene), ebene);
-  const abschnitt = html.slice(html.indexOf('id="dna-tools"'), html.indexOf('id="lexikon"'));
+  const abschnitt = html.slice(html.indexOf('id="komponenten-register"'), html.indexOf('id="lexikon"'));
   assert.doesNotMatch(abschnitt, /\d+\s*(ms|Millisekunden|Latenz:)/);
-  assert.match(abschnitt, /Status aller Einträge: Register/);
+  assert.match(abschnitt, /Status aller Einträge: Register/); for (const name of ["Not-Stopp","Formprüfung","WORM-Protokoll","Zugriffswächter","Beweis-Kette","Verfahrens-Kopplung","Zeitmessung","Archiv","Topologie-Router","Navigation","Normen-Würfel","Schlüsseltresor","Textfilter","Köder-Schnittstelle","Dokumenten-Scanner","Markierungs-Protokoll","Entflechtung","Pforte 0 Zeitveto"]) assert.ok(abschnitt.includes(name), name); assert.doesNotMatch(abschnitt, /Sovereign Stop|Judicial Check|WORM Ledger|KrakenGuard|Evidence Aorta|Zwangsklammer|Chronometer|Thoth-Matrix|Ezechiel-Wheel|T-5000 Navigator|Lexiva Cube|Post-Quantum Vault|Rhabarberbarbara|Mettwurst-API|Scannerwaldrat|Anus-Sticker|White Dragon|Fail-Closed|DNA/);
 });
 
-test("Karten: Muse Scan Original, Format, Lexikon, Logik-Scanner", () => {
+test("Karten: Dokumenten-Scanner, Format, Lexikon, Daten- und Fristenprüfung", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const js = fs.readFileSync("assets/werkzeuge.js", "utf8");
-  assert.match(html, /<h3>Muse Scan Original<\/h3>/);
+  assert.match(html, /<h3>Dokumenten-Scanner<\/h3>/);
   for (const id of ["scan-video","scan-datei","scan-text","format-eingabe","format-ausgabe","format-download","lexikon-form","logik-eingabe","logik-ergebnis"]) {
     assert.ok(html.includes('id="' + id + '"'), id);
   }

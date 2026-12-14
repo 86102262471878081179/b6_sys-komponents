@@ -114,18 +114,18 @@
     });
   });
 
-  /* DNA-Register filtern */
-  var dnaFilter = $("dna-filter");
-  if (dnaFilter) dnaFilter.addEventListener("change", function () {
-    var wert = dnaFilter.value, sichtbar = 0;
-    document.querySelectorAll("[data-dna-tool]").forEach(function (zeile) {
+  /* Komponenten-Register filtern */
+  var komponentenFilter = $("komponenten-filter");
+  if (komponentenFilter) komponentenFilter.addEventListener("change", function () {
+    var wert = komponentenFilter.value, sichtbar = 0;
+    document.querySelectorAll("[data-komponente]").forEach(function (zeile) {
       var zeigen = !wert || zeile.getAttribute("data-ebene") === wert;
       zeile.hidden = !zeigen; if (zeigen) sichtbar += 1;
     });
-    status("dna-status", sichtbar + " von 18 Register-Einträgen sichtbar. Status aller Einträge: Register (kein Live-Status, keine Latenzwerte).");
+    status("komponenten-status", sichtbar + " von 18 Register-Einträgen sichtbar. Status aller Einträge: Register (kein Live-Status, keine Messwerte).");
   });
 
-  /* Logik-Scanner: Daten, Reihenfolge, Widersprueche, Fristen */
+  /* Daten- und Fristenprüfung: Daten, Reihenfolge, Widersprueche, Fristen */
   var logikBtn = $("logik-pruefen");
   if (logikBtn) logikBtn.addEventListener("click", function () {
     var r = W.logikScan($("logik-eingabe").value);
@@ -159,7 +159,7 @@
     });
   });
 
-  /* Muse Scan Original: Kamera, Upload, OCR nur wenn verfuegbar */
+  /* Dokumenten-Scanner: Kamera, Upload, OCR nur wenn verfuegbar */
   var stream = null;
   function scanStatus(t) { status("scan-status", t); }
   function ocrHinweis() {
@@ -236,6 +236,6 @@
     var logik = $("logik-eingabe"), format = $("format-eingabe");
     if (logik) logik.value = text;
     if (format) format.value = text;
-    scanStatus("Text lokal in Logik-Scanner und Format-Werkzeuge übernommen.");
+    scanStatus("Text lokal in Daten- und Fristenprüfung und Format-Werkzeuge übernommen.");
   });
 })();
