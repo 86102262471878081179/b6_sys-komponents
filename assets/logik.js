@@ -385,8 +385,58 @@
     return data;
   }
 
+  // Dokumenten-Pruefung: reine Heuristik auf dem uebergebenen Text.
+  // Kein Netzwerk, keine Speicherung, keine Rechtsberatung.
+  function pruefeDokument(text) {
+    var t = String(text == null ? '' : text);
+    var punkte = [
+      { name: 'Aktenzeichen', gefunden: /(aktenzeichen|geschäftszeichen|geschaeftszeichen|az\.|gesch\.-nr\.?|ref\.)\s*:?\s*\S+/i.test(t) || /\b\d+\s?[A-ZÄÖÜ]{1,4}\s?\d+\/\d{2,4}\b/.test(t) },
+      { name: 'Datum', gefunden: /\b\d{1,2}\.\d{1,2}\.\d{2,4}\b/.test(t) || /\b\d{1,2}\.\s*(januar|februar|märz|maerz|april|mai|juni|juli|august|september|oktober|november|dezember)\s+\d{4}\b/i.test(t) || /\b\d{4}-\d{2}-\d{2}\b/.test(t) },
+      { name: 'Gericht/Behörde', gefunden: /(gericht|staatsanwaltschaft|behörde|behoerde|ministerium|polizei|notar|finanzamt|arbeitsagentur|stadtverwaltung|landratsamt|bezirksamt|rathaus)/i.test(t) },
+      { name: 'Rechtsgrundlage', gefunden: /(§|art\.\s*\d+|rechtsgrundlage|gemäß|gemaess|aufgrund\s+(von|des|der))/i.test(t) },
+      { name: 'Rechtsbehelfsbelehrung', gefunden: /(rechtsbehelfsbelehrung|rechtsmittelbelehrung|widerspruch|berufung|beschwerde|einspruch|klage\s+erheben)/i.test(t) },
+      { name: 'Unterschrift/Vermerk', gefunden: /(unterschrift|unterzeichnet|gez\.|gezeichnet|vermerk|dienstsiegel|siegel|beglaubigt|ausfertigung)/i.test(t) }
+    ];
+    var gefunden = punkte.filter(function (x) { return x.gefunden; }).length;
+    var woerter = t.match(/[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*/gu) || [];
+    var satzTeile = t.split(/[.!?]+(?=\s|$)/).filter(function (x) { return /[\p{L}\p{N}]/u.test(x); });
+    var saetze = woerter.length ? Math.max(1, satzTeile.length) : 0;
+    var doppelt = [];
+    for (var i = 1; i < woerter.length; i++) {
+      if (woerter[i].toLowerCase() === woerter[i - 1].toLowerCase() && doppelt.indexOf(woerter[i].toLowerCase()) === -1) {
+        doppelt.push(woerter[i].toLowerCase());
+      }
+    }
+    var normTreffer = t.match(/(§§?|Art\.)\s*\d+[a-z]?(?:\s*[-–\/]\s*\d+[a-z]?)?(?:\s*,\s*\d+[a-z]?)*(?:\s+(?:Abs\.|Satz|Nr\.)\s*\d+[a-z]?)?(?:\s+(?:GG|BGB|ZPO|StPO|StGB|VwGO|VwVfG|HGB|AO|OWiG|BVerfGG|EMRK|AEUV|EUV|SGB(?:\s+[IVX]+)?))?/g) || [];
+    var normen = [];
+    normTreffer.forEach(function (n) {
+      var sauber = n.replace(/\s+/g, ' ').trim();
+      if (normen.indexOf(sauber) === -1) normen.push(sauber);
+    });
+    var urkundenrecht = [
+      { norm: '§§ 415-419 ZPO', beschreibung: 'Beweiskraft öffentlicher und privater Urkunden', erwaehnt: /§§?\s*41[5-9]\b[^\n]{0,30}ZPO/.test(t) || /§§\s*415\s*[-–]\s*419/.test(t) },
+      { norm: '§ 371a ZPO', beschreibung: 'Beweiskraft elektronischer Dokumente', erwaehnt: /§\s*371a\b/.test(t) },
+      { norm: '§§ 35, 105 StPO', beschreibung: 'Bekanntmachung von Entscheidungen und Durchsuchung', erwaehnt: /§§?\s*(35|105)\b[^\n]{0,30}StPO/.test(t) || /§§\s*35\s*,\s*105/.test(t) },
+      { norm: '§§ 267, 271, 348 StGB', beschreibung: 'Urkundenfälschung, mittelbare Falschbeurkundung, Falschbeurkundung im Amt', erwaehnt: /§§?\s*(267|271|348)\b[^\n]{0,40}StGB/.test(t) || /§§\s*267\s*,\s*271\s*,\s*348/.test(t) },
+      { norm: 'Art. 13, 103 GG', beschreibung: 'Unverletzlichkeit der Wohnung, rechtliches Gehör und Gesetzlichkeitsprinzip', erwaehnt: /Art\.\s*(13|103)\b[^\n]{0,30}GG/.test(t) || /Art\.\s*13\s*,\s*103/.test(t) }
+    ];
+    return {
+      vollstaendigkeit: { punkte: punkte, gefunden: gefunden, gesamt: punkte.length, prozent: Math.round(gefunden / punkte.length * 100) },
+      grammatik: {
+        saetze: saetze,
+        woerter: woerter.length,
+        woerterProSatz: saetze ? Math.round(woerter.length / saetze * 10) / 10 : 0,
+        doppelteWoerter: doppelt,
+        doppelteLeerzeichen: (t.match(/ {2,}/g) || []).length
+      },
+      normen: normen,
+      urkundenrecht: urkundenrecht
+    };
+  }
+
   return {
     parseExpandedStatus: parseExpandedStatus,
+    pruefeDokument: pruefeDokument,
     POLICY_VERSION: POLICY_VERSION,
     POLICY_RULES: POLICY_RULES,
     evaluatePolicy: evaluatePolicy,

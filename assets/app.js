@@ -329,4 +329,32 @@
       "Details (JSON):",JSON.stringify(d,null,2)];
     download("b6-sitzungs-dossier.txt",lines.join("\n")+"\n","text/plain");$("export-out").textContent="Text-Dossier erzeugt.";
   });
+// ---- Dokumenten-Pruefung: komplett lokal, kein Netzwerk, kein Tracking ----
+if ($("dok-pruefen")) $("dok-pruefen").addEventListener("click", function () {
+  var out = $("dok-out");
+  var text = $("dok-text").value;
+  if (!text.trim()) { out.textContent = "Bitte zuerst einen Dokumententext einfügen."; return; }
+  var r = L.pruefeDokument(text);
+  var zeilen = [];
+  zeilen.push("Vollständigkeit: " + r.vollstaendigkeit.gefunden + "/" + r.vollstaendigkeit.gesamt + " (" + r.vollstaendigkeit.prozent + " %)");
+  r.vollstaendigkeit.punkte.forEach(function (x) {
+    zeilen.push((x.gefunden ? "✓ " : "✗ ") + x.name + (x.gefunden ? " gefunden" : " nicht gefunden"));
+  });
+  zeilen.push("");
+  zeilen.push("Grammatik-Heuristik:");
+  zeilen.push("Sätze: " + r.grammatik.saetze + " · Wörter: " + r.grammatik.woerter + " · Wörter pro Satz: " + String(r.grammatik.woerterProSatz).replace(".", ","));
+  zeilen.push("Doppelte Wörter: " + (r.grammatik.doppelteWoerter.length ? r.grammatik.doppelteWoerter.join(", ") : "keine"));
+  zeilen.push("Doppelte Leerzeichen: " + r.grammatik.doppelteLeerzeichen);
+  zeilen.push("");
+  zeilen.push("Erkannte Normen: " + (r.normen.length ? r.normen.join("; ") : "keine"));
+  zeilen.push("");
+  zeilen.push("Urkundenrecht-Prüfliste:");
+  r.urkundenrecht.forEach(function (x) {
+    zeilen.push((x.erwaehnt ? "✓ " : "○ ") + x.norm + " – " + x.beschreibung + (x.erwaehnt ? " (im Text erwähnt)" : " (nicht erwähnt)"));
+  });
+  zeilen.push("");
+  zeilen.push("Hinweis: Heuristik, keine Rechtsberatung. Prüfung komplett lokal im Browser – kein Netzwerk, kein Tracking.");
+  out.textContent = zeilen.join("\n");
+});
+
 })();
