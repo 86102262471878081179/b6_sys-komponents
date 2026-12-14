@@ -226,3 +226,43 @@ test("Generierte Statusquelle: Evidenz, null Endpunkte, Registry-Zahlen", () => 
   assert.deepEqual(st.erweiterung.deploy_endpoints, {mcp_http:null, rest:null});
   assert.throws(() => L.parseExpandedStatus({schema:"x"}), /ungültig/);
 });
+
+test("Normen: erweiterte Erkennung inkl. Zeilenumbruechen", () => {
+  const r = L.pruefeDokument("Nach §§ 102,\n105 StPO und Art. 101\nAbs. 1 S. 2 GG sowie § 55a\nVwGO.");
+  assert.ok(r.normen.some((n) => n.includes("102") && n.includes("105") && n.includes("StPO")), r.normen.join(" | "));
+  assert.ok(r.normen.some((n) => n.includes("101") && n.includes("Abs. 1") && n.includes("S. 2") && n.includes("GG")), r.normen.join(" | "));
+  assert.ok(r.normen.some((n) => n.includes("55a") && n.includes("VwGO")), r.normen.join(" | "));
+});
+
+test("Forensik: generische Regeln mit Stufe, Code und Meldung", () => {
+  const text = [
+    "Seite 1", "Telefax:", "Vordruck Straf 3.31 / 08.85-ADV", "g e g e n den Bescheid",
+    "Vermutlich offenbar anscheinend duerfte dies gelten.", "Ausgefertigt:", "qeS: NEIN",
+    "Richter am Landgericht",
+  ].join("\n");
+  const b = L.forensikPruefung(text);
+  const codes = b.map((x) => x.code);
+  for (const c of ["VORDRUCK_STRAF_3_31", "VORDRUCK_08_85_ADV", "RICHTERTITEL_OHNE_GEZ",
+    "AUSGEFERTIGT_OHNE_DATUM", "SEITE_1_OHNE_GESAMTZAHL", "TELEFAX_ZEILE_LEER",
+    "SPERRSCHRIFT_GEGEN", "VERMUTUNGS_KASKADE", "QES_NEIN"]) {
+    assert.ok(codes.includes(c), c + " fehlt in " + codes.join(","));
+  }
+  for (const x of b) {
+    assert.ok(["CRITICAL", "WARN", "INFO"].includes(x.stufe));
+    assert.ok(x.code && x.meldung);
+  }
+  assert.equal(b[0].stufe, "CRITICAL");
+  const r = L.pruefeDokument(text);
+  assert.equal(r.forensikKritisch, b.filter((x) => x.stufe === "CRITICAL").length);
+  assert.ok(r.forensikKritisch >= 3);
+  assert.equal(r.vollstaendigkeit.gesamt, 6);
+});
+
+test("Forensik: Null-Befund und keine Fehlalarme bei sauberem Text", () => {
+  const sauber = ["Seite 1 von 3", "Telefax: 030 123456", "Ausgefertigt am 01.02.2026",
+    "gez. Beispiel, Richterin am Landgericht", "qeS: JA"].join("\n");
+  const b = L.forensikPruefung(sauber);
+  assert.deepEqual(b.map((x) => x.code), ["NULL_BEFUND"]);
+  assert.equal(b[0].stufe, "INFO");
+  assert.equal(L.pruefeDokument(sauber).forensikKritisch, 0);
+});

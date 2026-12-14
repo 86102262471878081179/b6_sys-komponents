@@ -331,11 +331,14 @@
   });
 // ---- Dokumenten-Pruefung: komplett lokal, kein Netzwerk, kein Tracking ----
 if ($("dok-pruefen")) $("dok-pruefen").addEventListener("click", function () {
-  var out = $("dok-out");
+  var out = $("dok-out"); var forensikOut = $("dok-forensik");
   var text = $("dok-text").value;
-  if (!text.trim()) { out.textContent = "Bitte zuerst einen Dokumententext einfügen."; return; }
+  if (!text.trim()) { out.textContent = "Bitte zuerst einen Dokumententext einfügen."; if (forensikOut) forensikOut.textContent = "Forensische Tiefenprüfung: noch keine Prüfung ausgeführt."; return; }
   var r = L.pruefeDokument(text);
   var zeilen = [];
+    var ampel = r.forensikKritisch > 0 ? "ROT" : (r.vollstaendigkeit.gefunden < r.vollstaendigkeit.gesamt ? "GELB" : "GRÜN");
+    zeilen.push("Ampel: " + ampel + " · Formale Basis " + r.vollstaendigkeit.gefunden + "/" + r.vollstaendigkeit.gesamt + " · Forensik-Treffer (CRITICAL): " + r.forensikKritisch);
+    zeilen.push("");
   zeilen.push("Vollständigkeit: " + r.vollstaendigkeit.gefunden + "/" + r.vollstaendigkeit.gesamt + " (" + r.vollstaendigkeit.prozent + " %)");
   r.vollstaendigkeit.punkte.forEach(function (x) {
     zeilen.push((x.gefunden ? "✓ " : "✗ ") + x.name + (x.gefunden ? " gefunden" : " nicht gefunden"));
@@ -355,6 +358,7 @@ if ($("dok-pruefen")) $("dok-pruefen").addEventListener("click", function () {
   zeilen.push("");
   zeilen.push("Hinweis: Heuristik, keine Rechtsberatung. Prüfung komplett lokal im Browser – kein Netzwerk, kein Tracking.");
   out.textContent = zeilen.join("\n");
+    if (forensikOut) { var fz = ["Forensische Tiefenprüfung (generische Regeln, lokal im Browser, kein Netzwerk):"]; r.forensik.forEach(function (b) { fz.push("[" + b.stufe + "] " + b.code + " – " + b.meldung); }); forensikOut.textContent = fz.join("\n"); }
 });
 
 })();

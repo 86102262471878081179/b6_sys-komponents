@@ -387,8 +387,93 @@
 
   // Dokumenten-Pruefung: reine Heuristik auf dem uebergebenen Text.
   // Kein Netzwerk, keine Speicherung, keine Rechtsberatung.
+
+  // --- Forensische Tiefenpruefung: generische Regeln, kein Fallbezug ---
+  // Zeilenumbrueche (inkl. Silbentrennung) vor der Erkennung normalisieren,
+  // damit Treffer ueber Zeilengrenzen hinweg gefunden werden.
+  function normalisiereZeilenumbrueche(t) {
+    return String(t == null ? '' : t)
+      .replace(/\u00a0/g, ' ')
+      .replace(/\u00ad/g, '')
+      .replace(/([a-z\u00e4\u00f6\u00fc\u00df])-\r?\n(?=[a-z\u00e4\u00f6\u00fc\u00df])/g, '$1')
+      .replace(/\s*\r?\n\s*/g, ' ')
+      .replace(/[ \t]{2,}/g, ' ');
+  }
+
+  // Liefert Befunde {stufe: CRITICAL|WARN|INFO, code, meldung}.
+  // Nur generische Formmerkmale, keine Aktenzeichen oder Personennamen.
+  function forensikPruefung(text) {
+    var t = String(text == null ? '' : text);
+    var flach = normalisiereZeilenumbrueche(t);
+    var zeilen = t.split(/\r?\n/);
+    var befunde = [];
+    function melde(stufe, code, meldung) {
+      befunde.push({ stufe: stufe, code: code, meldung: meldung });
+    }
+    if (/Straf\s*3[.,]31/.test(flach)) {
+      melde('WARN', 'VORDRUCK_STRAF_3_31', 'Vordruck-Kennung „Straf 3.31“ erkannt – Formularherkunft und Aktualität prüfen.');
+    }
+    if (/08[.,]85\s*[-–]?\s*ADV/i.test(flach)) {
+      melde('WARN', 'VORDRUCK_08_85_ADV', 'Vordruck-Kennung „08.85-ADV“ erkannt – Formularherkunft und Aktualität prüfen.');
+    }
+    var richtertitel = /(Richterin|Richter)\s+(am|beim)\s+(Amtsgericht|Landgericht|Oberlandesgericht|Verwaltungsgericht|Oberverwaltungsgericht|Bundesgerichtshof|Bundesverwaltungsgericht|Arbeitsgericht|Sozialgericht|Finanzgericht)/.test(flach)
+      || zeilen.some(function (z) {
+        return /(Richterin|Richter)(\s+(am|beim|des|der)\s+\S+)?\s*$/.test(z.trim())
+          || /^(Vorsitzende|Vorsitzender)\b/.test(z.trim());
+      });
+    if (richtertitel && !/\bgez\.|gezeichnet/i.test(flach)) {
+      melde('CRITICAL', 'RICHTERTITEL_OHNE_GEZ', 'Richtertitel ohne „gez.“-Vermerk – Unterschrifts-/Beglaubigungsvermerk fehlt oder ist nicht ausgewiesen.');
+    }
+    var ausgefertigt = /ausgefertigt/i.exec(flach);
+    if (ausgefertigt) {
+      var umfeld = flach.slice(Math.max(0, ausgefertigt.index - 80), ausgefertigt.index + 160);
+      var datum = /\b\d{1,2}\.\s*\d{1,2}\.\s*\d{2,4}\b|\b\d{1,2}\.\s*(Januar|Februar|März|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+\d{4}\b/;
+      if (!datum.test(umfeld)) {
+        melde('CRITICAL', 'AUSGEFERTIGT_OHNE_DATUM', '„Ausgefertigt“ ohne Datum im Umfeld – Ausfertigungsdatum fehlt oder ist nicht ausgewiesen.');
+      }
+    }
+    if (/\bSeite\s*1\b(?!\s*(?:von|\/)\s*\d)/.test(flach)) {
+      melde('WARN', 'SEITE_1_OHNE_GESAMTZAHL', '„Seite 1“ ohne Gesamtseitenzahl („von X“) – Vollständigkeit der Seitenfolge nicht belegt.');
+    }
+    var telefaxLeer = zeilen.some(function (z, i) {
+      if (!/^\s*(Telefax|Fax)\s*:\s*$/.test(z)) return false;
+      var naechste = (zeilen[i + 1] || '').trim();
+      return !/^[+\d][\d\s\/()-]{4,}$/.test(naechste);
+    });
+    if (telefaxLeer) {
+      melde('WARN', 'TELEFAX_ZEILE_LEER', 'Leere Telefax-Zeile – Feld im Briefkopf nicht ausgefüllt.');
+    }
+    if (/\bg\s+e\s+g\s+e\s+n\b/i.test(flach)) {
+      melde('INFO', 'SPERRSCHRIFT_GEGEN', 'Sperrschrift „g e g e n“ erkannt – typografisches Merkmal, Herkunft bzw. Texterkennung prüfen.');
+    }
+    var floskeln = ['vermutlich', 'mutmaßlich', 'offenbar', 'anscheinend',
+      'dürfte', 'könnte', 'möglicherweise', 'soweit ersichtlich', 'nach Aktenlage',
+      'es ist davon auszugehen', 'liegt nahe', 'spricht dafür', 'in der Regel', 'grundsätzlich'];
+    var gefundenFloskeln = floskeln.filter(function (f) {
+      return new RegExp('\\b' + f.replace(/ /g, '\\s+') + '\\b', 'i').test(flach);
+    });
+    if (gefundenFloskeln.length >= 3) {
+      melde('WARN', 'VERMUTUNGS_KASKADE', 'Vermutungs-Kaskade: ' + gefundenFloskeln.length +
+        ' Vermutungs-Floskeln (' + gefundenFloskeln.join(', ') + ') – Tatsachengrundlage prüfen.');
+    }
+    if (/\bNull[-\s]?Befund\b|kein(?:e|en|er|em)?\s+(Befund|Feststellungen|Anhaltspunkte)\b/i.test(flach)) {
+      melde('INFO', 'NULL_BEFUND', 'Null-Befund vermerkt (kein Befund / keine Feststellungen) – Grundlage dieser Feststellung prüfen.');
+    }
+    if (/\bqeS\s*[:\-]?\s*NEIN\b/.test(flach)
+        || /qualifizierte\s+elektronische\s+Signatur[^.]{0,60}\b(nein|fehlt|nicht vorhanden|nicht ausgewiesen)\b/i.test(flach)) {
+      melde('CRITICAL', 'QES_NEIN', 'qeS: NEIN – keine qualifizierte elektronische Signatur ausgewiesen.');
+    }
+    if (!befunde.length) {
+      melde('INFO', 'NULL_BEFUND', 'Null-Befund: keine forensischen Auffälligkeiten nach den generischen Regeln gefunden.');
+    }
+    var rang = { CRITICAL: 0, WARN: 1, INFO: 2 };
+    befunde.sort(function (a, b) { return rang[a.stufe] - rang[b.stufe]; });
+    return befunde;
+  }
+
   function pruefeDokument(text) {
     var t = String(text == null ? '' : text);
+    var tFlach = normalisiereZeilenumbrueche(t);
     var punkte = [
       { name: 'Aktenzeichen', gefunden: /(aktenzeichen|geschäftszeichen|geschaeftszeichen|az\.|gesch\.-nr\.?|ref\.)\s*:?\s*\S+/i.test(t) || /\b\d+\s?[A-ZÄÖÜ]{1,4}\s?\d+\/\d{2,4}\b/.test(t) },
       { name: 'Datum', gefunden: /\b\d{1,2}\.\d{1,2}\.\d{2,4}\b/.test(t) || /\b\d{1,2}\.\s*(januar|februar|märz|maerz|april|mai|juni|juli|august|september|oktober|november|dezember)\s+\d{4}\b/i.test(t) || /\b\d{4}-\d{2}-\d{2}\b/.test(t) },
@@ -398,6 +483,8 @@
       { name: 'Unterschrift/Vermerk', gefunden: /(unterschrift|unterzeichnet|gez\.|gezeichnet|vermerk|dienstsiegel|siegel|beglaubigt|ausfertigung)/i.test(t) }
     ];
     var gefunden = punkte.filter(function (x) { return x.gefunden; }).length;
+    var forensik = forensikPruefung(t);
+    var forensikKritisch = forensik.filter(function (b) { return b.stufe === 'CRITICAL'; }).length;
     var woerter = t.match(/[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*/gu) || [];
     var satzTeile = t.split(/[.!?]+(?=\s|$)/).filter(function (x) { return /[\p{L}\p{N}]/u.test(x); });
     var saetze = woerter.length ? Math.max(1, satzTeile.length) : 0;
@@ -408,17 +495,17 @@
       }
     }
     var normTreffer = t.match(/(§§?|Art\.)\s*\d+[a-z]?(?:\s*[-–\/]\s*\d+[a-z]?)?(?:\s*,\s*\d+[a-z]?)*(?:\s+(?:Abs\.|Satz|Nr\.)\s*\d+[a-z]?)?(?:\s+(?:GG|BGB|ZPO|StPO|StGB|VwGO|VwVfG|HGB|AO|OWiG|BVerfGG|EMRK|AEUV|EUV|SGB(?:\s+[IVX]+)?))?/g) || [];
-    var normen = [];
+    var normen = [...new Set((tFlach.match(/(?:§§?|Art\.)\s*\d+[a-z]?(?:\s*(?:,|und|bis|[-\/])\s*\d+[a-z]?)*(?:\s+(?:Abs\.|Absatz|Satz|S\.|Nr\.|Nummer|lit\.|Buchst\.|Halbsatz|HS)\s*\d+[a-z]?)*(?:\s+(?:GG|BGB|ZPO|StPO|StGB|VwGO|VwVfG|HGB|AO|OWiG|BVerfGG|EMRK|AEUV|EUV|GVG|FamFG|ArbGG|SGG|InsO|SGB(?:\s+[IVX]+)?))?/g) || []).map(function (x) { return x.trim(); }))];
     normTreffer.forEach(function (n) {
       var sauber = n.replace(/\s+/g, ' ').trim();
       if (normen.indexOf(sauber) === -1) normen.push(sauber);
     });
     var urkundenrecht = [
-      { norm: '§§ 415-419 ZPO', beschreibung: 'Beweiskraft öffentlicher und privater Urkunden', erwaehnt: /§§?\s*41[5-9]\b[^\n]{0,30}ZPO/.test(t) || /§§\s*415\s*[-–]\s*419/.test(t) },
-      { norm: '§ 371a ZPO', beschreibung: 'Beweiskraft elektronischer Dokumente', erwaehnt: /§\s*371a\b/.test(t) },
-      { norm: '§§ 35, 105 StPO', beschreibung: 'Bekanntmachung von Entscheidungen und Durchsuchung', erwaehnt: /§§?\s*(35|105)\b[^\n]{0,30}StPO/.test(t) || /§§\s*35\s*,\s*105/.test(t) },
-      { norm: '§§ 267, 271, 348 StGB', beschreibung: 'Urkundenfälschung, mittelbare Falschbeurkundung, Falschbeurkundung im Amt', erwaehnt: /§§?\s*(267|271|348)\b[^\n]{0,40}StGB/.test(t) || /§§\s*267\s*,\s*271\s*,\s*348/.test(t) },
-      { norm: 'Art. 13, 103 GG', beschreibung: 'Unverletzlichkeit der Wohnung, rechtliches Gehör und Gesetzlichkeitsprinzip', erwaehnt: /Art\.\s*(13|103)\b[^\n]{0,30}GG/.test(t) || /Art\.\s*13\s*,\s*103/.test(t) }
+      { norm: '§§ 415-419 ZPO', beschreibung: 'Beweiskraft öffentlicher und privater Urkunden', erwaehnt: /§§?\s*41[5-9]\b[^\n]{0,30}ZPO/.test(tFlach) || /§§\s*415\s*[-–]\s*419/.test(tFlach) },
+      { norm: '§ 371a ZPO', beschreibung: 'Beweiskraft elektronischer Dokumente', erwaehnt: /§\s*371a\b/.test(tFlach) },
+      { norm: '§§ 35, 105 StPO', beschreibung: 'Bekanntmachung von Entscheidungen und Durchsuchung', erwaehnt: /§§?\s*(35|105)\b[^\n]{0,30}StPO/.test(tFlach) || /§§\s*35\s*,\s*105/.test(tFlach) },
+      { norm: '§§ 267, 271, 348 StGB', beschreibung: 'Urkundenfälschung, mittelbare Falschbeurkundung, Falschbeurkundung im Amt', erwaehnt: /§§?\s*(267|271|348)\b[^\n]{0,40}StGB/.test(tFlach) || /§§\s*267\s*,\s*271\s*,\s*348/.test(tFlach) },
+      { norm: 'Art. 13, 103 GG', beschreibung: 'Unverletzlichkeit der Wohnung, rechtliches Gehör und Gesetzlichkeitsprinzip', erwaehnt: /Art\.\s*(13|103)\b[^\n]{0,30}GG/.test(tFlach) || /Art\.\s*13\s*,\s*103/.test(tFlach) }
     ];
     return {
       vollstaendigkeit: { punkte: punkte, gefunden: gefunden, gesamt: punkte.length, prozent: Math.round(gefunden / punkte.length * 100) },
@@ -430,13 +517,17 @@
         doppelteLeerzeichen: (t.match(/ {2,}/g) || []).length
       },
       normen: normen,
-      urkundenrecht: urkundenrecht
+      urkundenrecht: urkundenrecht,
+      forensik: forensik,
+      forensikKritisch: forensikKritisch
     };
   }
 
   return {
     parseExpandedStatus: parseExpandedStatus,
     pruefeDokument: pruefeDokument,
+    forensikPruefung: forensikPruefung,
+    normalisiereZeilenumbrueche: normalisiereZeilenumbrueche,
     POLICY_VERSION: POLICY_VERSION,
     POLICY_RULES: POLICY_RULES,
     evaluatePolicy: evaluatePolicy,
