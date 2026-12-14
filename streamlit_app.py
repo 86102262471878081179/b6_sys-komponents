@@ -155,49 +155,49 @@ st.markdown(
     """
     <style>
     .stApp { background:
-        radial-gradient(1200px 500px at 50% -10%, #262a32 0%, rgba(38,42,50,0) 60%),
-        linear-gradient(165deg, #050506 0%, #111318 55%, #1a1d24 100%);
-        color: #f4f5f7; }
+        radial-gradient(1200px 500px at 50% -10%, #2a2113 0%, rgba(38,42,50,0) 60%),
+        linear-gradient(165deg, #0a0a0a 0%, #12100b 55%, #1c1810 100%);
+        color: #f2ede3; }
     .block-container { padding-top: 2.4rem; padding-bottom: 4rem; max-width: 1440px; }
     h1, h2 { font-family: Georgia, "Times New Roman", serif !important;
-             color: #f7f8fa !important; letter-spacing: .015em; }
+             color: #f7f1e3 !important; letter-spacing: .015em; }
     h1 { font-size: clamp(2.4rem, 7vw, 4.6rem) !important; line-height: 1.04 !important; }
     h2 { font-size: clamp(1.7rem, 4.5vw, 2.5rem) !important;
-         border-bottom: 1px solid #565d6b; padding-bottom: .45rem; }
-    h3 { color: #e8eaee !important; font-size: 1.25rem !important;
+         border-bottom: 1px solid #8a7142; padding-bottom: .45rem; }
+    h3 { color: #efe6d2 !important; font-size: 1.25rem !important;
          letter-spacing: .06em; text-transform: uppercase; }
-    p, li, label, [data-testid="stCaptionContainer"] { color: #d6d9e0; }
+    p, li, label, [data-testid="stCaptionContainer"] { color: #e9e4d8; }
     [data-testid="stCaptionContainer"] { font-size: .95rem; }
-    .b6-eyebrow { letter-spacing: .34em; text-transform: uppercase; color: #b9bfcc;
+    .b6-eyebrow { letter-spacing: .34em; text-transform: uppercase; color: #c9a45c;
                   font-size: .82rem; margin-bottom: .6rem; }
     .b6-rule { height: 2px; margin: 1.1rem 0 1.4rem 0; border: 0;
-               background: linear-gradient(90deg, #f4f5f7, #7d8595 45%, rgba(125,133,149,0)); }
-    .b6-stand { border: 1px solid #565d6b; border-left: 6px solid #f4f5f7;
-                background: linear-gradient(150deg, #1b1e25, #0e1013);
-                padding: 1rem 1.2rem; border-radius: 4px; font-size: 1.02rem; }
+               background: linear-gradient(90deg, #f2ede3, #a8894f 45%, rgba(125,133,149,0)); }
+    .b6-stand { border: 1px solid #8a7142; border-left: 6px solid #f2ede3;
+                background: linear-gradient(150deg, #1d1912, #100e0a);
+                padding: 1rem 1.2rem; border-radius: 14px; font-size: 1.02rem; }
     [data-testid="stMetric"] {
-        background: linear-gradient(155deg, #232730 0%, #121419 58%, #0b0c0f 100%);
-        border: 1px solid #5b6271; border-top: 3px solid #dfe3ea;
-        border-radius: 4px; padding: 1.2rem 1.25rem 1rem 1.25rem; }
+        background: linear-gradient(155deg, #262017 0%, #171410 58%, #0d0b08 100%);
+        border: 1px solid #9a7f4c; border-top: 3px solid #c9a45c;
+        border-radius: 14px; padding: 1.2rem 1.25rem 1rem 1.25rem; }
     [data-testid="stMetricValue"] { font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(2.2rem, 6vw, 3.4rem); color: #ffffff; }
-    [data-testid="stMetricLabel"] { color: #c9ced9; letter-spacing: .08em;
+        font-size: clamp(2.2rem, 6vw, 3.4rem); color: #f7f1e3; }
+    [data-testid="stMetricLabel"] { color: #d8c9a3; letter-spacing: .08em;
         text-transform: uppercase; font-size: .82rem; }
-    section[data-testid="stSidebar"] { background: #08090b; border-right: 1px solid #454b58; }
+    section[data-testid="stSidebar"] { background: #0c0a07; border-right: 1px solid #6f5a33; }
     section[data-testid="stSidebar"] label { min-height: 52px; display: flex;
         align-items: center; font-size: 1.08rem; }
     .stButton button, .stDownloadButton button, [data-testid="stLinkButton"] a {
         min-height: 54px; padding: .8rem 1.3rem; font-size: 1.05rem; font-weight: 600;
-        color: #0b0c0f !important; border: 1px solid #f4f5f7; border-radius: 4px;
-        background: linear-gradient(180deg, #ffffff, #b9bfcc); text-decoration: none; }
+        color: #0d0b08 !important; border: 1px solid #f2ede3; border-radius: 14px;
+        background: linear-gradient(180deg, #e3c98a, #c9a45c); text-decoration: none; }
     .stButton button:hover, .stDownloadButton button:hover,
-    [data-testid="stLinkButton"] a:hover { background: #ffffff; }
+    [data-testid="stLinkButton"] a:hover { background: #f7f1e3; }
     input, textarea, [data-baseweb="select"] > div {
-        background: #0e1013 !important; color: #f4f5f7 !important;
-        border-color: #565d6b !important; font-size: 1.05rem !important; }
-    [data-testid="stDataFrame"] { border: 1px solid #565d6b; border-radius: 4px; }
-    hr { border-color: #565d6b; }
-    a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+        background: #100e0a !important; color: #f2ede3 !important;
+        border-color: #8a7142 !important; font-size: 1.05rem !important; }
+    [data-testid="stDataFrame"] { border: 1px solid #8a7142; border-radius: 14px; }
+    hr { border-color: #8a7142; }
+    a { color: #f7f1e3; text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 640px) {
         .block-container { padding: 1.4rem 1rem 3rem 1rem; }
         .b6-eyebrow { letter-spacing: .18em; }

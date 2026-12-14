@@ -6,10 +6,10 @@
 
 [theme]
 base = "dark"
-primaryColor = "#f4f5f7"
-backgroundColor = "#050506"
-secondaryBackgroundColor = "#14161a"
-textColor = "#f4f5f7"
+primaryColor = "#c9a45c"
+backgroundColor = "#0a0a0a"
+secondaryBackgroundColor = "#16130d"
+textColor = "#f2ede3"
 font = "sans serif"
 
 [server]
