@@ -349,16 +349,29 @@ if ($("dok-pruefen")) $("dok-pruefen").addEventListener("click", function () {
   zeilen.push("Doppelte Wörter: " + (r.grammatik.doppelteWoerter.length ? r.grammatik.doppelteWoerter.join(", ") : "keine"));
   zeilen.push("Doppelte Leerzeichen: " + r.grammatik.doppelteLeerzeichen);
   zeilen.push("");
-  zeilen.push("Erkannte Normen: " + (r.normen.length ? r.normen.join("; ") : "keine"));
+zeilen.push("Erkannte Normen mit Kurzerklärung:");
+if (!r.normen.length) zeilen.push("keine");
+(r.normenErklaerungen || []).forEach(function (n) {
+zeilen.push("- " + n.norm + ": " + (n.erklaerung || "Kurzerklärung lokal nicht hinterlegt - Wortlaut in der Gesetzesbibliothek nachschlagen, statt zu raten."));
+});
   zeilen.push("");
   zeilen.push("Urkundenrecht-Prüfliste:");
   r.urkundenrecht.forEach(function (x) {
     zeilen.push((x.erwaehnt ? "✓ " : "○ ") + x.norm + " – " + x.beschreibung + (x.erwaehnt ? " (im Text erwähnt)" : " (nicht erwähnt)"));
+if (x.kontext) zeilen.push("  Was die Norm regelt: " + x.kontext);
+if (x.warumWichtig) zeilen.push("  Warum für ein Behördendokument wichtig: " + x.warumWichtig);
+if (x.erwaehnt) zeilen.push("  Erwähnt heißt nur: Die Norm wird genannt; ob sie richtig angewendet wurde, bleibt gesondert zu prüfen.");
+else if (x.nichtErwaehntBedeutung) zeilen.push("  Nicht erwähnt bedeutet: " + x.nichtErwaehntBedeutung);
+if (x.offenerPruefschritt) zeilen.push("  Offener Prüfschritt: " + x.offenerPruefschritt);
   });
   zeilen.push("");
   zeilen.push("Hinweis: Heuristik, keine Rechtsberatung. Prüfung komplett lokal im Browser – kein Netzwerk, kein Tracking.");
   out.textContent = zeilen.join("\n");
-    if (forensikOut) { var fz = ["Forensische Tiefenprüfung (generische Regeln, lokal im Browser, kein Netzwerk):"]; r.forensik.forEach(function (b) { fz.push("[" + b.stufe + "] " + b.code + " – " + b.meldung); }); forensikOut.textContent = fz.join("\n"); }
+r.forensik.forEach(function (b) {
+fz.push("[" + b.stufe + "] " + b.code + " - " + b.meldung);
+if (b.warumWichtig) fz.push("  Warum wichtig: " + b.warumWichtig);
+if (b.naechsterPruefschritt) fz.push("  Nächster Prüfschritt: " + b.naechsterPruefschritt);
+});
 });
 
 })();

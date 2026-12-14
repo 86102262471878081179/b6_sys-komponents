@@ -402,7 +402,133 @@
 
   // Liefert Befunde {stufe: CRITICAL|WARN|INFO, code, meldung}.
   // Nur generische Formmerkmale, keine Aktenzeichen oder Personennamen.
-  function forensikPruefung(text) {
+  // ---- Erklaerungen: Kontext statt nur Trefferliste (rein lokal, generisch) ----
+// Kurzerklaerungen bekannter Normen. Unbekannte Normen bekommen bewusst
+// keine erfundene Erklaerung (null), sondern den Hinweis aufs Nachschlagen.
+var NORM_ERKLAERUNGEN = {
+  'StPO:33': 'Anhörung der Beteiligten vor einer gerichtlichen Entscheidung.',
+  'StPO:33:4': 'Anhörung der Beteiligten vor einer gerichtlichen Entscheidung; Absatz 4 betrifft Fälle, in denen von einer Anhörung abgesehen werden kann.',
+  'StPO:35': 'Bekanntmachung gerichtlicher Entscheidungen, je nach Fall durch Verkündung oder Zustellung.',
+  'StPO:94': 'Sicherstellung von Gegenständen, die als Beweismittel von Bedeutung sein können.',
+  'StPO:98': 'Beschlagnahme: grundsätzlich Anordnung durch den Richter, bei Gefahr im Verzug auch durch Staatsanwaltschaft oder Ermittlungspersonen, mit richterlicher Bestätigung.',
+  'StPO:102': 'Durchsuchung bei Beschuldigten: Wohnung, andere Räume, Person und Sachen dürfen unter den gesetzlichen Voraussetzungen durchsucht werden, etwa zum Auffinden von Beweismitteln.',
+  'StPO:103': 'Durchsuchung bei anderen Personen als Beschuldigten, nur unter engeren Voraussetzungen als bei Beschuldigten.',
+  'StPO:104': 'Durchsuchung zur Nachtzeit ist nur in gesetzlich bestimmten Ausnahmefällen zulässig.',
+  'StPO:105': 'Anordnung und Durchführung einer Durchsuchung: grundsätzlich durch den Richter, bei Gefahr im Verzug durch Staatsanwaltschaft oder Ermittlungspersonen.',
+  'StPO:106': 'Bei einer Durchsuchung sind nach Möglichkeit der Inhaber der Räume oder Zeugen hinzuzuziehen.',
+  'StPO:107': 'Nach einer Durchsuchung erhält der Betroffene auf Verlangen eine Bescheinigung über Durchsuchung und Gründe sowie ein Verzeichnis mitgenommener Gegenstände.',
+  'StPO:108': 'Zufallsfunde bei einer Durchsuchung, die auf eine andere Straftat hindeuten, dürfen vorläufig in Beschlag genommen werden.',
+  'StPO:110': 'Durchsicht von Papieren und elektronischen Speichermedien bei einer Durchsuchung.',
+  'StPO:136': 'Vernehmung des Beschuldigten einschließlich Belehrung über Schweigerecht und Recht auf einen Verteidiger.',
+  'StPO:137': 'Recht des Beschuldigten, sich in jeder Lage des Verfahrens eines Verteidigers zu bedienen.',
+  'StPO:140': 'Notwendige Verteidigung: Fälle, in denen ein Verteidiger mitwirken muss.',
+  'StPO:147': 'Akteneinsicht des Verteidigers in die Ermittlungsakten.',
+  'StPO:160': 'Die Staatsanwaltschaft erforscht den Sachverhalt und ermittelt belastende wie entlastende Umstände.',
+  'StPO:170': 'Entscheidung der Staatsanwaltschaft über Anklageerhebung oder Einstellung des Verfahrens.',
+  'StPO:203': 'Eröffnung des Hauptverfahrens nur bei hinreichendem Tatverdacht.',
+  'StPO:261': 'Freie Beweiswürdigung: Das Gericht entscheidet nach seiner freien, aus der Verhandlung geschöpften Überzeugung.',
+  'StPO:267': 'Urteilsgründe: Das schriftliche Urteil muss die tragenden Tatsachen und die Beweiswürdigung darlegen.',
+  'ZPO:371a': 'Beweiskraft elektronischer Dokumente; eine qualifizierte elektronische Signatur begründet den Anschein der Echtheit.',
+  'ZPO:415': 'Öffentliche Urkunden über eine vor einer Behörde oder Urkundsperson abgegebene Erklärung beweisen voll, dass die Erklärung so abgegeben wurde.',
+  'ZPO:416': 'Privaturkunden beweisen voll, dass die in ihnen enthaltene Erklärung vom Aussteller abgegeben wurde.',
+  'ZPO:417': 'Öffentliche Urkunden mit einer amtlichen Anordnung, Verfügung oder Entscheidung beweisen voll deren Inhalt.',
+  'ZPO:418': 'Öffentliche Urkunden mit sonstigem Inhalt beweisen voll die bezeugten Tatsachen; der Gegenbeweis ist zulässig.',
+  'ZPO:419': 'Bei Mängeln einer öffentlichen Urkunde entscheidet das Gericht frei, ob und inwieweit sie Beweiskraft behält.',
+  'StGB:267': 'Urkundenfälschung: eine unechte Urkunde herstellen, eine echte verfälschen oder eine unechte oder verfälschte gebrauchen, zur Täuschung im Rechtsverkehr.',
+  'StGB:271': 'Mittelbare Falschbeurkundung: bewirken, dass in einer öffentlichen Urkunde eine unwahre Tatsache als bezeugt aufgenommen wird.',
+  'StGB:348': 'Falschbeurkundung im Amt: Ein Amtsträger beurkundet wissentlich eine rechtlich erhebliche Tatsache falsch.',
+  'GG:1': 'Die Würde des Menschen ist unantastbar; alle staatliche Gewalt muss sie achten und schützen.',
+  'GG:2': 'Freie Entfaltung der Persönlichkeit sowie Recht auf Leben und körperliche Unversehrtheit.',
+  'GG:3': 'Alle Menschen sind vor dem Gesetz gleich.',
+  'GG:10': 'Brief-, Post- und Fernmeldegeheimnis sind unverletzlich; Eingriffe nur aufgrund eines Gesetzes.',
+  'GG:13': 'Unverletzlichkeit der Wohnung; Durchsuchungen grundsätzlich nur durch den Richter angeordnet.',
+  'GG:19': 'Einschränkung von Grundrechten nur durch Gesetz; Absatz 4 garantiert den Rechtsweg gegen hoheitliche Eingriffe.',
+  'GG:20': 'Staatsprinzipien wie Demokratie, Bundesstaat und Rechtsstaat; alle Staatsgewalt ist an Gesetz und Recht gebunden.',
+  'GG:101': 'Niemand darf seinem gesetzlichen Richter entzogen werden; Ausnahmegerichte sind unzulässig.',
+  'GG:103': 'Rechtliches Gehör vor Gericht, Gesetzlichkeitsprinzip im Strafrecht und Verbot doppelter Bestrafung.',
+  'GG:104': 'Freiheitsentziehung nur aufgrund eines Gesetzes und grundsätzlich nur durch richterliche Entscheidung.',
+  'ZPO:416': 'Privaturkunden beweisen voll, dass die in ihnen enthaltene Erklärung vom Aussteller abgegeben wurde.',
+  'VwGO:55a': 'Elektronische Dokumente im Verwaltungsprozess; qualifizierte elektronische Signatur, wenn Schriftform vorgeschrieben ist.',
+  'VwVfG:35': 'Verwaltungsakt: hoheitliche Maßnahme einer Behörde zur Regelung eines Einzelfalls mit Außenwirkung.',
+  'VwGO:55a': 'Elektronische Dokumente im Verwaltungsprozess; qualifizierte elektronische Signatur, wenn Schriftform vorgeschrieben ist.',
+  'VwVfG:37': 'Ein Verwaltungsakt muss inhaltlich hinreichend bestimmt sein und die erlassende Behörde erkennen lassen.',
+  'VwVfG:41': 'Bekanntgabe eines Verwaltungsakts an den Betroffenen, etwa durch Zustellung.',
+  'VwVfG:43': 'Ein Verwaltungsakt wird mit seiner Bekanntgabe wirksam.',
+  'VwVfG:44': 'Nichtigkeit eines Verwaltungsakts bei besonders schwerwiegenden, offensichtlichen Fehlern.',
+  'BGB:126': 'Schriftform: eigenhändige Unterschrift oder notariell beglaubigtes Handzeichen.',
+  'BGB:126a': 'Elektronische Form: qualifizierte elektronische Signatur statt eigenhändiger Unterschrift.'
+};
+function normErklaerung(norm) {
+  var s = String(norm || '');
+  var gesetz = (s.match(/(StPO|StGB|ZPO|BGB|VwGO|VwVfG|GG)\s*$/) || [])[1];
+  if (!gesetz) return null;
+  var abs = (s.match(/Abs\.\s*(\d+)/) || [])[1];
+  var kopf = s.split(/Abs\.|S\.|Nr\./)[0];
+  var teile = [], m, re = /(\d+[a-z]?)(?:\s*-\s*(\d+))?/g;
+  while ((m = re.exec(kopf)) !== null) {
+    if (m[2] && /^\d+$/.test(m[1])) {
+      var von = parseInt(m[1], 10), bis = parseInt(m[2], 10);
+      if (bis >= von && bis - von <= 10) { for (var i = von; i <= bis; i++) teile.push(String(i)); continue; }
+    }
+    teile.push(m[1]);
+  }
+  var texte = [];
+  teile.forEach(function (n) {
+    var t = (abs && teile.length === 1 && NORM_ERKLAERUNGEN[gesetz + ':' + n + ':' + abs]) || NORM_ERKLAERUNGEN[gesetz + ':' + n];
+    if (t && texte.indexOf(t) < 0) texte.push((teile.length > 1 ? (gesetz === 'GG' ? 'Art. ' : '§ ') + n + ' ' + gesetz + ': ' : '') + t);
+  });
+  return texte.length ? texte.join(' ') : null;
+}
+// Kontext je Zeile der Urkundenrecht-Pruefliste: was die Norm regelt, warum
+// sie fuer ein Behoerdendokument zaehlt und was "nicht erwaehnt" offen laesst.
+var URKUNDEN_KONTEXT = {
+  '§§ 415-419 ZPO': {
+    kontext: 'Regelt die Beweiskraft öffentlicher und privater Urkunden: Was eine Behörde oder Urkundsperson bezeugt hat, gilt grundsätzlich als voll bewiesen; bei Mängeln entscheidet das Gericht frei über die Beweiskraft.',
+    warumWichtig: 'Ein Behördendokument kann als öffentliche Urkunde erhöhten Beweiswert haben; Herkunft, Form und Aussteller entscheiden, ob sein Inhalt als bezeugt gilt oder frei gewürdigt wird.',
+    nichtErwaehnt: 'Das Dokument beruft sich nicht selbst auf diese Beweisregeln. Das beweist weder Echtheit noch Unechtheit; es fehlt nur ein ausdrücklicher Hinweis im Text.',
+    offenerPruefschritt: 'Herkunft, Aussteller, Form, Siegel oder Unterschrift und etwaige Mängel am Original oder an der Ausfertigung prüfen.'
+  },
+  '§ 371a ZPO': {
+    kontext: 'Regelt die Beweiskraft elektronischer Dokumente; eine qualifizierte elektronische Signatur begründet den Anschein, dass das Dokument echt ist.',
+    warumWichtig: 'Bei einem elektronischen Behördendokument ersetzt die qualifizierte elektronische Signatur den Echtheitsanschein der Unterschrift; ohne sie muss die Herkunft gesondert belegt werden.',
+    nichtErwaehnt: 'Im Text steht nichts zu Signatur oder elektronischer Form. Offen bleibt, ob das Dokument überhaupt elektronisch erlassen wurde oder nur als Ausdruck oder Scan vorliegt.',
+    offenerPruefschritt: 'Signaturvalidierung, Zertifikat, Zeitstempel und die unveränderte Datei mit Prüfsumme anfordern oder nachweisen.'
+  },
+  '§§ 35, 105 StPO': {
+    kontext: 'Regeln die Bekanntmachung gerichtlicher Entscheidungen und die Anordnung einer Durchsuchung, die grundsätzlich dem Richter vorbehalten ist.',
+    warumWichtig: 'Ordnet ein Behördendokument einen Eingriff an, muss erkennbar sein, wer ihn angeordnet hat und wie er bekanntgegeben wurde; davon hängen Fristen und Rechtsschutz ab.',
+    nichtErwaehnt: 'Weder Anordnungsgrundlage noch Bekanntmachung sind im Text nachgewiesen. Das heißt nicht, dass sie fehlen, nur dass das Dokument sie nicht selbst belegt.',
+    offenerPruefschritt: 'Richterliche Anordnung oder Begründung für Gefahr im Verzug sowie Zustell- oder Bekanntgabenachweis anfordern.'
+  },
+  '§§ 267, 271, 348 StGB': {
+    kontext: 'Stellen Urkundenfälschung, mittelbare Falschbeurkundung und Falschbeurkundung im Amt unter Strafe.',
+    warumWichtig: 'Sie trennen einen bloßen Formmangel von strafbarer Fälschung: Entscheidend sind Echtheit, Aussteller und Vorsatz, nicht allein ein fehlender Vermerk.',
+    nichtErwaehnt: 'Das Dokument nennt keine Strafnorm; allein daraus folgt kein Fälschungsverdacht und keine Entlastung.',
+    offenerPruefschritt: 'Echtheit, Aussteller, Inhalt im Vergleich zum Amtsvorgang sowie Vorsatz und Täuschungsabsicht getrennt prüfen, statt aus einem Formmangel zu schließen.'
+  },
+  'Art. 13, 103 GG': {
+    kontext: 'Schützen die Unverletzlichkeit der Wohnung und das rechtliche Gehör; Strafen setzen ein vorheriges Gesetz voraus.',
+    warumWichtig: 'Greift ein Behördendokument in Wohnung oder Verfahren ein, braucht es eine gesetzliche Grundlage, richterliche Kontrolle und die Möglichkeit, sich vorher zu äußern.',
+    nichtErwaehnt: 'Eine Grundrechtsprüfung ist im Dokument nicht sichtbar; das allein macht den Eingriff weder zulässig noch unzulässig.',
+    offenerPruefschritt: 'Eingriff, gesetzliche Grundlage, Richtervorbehalt sowie Anhörung und Rechtsschutzhinweise im Vorgang dokumentiert prüfen.'
+  }
+};
+// Warum wichtig / naechster Pruefschritt je Forensik-Befund (Code aus
+// forensikPruefung). Stufen, Codes und Meldungen bleiben unveraendert.
+var FORENSIK_KONTEXT = {
+  VORDRUCK_STRAF_3_31: {warumWichtig: 'Die Formularversion zeigt, aus welcher Vorlage das Dokument stammt und ob sie zum behaupteten Zeitpunkt und zur ausstellenden Stelle passt.', naechsterPruefschritt: 'Formularstand mit der bei der Stelle üblichen Vorlage und dem Dokumentdatum abgleichen.'},
+  VORDRUCK_08_85_ADV: {warumWichtig: 'Der Zusatz am Vordruck kann auf eine abweichende Vorlage oder einen anderen Verwendungszweck hinweisen als die übliche Form.', naechsterPruefschritt: 'Bedeutung des Zusatzes und die dazu gehörende Vorlage bei der ausstellenden Stelle erfragen.'},
+  RICHTERTITEL_OHNE_GEZ: {warumWichtig: 'Ohne Unterschrift oder gez.-Vermerk ist nicht erkennbar, ob eine verantwortliche Person die Entscheidung tatsächlich getroffen und verantwortet hat.', naechsterPruefschritt: 'Unterschriebene Urschrift oder beglaubigte Ausfertigung mit Ausstellervermerk anfordern.'},
+  AUSGEFERTIGT_OHNE_DATUM: {warumWichtig: 'Das Ausfertigungsdatum verankert das Dokument zeitlich; ohne es lassen sich Zustellung, Fristen und die Reihenfolge der Vorgänge nicht sicher prüfen.', naechsterPruefschritt: 'Ausfertigungs- und Zustelldatum mit Nachweis von der ausstellenden Stelle anfordern.'},
+  SEITE_1_OHNE_GESAMTZAHL: {warumWichtig: 'Ohne Gesamtseitenzahl ist nicht erkennbar, ob alle Seiten vorliegen oder ob Seiten fehlen, vertauscht oder nachträglich eingefügt wurden.', naechsterPruefschritt: 'Seitenfolge und Vollständigkeit mit dem Original oder der Akte abgleichen.'},
+  TELEFAX_ZEILE_LEER: {warumWichtig: 'Eine leere Kopfzeile weicht vom ausgefüllten Formular ab und lässt offen, ob die Vorlage unvollständig ausgefüllt oder nachträglich verändert wurde.', naechsterPruefschritt: 'Kopfzeile mit anderen Dokumenten derselben Stelle und mit dem Original vergleichen.'},
+  SPERRSCHRIFT_GEGEN: {warumWichtig: 'Die Hervorhebung bestimmt, gegen wen sich die Maßnahme richtet; ist der Betroffene nicht eindeutig bezeichnet, ist die Reichweite des Dokuments unklar.', naechsterPruefschritt: 'Bezeichnung des Betroffenen mit Adressat, Aktenzeichen und Zustellnachweis abgleichen.'},
+  VERMUTUNGS_KASKADE: {warumWichtig: 'Ein Eingriff braucht konkrete Tatsachen; eine Kette aus Vermutungen ersetzt keinen belegten Verdacht und macht die Begründung angreifbar.', naechsterPruefschritt: 'Jede Tatsachenbehauptung der Begründung einzeln mit Quelle und Beleg in der Akte prüfen.'},
+  QES_NEIN: {warumWichtig: 'Ohne qualifizierte elektronische Signatur fehlt der Echtheitsanschein für ein elektronisches Dokument; Herkunft und Unverändertheit sind dann nicht technisch abgesichert.', naechsterPruefschritt: 'Originaldatei mit Signaturprüfung oder eine beglaubigte Ausfertigung anfordern.'},
+  NULL_BEFUND: {warumWichtig: 'Keine ausgelöste Regel ist kein Echtheitsbeweis; geprüft wurden nur die hinterlegten generischen Muster, nicht Herkunft und Vorgang.', naechsterPruefschritt: 'Original, Aktenzeichen, Aussteller und Zustellnachweis stichprobenartig mit der Akte abgleichen.'}
+};
+
+function forensikPruefung(text) {
     var t = String(text == null ? '' : text);
     var flach = normalisiereZeilenumbrueche(t);
     var zeilen = t.split(/\r?\n/);
@@ -468,7 +594,11 @@
     }
     var rang = { CRITICAL: 0, WARN: 1, INFO: 2 };
     befunde.sort(function (a, b) { return rang[a.stufe] - rang[b.stufe]; });
-    return befunde;
+    befunde.forEach(function (b) {
+    var k = FORENSIK_KONTEXT[b.code];
+    if (k) { b.warumWichtig = k.warumWichtig; b.naechsterPruefschritt = k.naechsterPruefschritt; }
+  });
+  return befunde;
   }
 
   function pruefeDokument(text) {
@@ -507,8 +637,12 @@
       { norm: '§§ 267, 271, 348 StGB', beschreibung: 'Urkundenfälschung, mittelbare Falschbeurkundung, Falschbeurkundung im Amt', erwaehnt: /§§?\s*(267|271|348)\b[^\n]{0,40}StGB/.test(tFlach) || /§§\s*267\s*,\s*271\s*,\s*348/.test(tFlach) },
       { norm: 'Art. 13, 103 GG', beschreibung: 'Unverletzlichkeit der Wohnung, rechtliches Gehör und Gesetzlichkeitsprinzip', erwaehnt: /Art\.\s*(13|103)\b[^\n]{0,30}GG/.test(tFlach) || /Art\.\s*13\s*,\s*103/.test(tFlach) }
     ];
-    return {
-      vollstaendigkeit: { punkte: punkte, gefunden: gefunden, gesamt: punkte.length, prozent: Math.round(gefunden / punkte.length * 100) },
+        urkundenrecht.forEach(function (u) {
+    var k = URKUNDEN_KONTEXT[u.norm];
+    if (k) { u.kontext = k.kontext; u.warumWichtig = k.warumWichtig; u.nichtErwaehntBedeutung = k.nichtErwaehnt; u.offenerPruefschritt = k.offenerPruefschritt; }
+  });
+  return {
+    vollstaendigkeit: { punkte: punkte, gefunden: gefunden, gesamt: punkte.length, prozent: Math.round(gefunden / punkte.length * 100) },
       grammatik: {
         saetze: saetze,
         woerter: woerter.length,
@@ -516,7 +650,8 @@
         doppelteWoerter: doppelt,
         doppelteLeerzeichen: (t.match(/ {2,}/g) || []).length
       },
-      normen: normen,
+          normen: normen,
+    normenErklaerungen: normen.map(function (n) { return {norm: n, erklaerung: normErklaerung(n)}; }),
       urkundenrecht: urkundenrecht,
       forensik: forensik,
       forensikKritisch: forensikKritisch
@@ -527,6 +662,7 @@
     parseExpandedStatus: parseExpandedStatus,
     pruefeDokument: pruefeDokument,
     forensikPruefung: forensikPruefung,
+  normErklaerung: normErklaerung,
     normalisiereZeilenumbrueche: normalisiereZeilenumbrueche,
     POLICY_VERSION: POLICY_VERSION,
     POLICY_RULES: POLICY_RULES,

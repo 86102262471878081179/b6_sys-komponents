@@ -266,3 +266,43 @@ test("Forensik: Null-Befund und keine Fehlalarme bei sauberem Text", () => {
   assert.equal(b[0].stufe, "INFO");
   assert.equal(L.pruefeDokument(sauber).forensikKritisch, 0);
 });
+
+test('Urkundenrecht-Pruefliste: jede Zeile hat Kontext und offenen Schritt', () => {
+  const r = L.pruefeDokument('Beschluss ohne Normnennung.');
+  assert.equal(r.urkundenrecht.length, 5);
+  for (const u of r.urkundenrecht) {
+    assert.ok(u.kontext && u.kontext.length > 30, u.norm);
+    assert.ok(u.warumWichtig && u.warumWichtig.length > 30, u.norm);
+    assert.ok(u.nichtErwaehntBedeutung && u.nichtErwaehntBedeutung.length > 20, u.norm);
+    assert.ok(u.offenerPruefschritt && u.offenerPruefschritt.length > 20, u.norm);
+    assert.equal(u.erwaehnt, false, u.norm);
+  }
+});
+
+test('Erkannte Normen bekommen Kurzerklaerungen, Zahlen unveraendert', () => {
+  const r = L.pruefeDokument('Nach § 102 StPO und § 105 StPO sowie §§ 94, 98 StPO und § 33 Abs. 4 StPO.');
+  assert.deepEqual(r.normen, ['§ 102 StPO', '§ 105 StPO', '§§ 94, 98 StPO', '§ 33 Abs. 4 StPO']);
+  const e = Object.fromEntries(r.normenErklaerungen.map(n => [n.norm, n.erklaerung]));
+  assert.match(e['§ 102 StPO'], /Durchsuchung bei Beschuldigten/);
+  assert.match(e['§ 105 StPO'], /Richter/);
+  assert.match(e['§§ 94, 98 StPO'], /Sicherstellung/);
+  assert.match(e['§§ 94, 98 StPO'], /Beschlagnahme/);
+  assert.match(e['§ 33 Abs. 4 StPO'], /Anhörung/);
+});
+
+test('Unbekannte Norm bekommt keine erfundene Erklaerung', () => {
+  assert.equal(L.normErklaerung('§ 999 StPO'), null);
+  assert.match(L.normErklaerung('§§ 415-419 ZPO'), /Beweiskraft|öffentliche Urkunden/);
+});
+
+test('Forensik-Befunde haben Warum-wichtig und naechsten Schritt', () => {
+  const b = L.forensikPruefung('Richter am Amtsgericht\nAusgefertigt:');
+  assert.ok(b.length >= 1);
+  for (const x of b) {
+    assert.ok(x.warumWichtig && x.warumWichtig.length > 20, x.code);
+    assert.ok(x.naechsterPruefschritt && x.naechsterPruefschritt.length > 20, x.code);
+  }
+  const leer = L.forensikPruefung('Ein neutraler Text.');
+  assert.equal(leer[0].code, 'NULL_BEFUND');
+  assert.match(leer[0].warumWichtig, /kein Echtheitsbeweis/);
+});
