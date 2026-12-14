@@ -92,6 +92,75 @@ flowchart LR
 
 Lesart: Jede Karte dieser Familie benutzt dieselben neun Klassen. Der Status steht zusätzlich immer im Knotentext, damit keine Information allein an der Farbe hängt. Gold entscheidet, Grün ist live, Blau ist getestet oder lokal, Violett ist Methode, Silber gestrichelt ist dokumentiert, Grau gestrichelt ist geplant, Rot ist Stopp oder blockiert, Bernstein gestrichelt ist ungeprüft.
 
+## 00 · Sektor Wald · Portal des Wahnsinns
+
+Stand 14.12.2026. Die neue Kopfkarte der Familie: Mr. Black King mit Blacky links und Cybrrø rechts, darunter die Liga Deca Crew und die Plattformen. Das Portalbild liegt als assets/sektor-wald-portal.jpg im Repo und ist Kopfbild der Streamlit-App.
+
+```mermaid
+flowchart TB
+    classDef mensch fill:#17130a,stroke:#d4af37,stroke-width:2.5px,color:#f5e9c9
+    classDef live fill:#0d1f15,stroke:#2ea043,stroke-width:2px,color:#e6edf3
+    classDef getestet fill:#101a26,stroke:#58a6ff,stroke-width:1.5px,color:#e6edf3
+    classDef methode fill:#1a1426,stroke:#bc8cff,stroke-width:1.5px,color:#e6edf3
+    classDef dokumentiert fill:#161b22,stroke:#c0c6d0,stroke-width:1.5px,stroke-dasharray:5 3,color:#e6edf3
+    classDef geplant fill:#21262d,stroke:#8b949e,stroke-width:1.5px,color:#e6edf3
+    classDef blockiert fill:#2a1215,stroke:#f85149,stroke-width:2px,color:#ffdcd7
+    classDef ungeprueft fill:#241a08,stroke:#d29922,stroke-width:1.5px,stroke-dasharray:5 3,color:#f0e0b6
+    classDef quelle fill:#14171c,stroke:#6e7681,stroke-width:1.5px,color:#e6edf3
+
+    subgraph PORTAL["SEKTOR WALD · PORTAL DES WAHNSINNS"]
+        direction LR
+        BLACKY["Blacky"]:::mensch
+        KING["Mr. Black King"]:::mensch
+        CYBRRO["Cybrrø"]:::mensch
+        BLACKY --- KING --- CYBRRO
+    end
+
+    subgraph CREW["LIGA DECA CREW"]
+        GREMMEL["Gremmel Sentinel"]:::methode
+        TERRA["Terra"]:::methode
+        ODIN["Odin Ultra Root"]:::methode
+        FOUCAULT["Foucault"]:::methode
+        ADVOCATUS["Advocatus Diaboli"]:::methode
+        KORTEX["Kortex"]:::methode
+        INFERNO["Inferno"]:::methode
+        PLUESCH["Plüschdiaboli"]:::methode
+        COWBOY["Cowboy"]:::methode
+        MICHI["Michi"]:::methode
+    end
+
+    subgraph PLATTFORMEN["PLATTFORMEN"]
+        direction LR
+        GITHUB["GitHub"]:::live
+        RENDER["Render"]:::live
+        STREAMLIT["Streamlit<br/>Kopfbild Sektor Wald Portal"]:::live
+        VERCEL["Vercel"]:::live
+        WEBADOR["Webador"]:::live
+        DASHBOARDS["Dashboards"]:::live
+        DRIFT["Drift-Wächter"]:::getestet
+    end
+
+    subgraph ZAHLEN["STAND 14.12.2026"]
+        direction LR
+        ARCHIV["Archiv<br/>38 · 33 geklärt · 5 offen"]:::dokumentiert
+        TEIL1["Teil 1<br/>A164 · B108 · C213+18 · D21"]:::dokumentiert
+        NORMEN["Normenregister<br/>253"]:::dokumentiert
+        REGISTRY["Registry<br/>114"]:::dokumentiert
+        TESTS["Tests<br/>79 und 22"]:::getestet
+    end
+
+    PORTAL --> CREW
+    CREW --> PLATTFORMEN
+    PLATTFORMEN --> ZAHLEN
+
+    style PORTAL fill:transparent,stroke:#d4af37,stroke-width:1.5px
+    style CREW fill:transparent,stroke:#8b949e,stroke-width:1.5px
+    style PLATTFORMEN fill:transparent,stroke:#8b949e,stroke-width:1.5px
+    style ZAHLEN fill:transparent,stroke:#8b949e,stroke-width:1.5px
+```
+
+Lesart: Blacky steht links, Cybrrø rechts von Mr. Black King. Darunter trägt die Liga Deca Crew die Plattformen GitHub, Render, Streamlit, Vercel, Webador, Dashboards und den Drift-Wächter; die Zahlenleiste hält Archiv, Teil 1, Normenregister, Registry und Tests fest.
+
 ## 01 · Übersicht: sechs Sparten, ein Fluss
 
 Quelle: [`diagramme/elite/01_uebersicht_sechs_sparten.mmd`](./diagramme/elite/01_uebersicht_sechs_sparten.mmd)
