@@ -242,6 +242,7 @@ def kopf():
         '<div class="b6-eyebrow">b6_sys · Black Six Strategie · Deca Omni</div>',
         unsafe_allow_html=True)
     st.title("b6_sys-komponents")
+    st.image("assets/sektor-wald-portal.jpg", use_container_width=True)
     st.markdown('<hr class="b6-rule">', unsafe_allow_html=True)
     st.markdown(
         f'<div class="b6-stand"><strong>Beleg vor Behauptung.</strong> '
