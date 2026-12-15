@@ -1,0 +1,28 @@
+{
+  "titel": "Notebook-Register",
+  "stand": "2026-12-15",
+  "hinweis": "Nur Aggregate. Keine privaten Links, keine UUIDs, keine Dateititel, keine Falldetails.",
+  "aggregate": {
+    "register_eintraege": 133,
+    "umbenannt": 118,
+    "luecken": ["005", "006", "009"]
+  },
+  "zonen": [
+    { "zone": "Z1", "anzahl": 27 },
+    { "zone": "Z2", "anzahl": 20 },
+    { "zone": "Z3", "anzahl": 32 },
+    { "zone": "Z4", "anzahl": 18 },
+    { "zone": "Z5", "anzahl": 34 },
+    { "zone": "Z6", "anzahl": 2 }
+  ],
+  "zonen_summe": 133,
+  "kontext": {
+    "normen": 253,
+    "quellen": 38,
+    "drive_dateien": 1824,
+    "tests": {
+      "python": 79,
+      "javascript": 41
+    }
+  }
+}
