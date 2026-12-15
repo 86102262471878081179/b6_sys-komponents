@@ -1,0 +1,24 @@
+{
+  "titel": "Drive-Index",
+  "stand": "2026-12-15",
+  "hinweis": "Nur Aggregate. Keine privaten Links, keine Dateititel, keine Falldetails.",
+  "aggregate": {
+    "dateien": 1824,
+    "gesamtgroesse_gb": 10.72,
+    "ordner": 32,
+    "duplikate": 0
+  },
+  "haeufigste_typen": [
+    { "typ": "PDF", "anzahl": 829 },
+    { "typ": "Code", "anzahl": 202 },
+    { "typ": "Text", "anzahl": 150 },
+    { "typ": "Google Doc", "anzahl": 146 },
+    { "typ": "ZIP", "anzahl": 137 }
+  ],
+  "groesste_ordner": [
+    { "ordner": "BlackSix", "dateien": 989 },
+    { "ordner": "Archival", "dateien": 367 },
+    { "ordner": "Bücher", "dateien": 133 },
+    { "ordner": "100 Urkunden", "dateien": 105 }
+  ]
+}
