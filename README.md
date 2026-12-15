@@ -29,7 +29,7 @@ Tests lokal, Python 3.12:
 python -B -m unittest discover -s tests/unit -v
 ```
 
-Stand 2026-12-12: 79 Tests, alle OK. Dazu 5 FastAPI-HTTP-Integrationstests in-process (`tests/integration/`, Testabhängigkeiten getrennt) und 22 JavaScript-Tests (`tests/js/`). Die Erweiterung bringt einen lokalen Dokumenteneingang (SHA-256/SHA3-512, MIME-Abgleich, Duplikat- und Quarantäne-Regeln, nur Metadaten), einen lesenden Dienstkern mit MCP-stdio-Subset und eine Komponenten-Evidenz mit 9 belegten Komponenten bei 0 Registry-Codebindungen; Deploy-Endpunkte bleiben `null`, nichts davon ist öffentlich deployt. Erweiterungsstand: `status_erweitert.json`. Eine Statusquelle für Zahlen, Komponenten, Links und Kontakt ist `status.json`; Sync-Tests prüfen README, Plattform, Architektur und vorbereitete Texte dagegen. Vier Diagramme: `docs/DIAGRAMME.md`.
+Stand 2026-12-12: 79 Tests, alle OK. Dazu 5 FastAPI-HTTP-Integrationstests in-process (`tests/integration/`, Testabhängigkeiten getrennt) und 41 JavaScript-Tests (`tests/js/`). Die Erweiterung bringt einen lokalen Dokumenteneingang (SHA-256/SHA3-512, MIME-Abgleich, Duplikat- und Quarantäne-Regeln, nur Metadaten), einen lesenden Dienstkern mit MCP-stdio-Subset und eine Komponenten-Evidenz mit 9 belegten Komponenten bei 0 Registry-Codebindungen; Deploy-Endpunkte bleiben `null`, nichts davon ist öffentlich deployt. Erweiterungsstand: `status_erweitert.json`. Eine Statusquelle für Zahlen, Komponenten, Links und Kontakt ist `status.json`; Sync-Tests prüfen README, Plattform, Architektur und vorbereitete Texte dagegen. Vier Diagramme: `docs/DIAGRAMME.md`.
 
 Die bereinigte Registry liegt unter `registry/` (114 Einträge: 91 Entitäten, 23 Notebook-Einträge; 98 dokumentiert, 16 geplant, 0 real ohne Code-Beleg). Audit und Zählung: `registry/REGISTRY_AUDIT.md`.
 
@@ -54,7 +54,7 @@ geplant, Rot ist Stopp oder blockiert.
 
 | Stand | Wert | Quelle |
 |---|---|---|
-| 2026-12-12 | 79 Python-Unit-Tests OK, 22 JavaScript-Tests, 5 FastAPI-Tests nur in-process | `status.json` |
+| 2026-12-12 | 79 Python-Unit-Tests OK, 41 JavaScript-Tests, 5 FastAPI-Tests nur in-process | `status.json` |
 | 2026-12-12 | Registry 114 Einträge, 98 dokumentiert, 16 geplant, 0 real ohne Code-Beleg | `status.json` |
 | 2026-12-12 | Webador, Vercel und Streamlit live; FastAPI HTTP nicht deployt | `status.json` |
 | 2026-12-12 | GitHub-Actions-Workflow blockiert, kein Lauf behauptet | Projektprüfung |
