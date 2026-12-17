@@ -237,5 +237,43 @@
       "geprueft": "2026-12-17",
       "http": 200
     }
+  ],
+  "waechter": [
+    {
+      "code": "GESETZESPULS",
+      "name": "Gesetzespuls",
+      "url": "https://gesetzespuls.de/ueber",
+      "rolle": "Fruehwarnung Gesetzgebung, DIP-Daten, MCP-Beta lesend, kein Konto",
+      "amtlich": false,
+      "grenze": "Unabhaengiger Prototyp, keine Verkündung, verbindlich nur amtliche Quellen",
+      "geprueft": "2026-12-17"
+    },
+    {
+      "code": "EUR-LEX",
+      "name": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/",
+      "rolle": "EU-Recht amtlich, Amtsblatt EU",
+      "amtlich": true,
+      "grenze": "Nur EU-Recht, deutsches Recht weiter Bundesgesetzblatt/gesetze-im-internet",
+      "geprueft": "2026-12-17"
+    },
+    {
+      "code": "OFFENE-URTEILE",
+      "name": "Offene Urteile",
+      "url": "https://www.offeneurteile.de/",
+      "rolle": "Urteile anfragen, Veroeffentlichung ueber openJur",
+      "amtlich": false,
+      "grenze": "Eigene Urteile nur pseudonymisiert, Gate, nichts ohne Freigabe hochladen/anfragen",
+      "geprueft": "2026-12-17"
+    },
+    {
+      "code": "OPENJUR",
+      "name": "openJur",
+      "url": "https://openjur.de/",
+      "rolle": "Rechtsprechungs-Datenbank, Ziel der Offene-Urteile-Veroeffentlichung",
+      "amtlich": false,
+      "grenze": "Entscheidung immer am Original/Gericht pruefen",
+      "geprueft": "2026-12-17"
+    }
   ]
 }
