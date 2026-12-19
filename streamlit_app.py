@@ -242,8 +242,8 @@ def kopf():
         '<div class="b6-eyebrow">b6_sys · Black Six Strategie · Deca Omni</div>',
         unsafe_allow_html=True)
     st.title("b6_sys-komponents")
-    from odin_kopf import render_odin_kopf
-    render_odin_kopf(st)
+    from siegel_kopf import render_siegel_kopf
+    render_siegel_kopf(st)
     st.markdown('<hr class="b6-rule">', unsafe_allow_html=True)
     st.markdown(
         f'<div class="b6-stand"><strong>Beleg vor Behauptung.</strong> '
