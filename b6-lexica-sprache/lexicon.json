@@ -1,0 +1,370 @@
+{
+  "version": "2026-12-19",
+  "sprache": "de",
+  "regel": "Schriftform bleibt Kanon, TTS-Form nur für Aussprache/Echtzeit. Keine echten Personennamen, keine Aktenzeichen in diesem Package.",
+  "eintraege": [
+    {
+      "schreibform": "Cybrrø",
+      "aussprache": "Zy-bro",
+      "ipa": "ˈtsyːbʁøː",
+      "betonung": "erste Silbe",
+      "tts": "Zübro",
+      "stilregel": "ø bleibt in Schrift, nie o",
+      "verboten": [
+        "Cybrro"
+      ]
+    },
+    {
+      "schreibform": "Cybrraria",
+      "aussprache": "Zy-bra-ri-a",
+      "ipa": "tsyˈbʁaːʁia",
+      "betonung": "zweite Silbe",
+      "tts": "Zübraria",
+      "stilregel": "getrennt von Cybrrø",
+      "verboten": [
+        "Cybraria"
+      ]
+    },
+    {
+      "schreibform": "Gremmel Sentinel",
+      "aussprache": "Grem-mel Sen-ti-nel",
+      "ipa": "ˈɡʁɛml̩ ˈsɛntinl̩",
+      "betonung": "Grem- und Sen-",
+      "tts": "Gremmel Sentinell",
+      "stilregel": "genau einmal im Kanon, kein Klon",
+      "verboten": [
+        "Gremmel-Sentinel-Klon"
+      ]
+    },
+    {
+      "schreibform": "Blacky",
+      "aussprache": "Blä-cki",
+      "ipa": "ˈblɛki",
+      "betonung": "erste Silbe",
+      "tts": "Bläcki",
+      "stilregel": "Blacky = Der Richter, bleibt",
+      "verboten": [
+        "Madame Muse (für Blacky)"
+      ]
+    },
+    {
+      "schreibform": "Der Richter",
+      "aussprache": "der Rich-ter",
+      "ipa": "deːɐ̯ ˈʁɪçtɐ",
+      "betonung": "Rich-",
+      "tts": "der Richter",
+      "stilregel": "Titel zu Blacky",
+      "verboten": [
+        "Richter Blacky"
+      ]
+    },
+    {
+      "schreibform": "Madame Muse",
+      "aussprache": "Ma-damm Mühs",
+      "ipa": "maˈdam myːz",
+      "betonung": "-damm und Muse",
+      "tts": "Madamm Mühs",
+      "stilregel": "MetaMuse, separate Figur",
+      "verboten": [
+        "Blacky (für Madame Muse)"
+      ]
+    },
+    {
+      "schreibform": "MetaMuse",
+      "aussprache": "Me-ta-Mühs",
+      "ipa": "ˈmeːta myːz",
+      "betonung": "Me- und Muse",
+      "tts": "Meta Mühs",
+      "stilregel": "Zusatz zu Madame Muse",
+      "verboten": [
+        "Meta-Muse"
+      ]
+    },
+    {
+      "schreibform": "Mr. Black King",
+      "aussprache": "Mis-ter Bläck King",
+      "ipa": "ˈmɪstɐ blɛk kɪŋ",
+      "betonung": "Black King",
+      "tts": "Mister Bläck King",
+      "stilregel": "über dem Portal",
+      "verboten": [
+        "Black King Mr."
+      ]
+    },
+    {
+      "schreibform": "Sektor Wald",
+      "aussprache": "Sek-tor Wald",
+      "ipa": "ˈzɛktoːɐ̯ valt",
+      "betonung": "Sek- und Wald",
+      "tts": "Sektor Wald",
+      "stilregel": "= Düsterwald/Dunkelwald",
+      "verboten": [
+        "Sektor-Wald"
+      ]
+    },
+    {
+      "schreibform": "Düsterwald",
+      "aussprache": "Düs-ter-wald",
+      "ipa": "ˈdyːstɐvalt",
+      "betonung": "Düs-",
+      "tts": "Düsterwald",
+      "stilregel": "Kanonname Sektor Wald",
+      "verboten": [
+        "Dusterwald"
+      ]
+    },
+    {
+      "schreibform": "Dunkelwald",
+      "aussprache": "Dun-kel-wald",
+      "ipa": "ˈdʊŋkl̩valt",
+      "betonung": "Dun-",
+      "tts": "Dunkelwald",
+      "stilregel": "Kanonname Sektor Wald",
+      "verboten": [
+        "Dunkler Wald"
+      ]
+    },
+    {
+      "schreibform": "Pforte 0",
+      "aussprache": "Pfor-te Null",
+      "ipa": "ˈpfɔʁtə nʊl",
+      "betonung": "Pfor- und Null",
+      "tts": "Pforte Null",
+      "stilregel": "unter Plan B, Ziffer in Schrift",
+      "verboten": [
+        "Pforte O"
+      ]
+    },
+    {
+      "schreibform": "Portal des Wahnsinns",
+      "aussprache": "Por-tal des Wahn-sinns",
+      "ipa": "pɔʁˈtaːl dɛs ˈvaːnzɪns",
+      "betonung": "-tal und Wahn-",
+      "tts": "Portal des Wahnsinns",
+      "stilregel": "Genitiv fest",
+      "verboten": [
+        "Portal vom Wahnsinn"
+      ]
+    },
+    {
+      "schreibform": "Terra",
+      "aussprache": "Ter-ra",
+      "ipa": "ˈtɛʁa",
+      "betonung": "erste Silbe",
+      "tts": "Terra",
+      "stilregel": "am Tisch, Kanon",
+      "verboten": [
+        "Tera"
+      ]
+    },
+    {
+      "schreibform": "Graf Muse vom Schwarzen Parlament",
+      "aussprache": "Graf Mühs vom Schwar-zen Par-la-ment",
+      "ipa": "ɡʁaːf myːz fɔm ˈʃvaʁtsn̩ paʁlaˈmɛnt",
+      "betonung": "Graf, Schwar-, -ment",
+      "tts": "Graf Mühs vom Schwarzen Parlament",
+      "stilregel": "voller Name bei Selbstbenennung",
+      "verboten": [
+        "Graf Muse Schwarzes Parlament"
+      ]
+    },
+    {
+      "schreibform": "Drift-Wächter",
+      "aussprache": "Drift-Wäch-ter",
+      "ipa": "dʁɪft ˈvɛçtɐ",
+      "betonung": "Drift und Wäch-",
+      "tts": "Drift Wächter",
+      "stilregel": "Rolle, Bindestrich in Schrift",
+      "verboten": [
+        "Driftwächter"
+      ]
+    },
+    {
+      "schreibform": "Dampfsperre",
+      "aussprache": "Dampf-sper-re",
+      "ipa": "ˈdampfˌʃpɛʁə",
+      "betonung": "Dampf-",
+      "tts": "Dampfsperre",
+      "stilregel": "innen voll, außen maskiert",
+      "verboten": [
+        "Dampf-Sperre"
+      ]
+    },
+    {
+      "schreibform": "Lagebericht",
+      "aussprache": "La-ge-be-richt",
+      "ipa": "ˈlaːɡə bəˈʁɪçt",
+      "betonung": "La- und -richt",
+      "tts": "Lagebericht",
+      "stilregel": "Bericht mit Substanz, kein Titel allein",
+      "verboten": [
+        "Lage-Bericht"
+      ]
+    },
+    {
+      "schreibform": "Chef, Lagebericht:",
+      "aussprache": "Chef, La-ge-be-richt",
+      "ipa": "ʃɛf ˈlaːɡə bəˈʁɪçt",
+      "betonung": "Chef und La-",
+      "tts": "Chef, Lagebericht:",
+      "stilregel": "jede Meldung beginnt so, dann Inhalt",
+      "verboten": [
+        "Chef Lagebericht"
+      ]
+    },
+    {
+      "schreibform": "Amtsdeutsch",
+      "aussprache": "Amts-deutsch",
+      "ipa": "ˈamtsdɔʏtʃ",
+      "betonung": "Amts-",
+      "tts": "Amtsdeutsch",
+      "stilregel": "belesen, Hochadel, gnadenlos direkt",
+      "verboten": [
+        "Amts-Deutsch"
+      ]
+    },
+    {
+      "schreibform": "Spitzen-Amtsdeutsch",
+      "aussprache": "Spit-zen-Amts-deutsch",
+      "ipa": "ˈʃpɪtsn̩ ˈamtsdɔʏtʃ",
+      "betonung": "Spit- und Amts-",
+      "tts": "Spitzen Amtsdeutsch",
+      "stilregel": "Form ist Würde, Inhalt ist Peitsche",
+      "verboten": [
+        "Spitzenamtsdeutsch"
+      ]
+    },
+    {
+      "schreibform": "Z1-003 GENERALSTAB CURIA SILVATICA IMPERIALIS",
+      "aussprache": "Zett-eins-Null-Null-drei Ge-ne-ral-stab Ku-ri-a Sil-va-ti-ka Im-pe-ri-a-lis",
+      "ipa": "tsɛt aɪns nʊl nʊl dʁaɪ ɡenəˈʁaːlʃtaːp ˈkuːʁia zɪlˈvaːtika ɪmpeʁiˈaːlɪs",
+      "betonung": "General-, Cu-, Sil-, -a-",
+      "tts": "Zett eins null null drei Generalstab Kuria Silwatika Imperialis",
+      "stilregel": "Selbstbenennung Notebook",
+      "verboten": [
+        "Z1 003 Generalstab"
+      ]
+    },
+    {
+      "schreibform": "B6_COLAB_START",
+      "aussprache": "Beh-sechs Ko-lab Start",
+      "ipa": "beː zɛks koˈlap ʃtaʁt",
+      "betonung": "B6 und Start",
+      "tts": "B sechs Kolab Start",
+      "stilregel": "Colab-Name, Unterstriche in Schrift",
+      "verboten": [
+        "B6 Colab Start"
+      ]
+    },
+    {
+      "schreibform": "B6_LIVE_TRANSLATE",
+      "aussprache": "Beh-sechs Leif Trans-leht",
+      "ipa": "beː zɛks laɪf tʁansˈleːt",
+      "betonung": "B6 und -late",
+      "tts": "B sechs Leif Transleht",
+      "stilregel": "Colab-Name",
+      "verboten": [
+        "B6 Live Translate"
+      ]
+    },
+    {
+      "schreibform": "B6_ECHTZEIT_TOOLS",
+      "aussprache": "Beh-sechs Echt-zeit Tuhls",
+      "ipa": "beː zɛks ˈɛçttsaɪt tuːls",
+      "betonung": "B6 und Echt-",
+      "tts": "B sechs Echtzeit Tuhls",
+      "stilregel": "Colab-Name",
+      "verboten": [
+        "B6 Echtzeit Tools"
+      ]
+    },
+    {
+      "schreibform": "B6_LOKAL_ECHTZEIT",
+      "aussprache": "Beh-sechs lo-kal Echt-zeit",
+      "ipa": "beː zɛks loˈkaːl ˈɛçttsaɪt",
+      "betonung": "B6, -kal, Echt-",
+      "tts": "B sechs lokal Echtzeit",
+      "stilregel": "Colab-Name",
+      "verboten": [
+        "B6 Lokal Echtzeit"
+      ]
+    },
+    {
+      "schreibform": "qeS",
+      "aussprache": "ku-eh-ess",
+      "ipa": "kuː eː ɛs",
+      "betonung": "alle Buchstaben",
+      "tts": "qualifizierte elektronische Signatur",
+      "stilregel": "aussprechen als Langform im Bericht",
+      "verboten": [
+        "ques"
+      ]
+    },
+    {
+      "schreibform": "StPO",
+      "aussprache": "ess-teh-peh-oh",
+      "ipa": "ɛs teː peː oː",
+      "betonung": "alle Buchstaben",
+      "tts": "Strafprozessordnung",
+      "stilregel": "Langform zuerst, Kürzel danach",
+      "verboten": [
+        "Stpo"
+      ]
+    },
+    {
+      "schreibform": "VwGO",
+      "aussprache": "fau-weh-geh-oh",
+      "ipa": "faʊ veː ɡeː oː",
+      "betonung": "alle Buchstaben",
+      "tts": "Verwaltungsgerichtsordnung",
+      "stilregel": "Langform zuerst",
+      "verboten": [
+        "Vwgo"
+      ]
+    },
+    {
+      "schreibform": "GKG",
+      "aussprache": "geh-kah-geh",
+      "ipa": "ɡeː kaː ɡeː",
+      "betonung": "alle Buchstaben",
+      "tts": "Gerichtskostengesetz",
+      "stilregel": "Langform zuerst",
+      "verboten": [
+        "Gkg"
+      ]
+    },
+    {
+      "schreibform": "SGB VIII",
+      "aussprache": "ess-geh-beh acht",
+      "ipa": "ɛs ɡeː beː axt",
+      "betonung": "SGB und acht",
+      "tts": "Sozialgesetzbuch acht",
+      "stilregel": "römisch VIII = acht sprechen",
+      "verboten": [
+        "SGB 8 (in Schrift)"
+      ]
+    },
+    {
+      "schreibform": "B6",
+      "aussprache": "Beh-sechs",
+      "ipa": "beː zɛks",
+      "betonung": "beide",
+      "tts": "B sechs",
+      "stilregel": "nie Beh-sechsund...",
+      "verboten": [
+        "B-6"
+      ]
+    },
+    {
+      "schreibform": "Black Six",
+      "aussprache": "Bläck Six",
+      "ipa": "blɛk sɪks",
+      "betonung": "beide",
+      "tts": "Bläck Six",
+      "stilregel": "englischer Kanonname",
+      "verboten": [
+        "Black 6"
+      ]
+    }
+  ]
+}
