@@ -4,7 +4,8 @@ import streamlit as st
 
 st.set_page_config(page_title="B6 Werkzeuge", page_icon="🔮", layout="wide")
 st.title("🔮 B6 Werkzeuge")
-st.caption("Wir beraten nicht. Wir entscheiden nichts. Wir informieren.")
+from siegel_kopf import render_siegel_kopf
+render_siegel_kopf(st)
 st.warning("⚠️ Datenschutz-Gate: Diese App läuft über Streamlit Cloud, NICHT lokal. Uploads/Text gehen an Streamlit-Server. Nichts Echtes eingeben: keine Namen, Aktenzeichen, Gesundheitsdaten, Originale. Nur anonymisiert, Personen nur Herr M. / Frau S.")
 st.link_button("🌐 Bürgerplattform (Webador)", "https://www.koenigkoeniglegaltechnologieblacksixstrategiedecaomni-co.com/buergerplattform")
 st.link_button("🧭 Komponenten-Cockpit (Webador)", "https://www.koenigkoeniglegaltechnologieblacksixstrategiedecaomni-co.com/b6-sys-komponenten-cockpit")
