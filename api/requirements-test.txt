@@ -8,5 +8,5 @@
 # httpx mit starlette.testclient als deprecated und empfiehlt httpx2.
 # httpx2 ist hier noch nicht getestet und steht deshalb nicht in dieser
 # Datei; Wechsel erst nach eigenem gruenen Lauf.
-fastapi>=0.110
+fastapi>=0.168.4
 httpx>=0.27
