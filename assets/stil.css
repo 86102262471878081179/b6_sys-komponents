@@ -109,3 +109,31 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:600}
 #dokumenten-scanner video,#dokumenten-scanner canvas,#dokumenten-scanner img{max-width:100%;height:auto;border-radius:10px;margin:8px 0}
 #scan-pdf{width:100%;height:420px;border:1px solid #ccc;border-radius:10px}
 .pruefhinweis{border-left:4px solid #b45309;background:#fff7ed;color:#1f2937;border-radius:8px;padding:10px 14px;margin:10px 0}
+
+/* Mobile-Fix 2026-12-27: kein seitliches Abschneiden auf Handy-Breite */
+html,body{overflow-x:clip;max-width:100%}
+img,svg,video,canvas,iframe{max-width:100%}
+.wrap{width:100%}
+input,textarea,select,button{max-width:100%}
+code,pre,output{overflow-wrap:anywhere}
+.tablewrap,.tabellen-wrap,.graph{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  nav{gap:6px 10px;font-size:11px;letter-spacing:.05em;justify-content:center;padding:10px 0}
+  nav b{width:100%;text-align:center;margin-right:0}
+  nav a{padding:7px 4px}
+  .hero{padding:44px 0 40px}
+  .seal{width:84px;height:84px;font-size:27px;margin-bottom:20px}
+  .kicker{font-size:11px;letter-spacing:.18em;line-height:1.7;overflow-wrap:anywhere}
+  .hero h1{font-size:clamp(30px,9.5vw,42px);letter-spacing:.01em;overflow-wrap:anywhere}
+  .hero p{font-size:16px}
+  h2{font-size:clamp(24px,7vw,34px);overflow-wrap:anywhere}
+  .btn{padding:11px 16px;font-size:12px}
+  section{padding:40px 0}
+  .card{padding:18px}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr))}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+  .linkliste{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+  .stat b{font-size:36px}
+  th,td{padding:10px 7px}
+}
