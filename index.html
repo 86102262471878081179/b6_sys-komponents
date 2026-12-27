@@ -96,7 +96,7 @@ Beispiel D</textarea>
 
 
 <section id="sparten"><div class="kicker">Architektur</div><h2>Zwölf Sparten</h2>
-<p>Ein Hauptrepository, sechs klar getrennte Bereiche. Alte Repositories bleiben Quelle, bis ein Teil geprüft und mit eigenen Tests übernommen ist.</p>
+<p>Ein Hauptrepository, zwölf klar getrennte Bereiche. Alte Repositories bleiben Quelle, bis ein Teil geprüft und mit eigenen Tests übernommen ist.</p>
 <div class="grid">
 <article class="card"><div class="num">01</div><h3>Kern</h3><p>Regeln, Registry, Hashkette, Cache, Parser. Der geprüfte Python-Kern: Policy-Engine mit fünf Regeln, Backend-Kern ohne Fremdbibliotheken, API-Logik.</p><span class="tag ok">real · getestet</span></article>
 <article class="card"><div class="num">02</div><h3>Dokumente</h3><p>Eingang, Formate, Hashwerte, Metadaten und Index. Der Registry-Parser ist als reine Funktion übernommen: Text hinein, Liste heraus, keine eingebetteten Daten.</p><span class="tag ok">Teile real</span></article>
@@ -104,7 +104,7 @@ Beispiel D</textarea>
 <article class="card"><div class="num">04</div><h3>Archiv</h3><p>Chronologie, Bibliotheken und Duplikatprüfung. 94 klassifizierte Einträge, davon 73 ungeteilte Dateien in Monatsordner sortiert und verifiziert.</p><span class="tag ok">real</span></article>
 <article class="card"><div class="num">05</div><h3>Oberfläche</h3><p>Diese Seite, die Webador-Präsenz, die <a href="https://xrsql5e6gy8yu8yappfgymc.streamlit.app/">Streamlit-App (live)</a> und lokale Audit-Werkzeuge. Ältere Oberflächen bleiben Quelle, bis sie gereinigt und geprüft sind.</p><span class="tag ok">real</span></article>
 <article class="card"><div class="num">06</div><h3>Ausbau</h3><p>Transport, API und Deploy sind dokumentiert. Consensus, Recovery, Cluster und Vector sind geplant — und stehen hier auch nur als geplant.</p><span class="tag plan">geplant</span></article>
-</div></section>
+</div><article class="card"><div class="num">07</div><h3>Betrieb</h3><p>Läufe, Fehler, Backup.</p><span class="tag ok">sichtbar</span></article><article class="card"><div class="num">08</div><h3>Sicherheit</h3><p>Dampfsperre, Zugänge.</p><span class="tag ok">sichtbar</span></article><article class="card"><div class="num">09</div><h3>Produkt</h3><p>Angebot, Nutzer, Feedback.</p><span class="tag ok">sichtbar</span></article><article class="card"><div class="num">10</div><h3>Werkzeuge</h3><p>Rechner, Scan, Prüfung.</p><span class="tag ok">sichtbar</span></article><article class="card"><div class="num">11</div><h3>Registry</h3><p>Register, Suche, Ampel.</p><span class="tag ok">sichtbar</span></article><article class="card"><div class="num">12</div><h3>Grenzen</h3><p>OFFEN, 0 Euro, Mensch entscheidet.</p><span class="tag ok">sichtbar</span></article></section>
 
 <section id="architektur"><div class="kicker">Eine Karte</div><h2>Architektur</h2>
 <p>Thomas entscheidet, Graf von Muse bereitet vor. Der Fluss läuft von den Quellen über Dokumente, Kern und Prüfung ins Archiv und erst dann auf eine Oberfläche — veröffentlicht nur mit Freigabe. Dieselbe Karte liegt als Mermaid-Quelle im Repository.</p>
